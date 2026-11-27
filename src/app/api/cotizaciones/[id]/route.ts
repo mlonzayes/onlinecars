@@ -274,7 +274,7 @@ export const PUT = withLogger<QuotationParams>(
       });
       if (!lead) {
         return NextResponse.json(
-          { error: "Lead no encontrado" },
+          { error: "Consulta no encontrada" },
           { status: 404 }
         );
       }

@@ -199,8 +199,8 @@ function DisconnectedState({ onConnect }: { onConnect: () => void }) {
         No conectado
       </div>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Conectá tu cuenta de Mercado Libre para publicar vehículos con un clic desde el dashboard.
-        Las preguntas de ML se convierten automáticamente en leads.
+        Conectá tu cuenta para publicar cada vehículo con un clic desde su ficha. Las preguntas
+        que te hagan en Mercado Libre entran como consultas.
       </p>
       <button
         onClick={onConnect}

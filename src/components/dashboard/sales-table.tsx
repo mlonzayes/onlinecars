@@ -70,10 +70,10 @@ interface SalesTableProps {
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Borrador",
-  reserved: "Reservado",
+  reserved: "Reservada",
   in_progress: "En curso",
-  completed: "Completado",
-  cancelled: "Cancelado",
+  completed: "Completada",
+  cancelled: "Cancelada",
 };
 
 const STATUS_STYLES: Record<string, string> = {

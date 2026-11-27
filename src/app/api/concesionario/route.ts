@@ -249,7 +249,7 @@ export const PUT = withLogger(async (request, { requestId }) => {
       if (updateData.website && updateData.website !== dealership.website) {
         await removeDomainFromVercel(updateData.website as string).catch(() => {});
       }
-      return NextResponse.json({ error: "El dominio ya está registrado por otra concesionaria." }, { status: 409 });
+      return NextResponse.json({ error: "El dominio ya está registrado por otro concesionario." }, { status: 409 });
     }
     throw error;
   }

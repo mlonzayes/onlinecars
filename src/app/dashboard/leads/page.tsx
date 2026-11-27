@@ -29,7 +29,7 @@ export default async function LeadsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-bold">Leads</h1>
+        <h1 className="text-2xl font-bold">Consultas</h1>
         {unreadCount > 0 && (
           <Badge variant="destructive">{unreadCount} sin leer</Badge>
         )}

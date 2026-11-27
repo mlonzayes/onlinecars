@@ -425,7 +425,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
                         : "bg-slate-100 text-slate-700 hover:bg-slate-100",
                     )}
                   >
-                    {vehicle.condition === "new" ? "0km" : "Usado"}
+                    {vehicle.condition === "new" ? "0 km" : "Usado"}
                   </Badge>
                 </TableCell>
 

@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 import type { SerializedLead } from "./leads-table";
 
 const STATUS_OPTIONS = [
-  { value: "new", label: "Nuevo / No leído" },
+  { value: "new", label: "Sin leer" },
   { value: "contacted", label: "Contactado" },
   { value: "qualified", label: "Calificado" },
   { value: "closed", label: "Cerrado" },
@@ -46,7 +46,7 @@ function buildWhatsAppUrl(phone: string): string {
 const SOURCE_LABELS: Record<string, string> = {
   web: "Web",
   whatsapp: "WhatsApp",
-  mercadolibre: "MercadoLibre",
+  mercadolibre: "Mercado Libre",
 };
 
 function SourceIcon({ source }: { source: string }) {

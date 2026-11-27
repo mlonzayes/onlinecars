@@ -60,10 +60,10 @@ export interface SaleDetailData {
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Borrador",
-  reserved: "Reservado",
+  reserved: "Reservada",
   in_progress: "En curso",
-  completed: "Completado",
-  cancelled: "Cancelado",
+  completed: "Completada",
+  cancelled: "Cancelada",
 };
 
 const STATUS_STYLES: Record<string, string> = {
@@ -75,9 +75,9 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 const NEXT_STATUS_LABELS: Record<string, string> = {
-  reserved: "Marcar como Reservado",
+  reserved: "Marcar como reservada",
   in_progress: "Iniciar operación",
-  completed: "Marcar como Completado",
+  completed: "Marcar como completada",
 };
 
 const VALID_TRANSITIONS: Record<string, string[]> = {

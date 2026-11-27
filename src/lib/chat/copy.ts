@@ -24,7 +24,7 @@ export const CHAT_COPY = {
     `¡Hola! Soy de ${dealershipName} y quiero activar el asistente de motorflow.`,
   errors: {
     disabled: "El asistente no está disponible.",
-    notContracted: "Tu cuenta no tiene el asistente con IA contratado.",
+    notContracted: "Tu cuenta no tiene el asistente contratado.",
     rateLimited: "Vas muy rápido. Esperá un minuto y volvé a intentar.",
     quotaMessages: "Llegaste al límite de mensajes del mes. Se renueva el 1°, o sumá un pack de 100 mensajes.",
     quotaTokens: "Llegaste al límite de uso del asistente este mes. Se renueva el 1°, o sumá un pack de 100 mensajes.",

@@ -69,7 +69,7 @@ export function LocationPicker({ latitude, longitude }: LocationPickerProps) {
           Ubicación en el mapa
         </CardTitle>
         <CardDescription>
-          Clickeá en el mapa para marcar dónde está tu local, o arrastrá el pin para ajustarlo.
+          Hacé clic en el mapa para marcar dónde está tu local, o arrastrá el pin para ajustarlo.
           Para mostrarlo en tu sitio, activá &ldquo;Mostrar mapa&rdquo; en la sección Contacto.
         </CardDescription>
       </CardHeader>
@@ -92,7 +92,7 @@ export function LocationPicker({ latitude, longitude }: LocationPickerProps) {
           </div>
         ) : (
           <p className="rounded-lg border bg-muted/40 px-3 py-2.5 text-sm text-muted-foreground">
-            Todavía no marcaste tu ubicación. Clickeá en el mapa para ponerla.
+            Todavía no marcaste tu ubicación. Hacé clic en el mapa para ponerla.
           </p>
         )}
 

@@ -523,7 +523,7 @@ function SaleBlocks({ quotation }: { quotation: QuotationDetail }) {
           <Card>
             <CardHeader>
               <CardTitle className="text-sm">
-                Vehículo entregado en parte de pago
+                Permuta
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 sm:grid-cols-2">
@@ -566,7 +566,7 @@ function SaleBlocks({ quotation }: { quotation: QuotationDetail }) {
               quotation.saleTradeInModel && (
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">
-                    Entrega {quotation.saleTradeInBrand}{" "}
+                    Permuta {quotation.saleTradeInBrand}{" "}
                     {quotation.saleTradeInModel} {quotation.saleTradeInYear}
                   </span>
                   <span className="font-medium">

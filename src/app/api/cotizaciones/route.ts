@@ -182,7 +182,7 @@ export const POST = withLogger(async (request, { requestId }) => {
         leadId: input.leadId,
       });
       return NextResponse.json(
-        { error: "Lead no encontrado" },
+        { error: "Consulta no encontrada" },
         { status: 404 }
       );
     }

@@ -76,7 +76,7 @@ export interface LeadsTableProps {
 const SOURCE_LABELS: Record<string, string> = {
   web: "Web",
   whatsapp: "WhatsApp",
-  mercadolibre: "MercadoLibre",
+  mercadolibre: "Mercado Libre",
 };
 
 // Labels para el filtro de fuente — incluyen "all" para el caso "sin filtro".
@@ -144,7 +144,7 @@ function LeadsList({
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
         <MessageCircle className="mb-3 h-10 w-10 text-muted-foreground" />
-        <p className="font-medium text-muted-foreground">No hay leads en esta categoría</p>
+        <p className="font-medium text-muted-foreground">No hay consultas acá</p>
       </div>
     );
   }
@@ -195,7 +195,7 @@ function LeadsList({
                   <Checkbox
                     checked={isSelected}
                     onCheckedChange={() => onToggleSelect(lead.id)}
-                    aria-label={`Seleccionar lead ${lead.name}`}
+                    aria-label={`Seleccionar consulta de ${lead.name}`}
                   />
                 </TableCell>
 
@@ -426,13 +426,13 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
       if (ok > 0) {
         setLeads((prev) => prev.filter((l) => !selectedIds.has(l.id)));
         toast.success(
-          ok === 1 ? "Lead eliminado" : `${ok} leads eliminados`,
+          ok === 1 ? "Consulta eliminada" : `${ok} consultas eliminadas`,
           { duration: TOAST_DURATION }
         );
       }
       if (failed > 0) {
         toast.error(
-          `${failed} ${failed === 1 ? "lead falló" : "leads fallaron"} al eliminar`,
+          `${failed} ${failed === 1 ? "consulta no se pudo" : "consultas no se pudieron"} eliminar`,
           { duration: TOAST_DURATION }
         );
       }
@@ -467,13 +467,13 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
           prev.map((l) => (selectedIds.has(l.id) ? { ...l, status } : l))
         );
         toast.success(
-          ok === 1 ? "Lead actualizado" : `${ok} leads actualizados`,
+          ok === 1 ? "Consulta actualizada" : `${ok} consultas actualizadas`,
           { duration: TOAST_DURATION }
         );
       }
       if (failed > 0) {
         toast.error(
-          `${failed} ${failed === 1 ? "lead falló" : "leads fallaron"} al actualizar`,
+          `${failed} ${failed === 1 ? "consulta no se pudo" : "consultas no se pudieron"} actualizar`,
           { duration: TOAST_DURATION }
         );
       }
@@ -496,7 +496,7 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
               </Badge>
             </TabsTrigger>
             <TabsTrigger value="unread">
-              No leídos
+              Sin leer
               {unreadLeads.length > 0 && (
                 <Badge variant="destructive" className="ml-1.5 h-4 px-1 text-[10px]">
                   {unreadLeads.length}
@@ -504,7 +504,7 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
               )}
             </TabsTrigger>
             <TabsTrigger value="contacted">
-              Contactados
+              Leídas
               <Badge variant="secondary" className="ml-1.5 h-4 px-1 text-[10px]">
                 {contactedLeads.length}
               </Badge>
@@ -533,7 +533,7 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/40 px-3 py-2">
             <div className="flex items-center gap-3 text-sm">
               <span className="font-medium">
-                {selectedCount} {selectedCount === 1 ? "seleccionado" : "seleccionados"}
+                {selectedCount} {selectedCount === 1 ? "seleccionada" : "seleccionadas"}
               </span>
               <Button
                 variant="ghost"
@@ -622,7 +622,7 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
       <ConfirmDialog
         open={confirmDeleteId !== null}
         onOpenChange={(open) => !open && setConfirmDeleteId(null)}
-        title="Eliminar lead"
+        title="Eliminar consulta"
         description="Se va a eliminar la consulta de forma permanente. Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
         destructive
@@ -634,8 +634,8 @@ export function LeadsTable({ leads: initialLeads, limits }: LeadsTableProps) {
         onOpenChange={setConfirmBulkDelete}
         title={
           selectedCount === 1
-            ? "Eliminar lead"
-            : `Eliminar ${selectedCount} leads`
+            ? "Eliminar consulta"
+            : `Eliminar ${selectedCount} consultas`
         }
         description="Se van a eliminar las consultas seleccionadas de forma permanente. Esta acción no se puede deshacer."
         confirmLabel="Eliminar"

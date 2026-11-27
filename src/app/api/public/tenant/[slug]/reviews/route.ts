@@ -89,7 +89,7 @@ export const POST = withLogger<TenantParams>(async (request, { requestId, params
   await createNotification({
     dealershipId: dealership.id,
     type: "review",
-    title: "Nueva reseña",
+    title: "Nueva opinión",
     body: `${parsed.data.name} dejó una opinión (${parsed.data.rating}★) · pendiente de moderar`,
     link: "/dashboard/sitio-web",
     requestId,

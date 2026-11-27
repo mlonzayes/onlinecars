@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Search, Sparkles } from "lucide-react";
+import { Loader2, Search } from "lucide-react";
 import type { FuelType } from "@/lib/constants";
 
 /**
@@ -110,8 +110,7 @@ export function VehicleCatalogSearch({
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center gap-2 rounded-lg border border-dashed border-[var(--primary)]/40 bg-[var(--primary)]/5 px-3 py-2">
-        <Sparkles className="h-4 w-4 shrink-0 text-[var(--primary)]" />
+      <div className="flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2">
         <div className="relative flex-1">
           <Search className="absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <input

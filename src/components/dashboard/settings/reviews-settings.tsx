@@ -79,7 +79,7 @@ export function ReviewsSettings({ initialReviews }: ReviewsSettingsProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MessageSquareQuote className="h-4 w-4 text-purple-500" />
+          <MessageSquareQuote className="h-4 w-4 text-muted-foreground" />
           Opiniones de clientes
         </CardTitle>
         <CardDescription>

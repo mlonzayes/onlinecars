@@ -91,7 +91,7 @@ export function MLIntegrationCard({ initialStatus }: MLIntegrationCardProps) {
         <div>
           <h3 className="font-semibold text-base">Mercado Libre</h3>
           <p className="text-sm text-muted-foreground">
-            Publicá tus vehículos directamente en tu cuenta de Mercado Libre
+            Publicá tus vehículos en tu cuenta de Mercado Libre.
           </p>
         </div>
       </div>
@@ -111,7 +111,7 @@ export function MLIntegrationCard({ initialStatus }: MLIntegrationCardProps) {
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title="Desconectar Mercado Libre"
-        description="Se eliminarán todos los datos de integración. Vas a tener que volver a autorizar la app si querés reconectar más adelante."
+        description="Se van a borrar los datos de la integración. Para volver a conectarla vas a tener que autorizar la app de nuevo."
         confirmLabel="Desconectar"
         destructive
         onConfirm={handleDisconnect}

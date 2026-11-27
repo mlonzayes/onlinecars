@@ -273,7 +273,6 @@ export function SaleDetailClient({
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="cierre">Cierre</TabsTrigger>
         </TabsList>
 
         {/* Resumen */}
@@ -425,23 +424,6 @@ export function SaleDetailClient({
             </CardHeader>
             <CardContent>
               <SaleDocuments saleId={sale.id} initialDocuments={documents} />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* Cierre */}
-        <TabsContent value="cierre" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Cierre de la operación</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-700">
-                <p className="font-medium">Próximamente</p>
-                <p className="mt-1 text-xs">
-                  Integraciones con ARCA y demás sistemas para el seguimiento automatizado de facturación y entrega de unidades.
-                </p>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>

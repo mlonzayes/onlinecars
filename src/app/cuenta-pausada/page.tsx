@@ -19,13 +19,13 @@ const GRACE_DAYS = 60;
 const COPY = {
   expired: {
     title: "Tu prueba terminó",
-    body: "Tu período de prueba de 15 días finalizó. Contactanos para activar tu plan y seguir gestionando tu concesionario.",
-    whatsappMsg: "Hola! Mi prueba en motorflow terminó y quiero activar un plan.",
+    body: "Tu período de prueba terminó. Escribinos para activar un plan y seguir usando el panel.",
+    whatsappMsg: "¡Hola! Mi prueba en motorflow terminó y quiero activar un plan.",
   },
   suspended: {
     title: "Tu cuenta está pausada",
-    body: "Tu cuenta fue pausada temporalmente. Contactanos para resolver la situación y reactivarla.",
-    whatsappMsg: "Hola! Mi cuenta de motorflow está pausada y quiero reactivarla.",
+    body: "Pausamos tu cuenta. Escribinos por WhatsApp y vemos cómo reactivarla.",
+    whatsappMsg: "¡Hola! Mi cuenta de motorflow está pausada y quiero reactivarla.",
   },
 } as const;
 
@@ -67,15 +67,15 @@ export default async function CuentaPausadaPage({
     ? {
         title: "Servicio suspendido por falta de pago",
         body: "Suspendimos tu servicio porque hay un pago pendiente. Regularizá tu cuenta para reactivar el acceso a tu concesionario.",
-        whatsappMsg: "Hola! Quiero regularizar el pago de mi cuenta en motorflow.",
+        whatsappMsg: "¡Hola! Quiero regularizar el pago de mi cuenta en motorflow.",
       }
     : COPY[isReason(reason) ? reason : "expired"];
 
   const whatsappHref = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(copy.whatsappMsg)}`;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4">
-      <div className="w-full max-w-md rounded-2xl border bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-muted/40 px-4">
+      <div className="w-full max-w-md rounded-xl border bg-card p-8">
         <div
           className={`mb-6 flex h-14 w-14 items-center justify-center rounded-full ${overdue ? "bg-red-50" : "bg-amber-50"}`}
         >

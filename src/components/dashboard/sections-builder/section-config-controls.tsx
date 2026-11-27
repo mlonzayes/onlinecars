@@ -233,24 +233,6 @@ export function SectionConfigControls<T extends SectionType>({
     return (
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label>Disposición</Label>
-          <RadioGroup
-            value={c.layout}
-            options={[
-              { value: "grid", label: "Grilla" },
-              {
-                value: "masonry",
-                label: "Mosaico",
-                disabled: true,
-                disabledHint: "Próximamente",
-              },
-            ]}
-            onChange={(v) =>
-              update("layout" as keyof SectionConfigByType[T], v as SectionConfigByType[T][keyof SectionConfigByType[T]])
-            }
-          />
-        </div>
-        <div className="space-y-2">
           <Label>Columnas</Label>
           <RadioGroup<number>
             value={c.columns}

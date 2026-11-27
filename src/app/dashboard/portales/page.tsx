@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { Sparkles } from "lucide-react";
 import { MLIntegrationCard } from "@/components/dashboard/settings/ml-integration-card";
 import { getCurrentDealership } from "@/lib/auth";
 import { getAccountInfo } from "@/lib/mercadolibre/token-store";
@@ -24,7 +23,7 @@ export default async function PortalesPage() {
         <div>
           <h1 className="text-2xl font-bold">Portales</h1>
           <p className="text-muted-foreground">
-            Publicá tu stock en los principales marketplaces de autos del país desde un solo lugar.
+            Publicá tu stock en Mercado Libre desde el panel.
           </p>
         </div>
 
@@ -44,13 +43,12 @@ export default async function PortalesPage() {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   Mercado Libre
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FFE600] px-2 py-0.5 text-xs font-semibold text-[#333]">
-                    <Sparkles className="h-3 w-3" />
+                  <span className="rounded-full bg-[#FFE600] px-2 py-0.5 text-xs font-semibold text-[#333]">
                     Plan Media
                   </span>
                 </CardTitle>
                 <CardDescription className="mt-1">
-                  Conectá tu cuenta y publicá tu stock automáticamente en Mercado Libre.
+                  Disponible desde el plan Media.
                 </CardDescription>
               </div>
             </div>
@@ -59,15 +57,15 @@ export default async function PortalesPage() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE600]" />
-                Publicación con 1 click desde el dashboard.
+                Publicás cada vehículo con un clic desde su ficha.
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE600]" />
-                Sincronización automática del estado (pausar, reactivar, cerrar).
+                Pausás, reactivás o cerrás la publicación desde la ficha del vehículo.
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFE600]" />
-                Leads de Mercado Libre integrados con tu CRM de consultas.
+                Las preguntas de Mercado Libre entran como consultas.
               </li>
             </ul>
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -75,13 +73,13 @@ export default async function PortalesPage() {
                 href="/dashboard/configuracion?tab=suscripcion"
                 className="inline-flex items-center justify-center rounded-lg bg-[#FFE600] px-4 py-2 text-sm font-semibold text-[#333] transition-colors hover:bg-[#f0d800]"
               >
-                Mejorá tu plan
+                Ver planes
               </Link>
               <Link
                 href="/dashboard"
                 className="inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
               >
-                Volver al dashboard
+                Volver al inicio
               </Link>
             </div>
           </CardContent>
@@ -108,7 +106,7 @@ export default async function PortalesPage() {
       <div>
         <h1 className="text-2xl font-bold">Portales</h1>
         <p className="text-muted-foreground">
-          Publicá tu stock en los principales marketplaces de autos del país desde un solo lugar.
+          Publicá tu stock en Mercado Libre desde el panel.
         </p>
       </div>
 

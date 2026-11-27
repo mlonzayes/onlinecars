@@ -72,7 +72,7 @@ export function ExchangeRateCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <DollarSign className="h-4 w-4 text-emerald-600" />
+          <DollarSign className="h-4 w-4 text-muted-foreground" />
           Cotización del dólar
         </CardTitle>
         <CardDescription>

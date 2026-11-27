@@ -17,9 +17,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Combobox } from "@/components/dashboard/combobox";
 import { CURRENCIES } from "@/lib/constants";
+import { formatCurrency } from "@/lib/utils";
 
 // --- Tipos simples para los combos ---
 
@@ -268,7 +268,7 @@ export function SaleForm() {
                   Precio de venta *
                   {selectedVehicle && (
                     <span className="ml-2 text-xs font-normal text-muted-foreground">
-                      (publicado: {selectedVehicle.price})
+                      (publicado: {formatCurrency(selectedVehicle.price, selectedVehicle.currency)})
                     </span>
                   )}
                 </Label>
@@ -314,13 +314,9 @@ export function SaleForm() {
 
         {/* Alerta de vehículo seleccionado */}
         {selectedVehicle && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-            <strong>Vehículo seleccionado:</strong> {selectedVehicle.title} ({selectedVehicle.year})
-            {" — "}
-            <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 text-xs">
-              Al crear la venta, pasará a &quot;Reservado&quot;
-            </Badge>
-          </div>
+          <p className="text-sm text-muted-foreground">
+            Al crear la venta, {selectedVehicle.title} ({selectedVehicle.year}) pasa a Reservado.
+          </p>
         )}
       </div>
 

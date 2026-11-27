@@ -72,7 +72,7 @@ export default async function PortalesPage() {
             </ul>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Link
-                href="/dashboard/configuracion?section=plan"
+                href="/dashboard/configuracion?tab=suscripcion"
                 className="inline-flex items-center justify-center rounded-lg bg-[#FFE600] px-4 py-2 text-sm font-semibold text-[#333] transition-colors hover:bg-[#f0d800]"
               >
                 Mejorá tu plan

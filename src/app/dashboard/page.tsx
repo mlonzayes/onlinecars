@@ -124,7 +124,11 @@ export default async function DashboardHomePage() {
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-semibold text-emerald-600">
+              <p
+                className={`text-2xl font-semibold ${
+                  hasCostData && netProfit < 0 ? "text-destructive" : "text-emerald-600"
+                }`}
+              >
                 {hasCostData ? formatCurrency(netProfit) : "—"}
               </p>
               {!hasCostData && (

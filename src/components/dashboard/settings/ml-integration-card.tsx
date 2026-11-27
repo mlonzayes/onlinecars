@@ -46,7 +46,7 @@ export function MLIntegrationCard({ initialStatus }: MLIntegrationCardProps) {
     handledRef.current = true;
 
     if (connected === "1") {
-      toast.success("Mercado Libre conectado exitosamente");
+      toast.success("Mercado Libre conectado.");
     } else if (error) {
       toast.error(`Error al conectar Mercado Libre: ${decodeURIComponent(error)}`);
     }
@@ -144,7 +144,12 @@ function ConnectedState({
       {status.tokenExpiresSoon && (
         <div className="flex items-start gap-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-          <span>El token de Mercado Libre vence pronto. Te recomendamos reconectar tu cuenta.</span>
+          <span>
+            La conexión con Mercado Libre vence pronto.{" "}
+            <a href="/api/mercadolibre/auth" className="font-medium underline">
+              Reconectar ahora
+            </a>
+          </span>
         </div>
       )}
 

@@ -175,7 +175,9 @@ export function SaleDetailClient({
           </Button>
           <div>
             <h1 className="text-2xl font-bold">Detalle de venta</h1>
-            <p className="text-sm text-muted-foreground font-mono">{sale.id}</p>
+            <p className="text-sm text-muted-foreground">
+              {sale.vehicle.title} · {customerName}
+            </p>
           </div>
         </div>
         <Badge className={cn("text-sm px-3 py-1", STATUS_STYLES[sale.status] ?? "")}>

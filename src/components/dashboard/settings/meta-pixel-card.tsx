@@ -168,7 +168,7 @@ export function MetaPixelCard({
           />
           {pixelIdInvalid ? (
             <p className="text-xs text-destructive">
-              El ID son solo números (15-16 dígitos). Copialo del Administrador
+              El ID son solo números (entre 10 y 20 dígitos). Copialo del Administrador
               de eventos de Meta.
             </p>
           ) : (

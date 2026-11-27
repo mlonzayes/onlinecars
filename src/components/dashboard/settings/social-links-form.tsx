@@ -52,12 +52,12 @@ export function SocialLinksForm({ socialLinks }: SocialLinksFormProps) {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return;
       }
       toast.success("Redes sociales actualizadas");
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setSaving(false);
     }

@@ -58,12 +58,12 @@ export function MetaPixelCard({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return false;
       }
       return true;
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       return false;
     } finally {
       setLoading(false);

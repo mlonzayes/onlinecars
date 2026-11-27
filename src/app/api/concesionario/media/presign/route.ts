@@ -131,7 +131,7 @@ export const POST = withLogger(async (request, { requestId }) => {
       stack: error instanceof Error ? error.stack : undefined,
     });
     return NextResponse.json(
-      { error: "No se pudo preparar la subida (storage)", requestId },
+      { error: "No se pudo preparar la subida. Probá de nuevo.", requestId },
       { status: 500 }
     );
   }

@@ -98,7 +98,7 @@ export const POST = withLogger<VehicleParams>(async (request, { requestId, param
 
   if (!file) {
     return NextResponse.json(
-      { error: "Archivo no recibido (campo 'file')" },
+      { error: "No llegó ningún archivo." },
       { status: 400 }
     );
   }

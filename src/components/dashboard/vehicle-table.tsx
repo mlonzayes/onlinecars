@@ -197,7 +197,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
       setSelectedIds(new Set());
       router.refresh();
     } catch {
-      toast.error("Error de conexión", { duration: TOAST_DURATION });
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.", { duration: TOAST_DURATION });
     } finally {
       setBulkLoading(false);
       setPendingBulk(null);

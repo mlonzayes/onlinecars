@@ -79,7 +79,7 @@ export function UsersTab({
       // un window.location.reload() reiniciaba la tab activa a "General".
       router.refresh();
     } catch (_error) {
-      toast.error("Ocurrió un error al crear la invitación.");
+      toast.error("No se pudo crear la invitación. Probá de nuevo.");
     } finally {
       setLoading(false);
     }

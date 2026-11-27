@@ -147,7 +147,7 @@ export function SaleForm() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Ocurrió un error. Intentá de nuevo.");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         setLoading(false);
         return;
       }
@@ -157,7 +157,7 @@ export function SaleForm() {
       router.push(`/dashboard/ventas/${json.data.id}`);
       router.refresh();
     } catch {
-      toast.error("Error de conexión. Intentá de nuevo.");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       setLoading(false);
     }
   }

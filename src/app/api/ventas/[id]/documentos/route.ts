@@ -112,7 +112,7 @@ export const POST = withLogger<SaleParams>(async (request, { requestId, params }
   try {
     formData = await request.formData();
   } catch {
-    return NextResponse.json({ error: "Body inválido" }, { status: 400 });
+    return NextResponse.json({ error: "No pudimos leer los datos enviados." }, { status: 400 });
   }
 
   const fileValue = formData.get("file");
@@ -120,7 +120,7 @@ export const POST = withLogger<SaleParams>(async (request, { requestId, params }
 
   if (!file) {
     return NextResponse.json(
-      { error: "Archivo no recibido (campo 'file')" },
+      { error: "No llegó ningún archivo." },
       { status: 400 }
     );
   }

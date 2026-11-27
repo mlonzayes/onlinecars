@@ -43,12 +43,12 @@ export function ClarityCard({ projectId, allowClarity, currentPlan }: ClarityCar
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return;
       }
       toast.success(trimmed ? "Clarity conectado" : "Clarity desconectado");
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setLoading(false);
     }

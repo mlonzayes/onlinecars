@@ -115,7 +115,7 @@ export function useVehicleImport() {
         router.refresh();
       }
     } catch {
-      toast.error("Error de conexión. Revisá tu internet e intentá de nuevo.");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       setStage("preview");
     }
   }, [router, validRows]);

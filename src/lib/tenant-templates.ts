@@ -132,7 +132,7 @@ export const TENANT_TEMPLATES = {
     id: "classic",
     name: "Clásica",
     description:
-      "Fondo claro con acentos del color de tu marca. Lectura cómoda, neutral, lo que ya tenías.",
+      "Fondo claro con acentos del color de tu marca.",
     tone: "light",
     font: poppins,
     tokens: {
@@ -158,7 +158,7 @@ export const TENANT_TEMPLATES = {
     id: "dark",
     name: "Oscura",
     description:
-      "Tonos profundos con tipografía Space Grotesk. Ideal para concesionarios de alta gama y vehículos premium.",
+      "Fondo oscuro con tipografía Space Grotesk.",
     tone: "dark",
     font: spaceGrotesk,
     tokens: {
@@ -184,7 +184,7 @@ export const TENANT_TEMPLATES = {
     id: "impacto",
     name: "Impacto",
     description:
-      "Look cuadrado y directo con tipografía Unbounded y un cartel de anuncio arriba. Simple, moderno y que resalta.",
+      "Bordes rectos, tipografía Unbounded y un cartel de anuncio arriba.",
     tone: "light",
     font: unbounded,
     hasAnnouncementBar: true,

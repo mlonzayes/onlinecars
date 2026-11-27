@@ -25,48 +25,49 @@ export const DEFAULT_SECTION_ORDER: Record<SectionType, number> = {
 export const DEFAULT_SECTION_COPY: Record<SectionType, SectionDefaultCopy> = {
   hero: {
     title: "Encontrá tu próximo auto",
-    subtitle: "Buscá en nuestro stock por marca, condición o presupuesto.",
+    subtitle: "Buscá en nuestro stock por marca, condición o precio.",
     content: null,
   },
   categories: {
     title: "Categorías",
-    subtitle: "Filtrá rápido por el tipo de vehículo que buscás.",
+    subtitle: "Elegí el tipo de vehículo que buscás.",
     content: null,
   },
   about: {
     title: "Sobre nosotros",
     subtitle: null,
-    content: "Contanos un poco sobre el concesionario, su historia y lo que los hace únicos.",
+    // Sin texto por default: si el dealer no lo completa, la sección no se muestra.
+    content: null,
   },
   catalog: {
     title: "Nuestros vehículos",
-    subtitle: "Una selección curada de la mejor parte de nuestro inventario.",
+    subtitle: null,
     content: null,
   },
   brands: {
-    title: "Marcas premium",
-    subtitle: "Acceso directo a las marcas más buscadas del mercado.",
+    title: "Marcas",
+    subtitle: null,
     content: null,
   },
   gallery: {
     title: "Nuestras instalaciones",
-    subtitle: "Conocé el lugar donde te esperamos.",
+    subtitle: null,
     content: null,
   },
   financing: {
-    title: "Financiación a tu medida",
-    subtitle: "Planes que se adaptan a tu presupuesto.",
+    title: "Financiación",
+    subtitle: "Consultanos por los planes disponibles.",
     content: null,
   },
   reviews: {
     title: "Lo que dicen nuestros clientes",
-    subtitle: "Opiniones reales de quienes ya confiaron en nosotros.",
+    subtitle: null,
     content: null,
   },
   contact: {
     title: "¿Tenés alguna consulta?",
-    subtitle: "Estamos para ayudarte.",
-    content: "Escribinos y te respondemos a la brevedad.",
+    subtitle: null,
+    content: "Escribinos y te respondemos.",
   },
 };
 

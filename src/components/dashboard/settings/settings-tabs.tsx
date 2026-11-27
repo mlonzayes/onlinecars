@@ -7,7 +7,7 @@ import { Settings, Globe } from "lucide-react";
 
 const TABS = [
   { href: "/dashboard/configuracion", label: "Configuración", icon: Settings },
-  { href: "/dashboard/sitio-web", label: "Sitio Web", icon: Globe },
+  { href: "/dashboard/sitio-web", label: "Sitio web", icon: Globe },
 ] as const;
 
 export function SettingsTabs() {

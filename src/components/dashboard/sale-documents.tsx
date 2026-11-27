@@ -432,7 +432,7 @@ export function SaleDocuments({ saleId, initialDocuments }: SaleDocumentsProps) 
         open={confirmDeleteId !== null}
         onOpenChange={(open) => !open && setConfirmDeleteId(null)}
         title="Eliminar documento"
-        description="Esta acción no se puede deshacer. El archivo se borra permanentemente del storage."
+        description="Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
         destructive
         onConfirm={handleDeleteConfirmed}

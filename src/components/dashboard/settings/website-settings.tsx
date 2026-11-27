@@ -69,7 +69,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
 
   async function handleUploadLogo(file: File) {
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("El archivo no puede superar los 5MB");
+      toast.error("El archivo no puede superar los 5 MB");
       return;
     }
     
@@ -286,7 +286,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
             <ImageIcon className="h-5 w-5 text-muted-foreground" />
             Logo
           </CardTitle>
-          <CardDescription>Subí el logo que se mostrará en el header de tu sitio (JPG, PNG, WebP, máx 5MB).</CardDescription>
+          <CardDescription>Se muestra en el encabezado de tu sitio. JPG, PNG o WebP, hasta 5 MB.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-4">
@@ -322,7 +322,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
                   </Button>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">Medida ideal recomendada: 250x60 píxeles (formato horizontal). Máximo 5MB.</p>
+              <p className="text-xs text-muted-foreground">Medida recomendada: 250 × 60 píxeles, horizontal.</p>
             </div>
           </div>
         </CardContent>
@@ -387,9 +387,9 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
             Cartel de anuncio
           </CardTitle>
           <CardDescription>
-            Barra superior destacada del template &ldquo;Impacto&rdquo;.
+            Barra superior de la plantilla &ldquo;Impacto&rdquo;.
             {dealership.templateId !== "impacto"
-              ? " Elegí ese template más abajo para que se muestre."
+              ? " Elegí esa plantilla más abajo para que se muestre."
               : ""}
           </CardDescription>
         </CardHeader>
@@ -403,7 +403,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
             disabled={savingAnnouncement}
           />
           <p className="text-xs text-muted-foreground">
-            {announcement.length}/120 · Se guarda al salir del campo. Vacío = barra oculta.
+            {announcement.length}/120 · Se guarda al salir del campo. Si lo dejás vacío, la barra no se muestra.
           </p>
         </CardContent>
       </Card>

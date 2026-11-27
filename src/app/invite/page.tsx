@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users } from "lucide-react";
+import { getUserRoleLabel } from "@/lib/constants";
 import Link from "next/link";
 
 export default async function InvitePage({
@@ -27,9 +27,9 @@ export default async function InvitePage({
       <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle className="text-red-600">Enlace inválido</CardTitle>
+            <CardTitle className="text-red-600">Link inválido</CardTitle>
             <CardDescription>
-              La invitación no existe o ya fue utilizada. Pedile al dueño de la concesionaria que te envíe un nuevo enlace.
+              La invitación no existe o ya fue utilizada. Pedile un link nuevo a quien te invitó.
             </CardDescription>
           </CardHeader>
         </Card>
@@ -44,7 +44,7 @@ export default async function InvitePage({
           <CardHeader>
             <CardTitle className="text-red-600">Invitación expirada</CardTitle>
             <CardDescription>
-              Este enlace caducó el {invite.expiresAt.toLocaleDateString()}. Pedí un nuevo enlace de invitación.
+              Este link venció el {invite.expiresAt.toLocaleDateString("es-AR")}. Pedile uno nuevo a quien te invitó.
             </CardDescription>
           </CardHeader>
         </Card>
@@ -94,15 +94,12 @@ export default async function InvitePage({
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
-      <Card className="w-full max-w-md text-center shadow-lg">
+      <Card className="w-full max-w-md text-center">
         <CardHeader className="space-y-4 pb-6">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
-            <Users className="h-8 w-8 text-blue-600" />
-          </div>
-          <CardTitle className="text-2xl">Unite al equipo</CardTitle>
+          <CardTitle className="text-2xl">{invite.dealership.name} te invitó a motorflow</CardTitle>
           <CardDescription className="text-base">
-            Te invitaron a unirte como <strong>Vendedor</strong> a la concesionaria{" "}
-            <span className="font-semibold text-foreground">{invite.dealership.name}</span>.
+            Vas a entrar al panel con el rol{" "}
+            <strong>{getUserRoleLabel(invite.role)}</strong>.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -112,7 +109,7 @@ export default async function InvitePage({
             nativeButton={false}
             render={<Link href={`${signUpUrl}?redirect_url=${inviteRedirect}`} />}
           >
-            Crear cuenta y Aceptar Invitación
+            Crear cuenta y aceptar
           </Button>
           <div className="text-sm text-muted-foreground">
             ¿Ya tenés cuenta?{" "}

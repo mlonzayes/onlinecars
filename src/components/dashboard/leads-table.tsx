@@ -84,7 +84,7 @@ const SOURCE_LABELS: Record<string, string> = {
 // Radix, hay que pasarle el label vía render fn (ver SelectValue abajo).
 const SOURCE_FILTER_LABELS: Record<string, string> = {
   all: "Todas las fuentes",
-  web: "Sitio Web",
+  web: "Sitio web",
   whatsapp: "WhatsApp",
   mercadolibre: "Mercado Libre",
 };

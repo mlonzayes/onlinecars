@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,8 +47,8 @@ export function UsersTab({
       if (!res.ok) throw new Error("Error al guardar");
       toast.success(
         next
-          ? "Vendedores y editores ahora pueden ver el precio de costo"
-          : "Solo admins ven el precio de costo"
+          ? "El equipo ya puede ver el precio de costo"
+          : "Solo los administradores ven el precio de costo"
       );
     } catch {
       setCostsToggle(previous);
@@ -73,7 +74,7 @@ export function UsersTab({
       if (!res.ok) {
         throw new Error("Error al generar el link");
       }
-      toast.success("Link mágico generado. Copialo y envialo al vendedor.");
+      toast.success("Link de invitación creado. Copialo y mandáselo a la persona.");
       // Refrescar los datos del server (nueva invitación) sin remontar los Tabs:
       // un window.location.reload() reiniciaba la tab activa a "General".
       router.refresh();
@@ -110,21 +111,24 @@ export function UsersTab({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-semibold">Cuentas y Accesos</h2>
+          <h2 className="text-xl font-semibold">Usuarios y accesos</h2>
           <p className="text-sm text-muted-foreground">
-            Gestioná quién tiene acceso a la concesionaria. Límite: {limits.maxUsers === Infinity ? "Ilimitado" : limits.maxUsers} usuarios.
+            Quién puede entrar al panel de tu concesionario. Límite: {limits.maxUsers === Infinity ? "Ilimitado" : limits.maxUsers} usuarios.
           </p>
         </div>
         <Button onClick={handleCreateInvite} disabled={!canInvite || loading}>
           <Users className="mr-2 h-4 w-4" />
-          Invitar Vendedor
+          Invitar usuario
         </Button>
       </div>
 
       {!canInvite && (
         <div className="rounded-md bg-yellow-50 p-4 border border-yellow-200">
           <p className="text-sm text-yellow-800">
-            Alcanzaste el límite de usuarios de tu plan ({limits.maxUsers}). Mejorá tu plan para agregar más vendedores.
+            Alcanzaste el límite de usuarios de tu plan ({limits.maxUsers}).{" "}
+            <Link href="/dashboard/configuracion?tab=suscripcion" className="font-medium underline">
+              Ver planes
+            </Link>
           </p>
         </div>
       )}
@@ -133,7 +137,7 @@ export function UsersTab({
       {invites.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Enlaces Mágicos Activos</CardTitle>
+            <CardTitle className="text-lg">Invitaciones pendientes</CardTitle>
             <CardDescription>
               Compartí estos enlaces con tus vendedores para que creen su cuenta. Son de un solo uso.
             </CardDescription>
@@ -167,7 +171,7 @@ export function UsersTab({
       {/* Usuarios Activos */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">Usuarios Activos</CardTitle>
+          <CardTitle className="text-lg">Usuarios activos</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -190,16 +194,15 @@ export function UsersTab({
         <CardHeader>
           <CardTitle className="text-lg">Visibilidad del precio de costo</CardTitle>
           <CardDescription>
-            Los admins siempre ven el precio de costo de los vehículos.
-            Podés habilitar que vendedores y editores también lo vean.
+            Los administradores siempre ven el precio de costo de los vehículos.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <label className="flex items-center justify-between gap-4 cursor-pointer">
             <div className="space-y-0.5">
-              <p className="text-sm font-medium">Mostrar a vendedores y editores</p>
+              <p className="text-sm font-medium">Mostrar también al resto del equipo</p>
               <p className="text-xs text-muted-foreground">
-                Si está desactivado, solo los admins pueden ver el costo de compra.
+                Vendedores y usuarios de solo lectura.
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -225,7 +228,7 @@ export function UsersTab({
         open={confirmInviteId !== null}
         onOpenChange={(open) => !open && setConfirmInviteId(null)}
         title="Cancelar invitación"
-        description="El link mágico va a quedar inválido. La persona ya no podrá usarlo para crear su cuenta."
+        description="El link deja de funcionar y la persona ya no va a poder crear su cuenta con él."
         confirmLabel="Cancelar invitación"
         destructive
         onConfirm={handleDeleteInviteConfirmed}

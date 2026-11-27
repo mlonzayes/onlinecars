@@ -284,8 +284,8 @@ function BasicInfoTab({ register, control, errors, disabled, onCatalogSelect }: 
               <div>
                 <p className="text-sm font-medium">Stock ilimitado</p>
                 <p className="text-xs text-muted-foreground">
-                  Ideal para 0km: al vender, la publicación NO se bloquea ni se marca
-                  como vendida. La podés vender las veces que quieras.
+                  Para 0 km: al registrar una venta, la publicación sigue activa y no
+                  se marca como vendida. Podés venderla las veces que quieras.
                 </p>
               </div>
               <Switch
@@ -335,7 +335,7 @@ function BasicInfoTab({ register, control, errors, disabled, onCatalogSelect }: 
         />
         <FieldError message={errorMessage(errors, "licensePlate")} />
         <p className="text-xs text-muted-foreground">
-          Útil para identificar el vehículo cuando hay varios similares en stock. En 0 km dejala vacía si todavía no se patentó.
+          En 0 km dejala vacía si todavía no se patentó.
         </p>
       </div>
     </div>

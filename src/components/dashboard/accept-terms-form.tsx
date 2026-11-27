@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export function AcceptTermsForm() {
@@ -22,20 +22,17 @@ export function AcceptTermsForm() {
       // Navegación dura: el gate del dashboard re-evalúa fresco con la aceptación ya registrada.
       window.location.href = "/dashboard";
     } catch {
-      toast.error("No se pudo registrar la aceptación. Intentá de nuevo.");
+      toast.error("No se pudo registrar la aceptación. Probá de nuevo.");
       setLoading(false);
     }
   }
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Actualizamos nuestros términos</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="space-y-5 pt-6">
         <p className="text-sm text-muted-foreground">
-          Actualizamos los Términos y Condiciones y la Política de Privacidad. Para seguir
-          usando motorflow, revisalos y aceptá la nueva versión.
+          Cambiamos los Términos y Condiciones y la Política de Privacidad. Revisalos antes
+          de aceptar.
         </p>
 
         <div className="space-y-1.5">

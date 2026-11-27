@@ -116,7 +116,7 @@ export function OnboardingForm() {
             <Input id="slug" placeholder="automotores-garcia" value={fields.slug} onChange={handleSlugChange} />
             {fields.slug && (
               <p className="text-xs text-muted-foreground">
-                Tu sitio quedará en:{" "}
+                Tu sitio va a quedar en:{" "}
                 <span className="font-medium text-foreground">{fields.slug}.motorflowapp.com</span>
               </p>
             )}

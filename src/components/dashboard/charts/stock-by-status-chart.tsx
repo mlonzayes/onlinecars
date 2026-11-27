@@ -33,7 +33,7 @@ export function StockByStatusChart({ data }: StockByStatusChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Stock por status</CardTitle>
+        <CardTitle>Stock por estado</CardTitle>
         <CardDescription>
           {total} vehículos en el catálogo
         </CardDescription>

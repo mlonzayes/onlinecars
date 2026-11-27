@@ -113,7 +113,7 @@ export function SectionConfigControls<T extends SectionType>({
     return (
       <div className="space-y-4">
         <div className="space-y-2">
-          <Label>Opacidad del overlay ({c.overlay}%)</Label>
+          <Label>Oscurecer la imagen ({c.overlay}%)</Label>
           <Slider
             min={0}
             max={100}
@@ -149,7 +149,7 @@ export function SectionConfigControls<T extends SectionType>({
         <SwitchRow
           id="hero-show-quick-actions"
           label="Mostrar tarjetas de acción rápida"
-          helperText="3 tarjetas al pie (Catálogo, Vender mi auto, Contacto). Sugerencia: usá una u otra opción, no ambas, para no saturar el hero."
+          helperText="3 tarjetas al pie de la portada (Catálogo, Vender mi auto, Contacto). Con el buscador activado, la portada queda cargada."
           checked={c.showQuickActions}
           onChange={(next) =>
             update("showQuickActions" as keyof SectionConfigByType[T], next as SectionConfigByType[T][keyof SectionConfigByType[T]])
@@ -186,7 +186,6 @@ export function SectionConfigControls<T extends SectionType>({
         <SwitchRow
           id="catalog-show-filters"
           label="Mostrar filtros"
-          helperText="Permite filtrar el catálogo en el sitio público."
           checked={c.showFilters}
           onChange={(next) =>
             update("showFilters" as keyof SectionConfigByType[T], next as SectionConfigByType[T][keyof SectionConfigByType[T]])
@@ -256,7 +255,6 @@ export function SectionConfigControls<T extends SectionType>({
       <SwitchRow
         id="financing-show-cta"
         label="Mostrar botón de cotización"
-        helperText="Llamado a la acción para consultar planes."
         checked={c.showCalculatorCta}
         onChange={(next) =>
           update("showCalculatorCta" as keyof SectionConfigByType[T], next as SectionConfigByType[T][keyof SectionConfigByType[T]])

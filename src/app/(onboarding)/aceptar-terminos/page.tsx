@@ -6,7 +6,7 @@ export default function AceptarTerminosPage() {
       <div className="mb-8 text-center">
         <h1 className="text-2xl font-bold">Términos actualizados</h1>
         <p className="mt-2 text-muted-foreground">
-          Necesitamos que aceptes la nueva versión para continuar.
+          Para seguir usando motorflow, aceptá la nueva versión.
         </p>
       </div>
       <AcceptTermsForm />

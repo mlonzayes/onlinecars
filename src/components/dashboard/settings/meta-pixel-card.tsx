@@ -180,7 +180,7 @@ export function MetaPixelCard({
             type="password"
             value={localToken}
             onChange={(e) => setLocalToken(e.target.value)}
-            placeholder={tokenSaved ? "Guardado — escribí uno nuevo para reemplazarlo" : "EAAG..."}
+            placeholder={tokenSaved ? "Guardado. Escribí uno nuevo para reemplazarlo" : "EAAG..."}
             disabled={isLocked}
             autoComplete="off"
           />

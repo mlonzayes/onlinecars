@@ -203,7 +203,7 @@ export function QuotationsTable({
       }
       if (failed > 0) {
         toast.error(
-          `${failed} ${failed === 1 ? "cotización no se pudo" : "cotizaciones no se pudieron"} eliminar (las aceptadas son histórico y no se borran)`,
+          `${failed} ${failed === 1 ? "cotización no se pudo" : "cotizaciones no se pudieron"} eliminar (las aceptadas quedan en el historial)`,
           { duration: TOAST_DURATION }
         );
       }
@@ -484,7 +484,7 @@ export function QuotationsTable({
         open={confirmDeleteId !== null}
         onOpenChange={(open) => !open && setConfirmDeleteId(null)}
         title="Eliminar cotización"
-        description="Se va a eliminar la cotización de forma permanente. Solo se pueden eliminar las pendientes o rechazadas — las aceptadas son histórico."
+        description="Se va a eliminar la cotización de forma permanente. Solo se pueden eliminar las pendientes o rechazadas. Las aceptadas quedan en el historial."
         confirmLabel="Eliminar"
         destructive
         onConfirm={confirmDelete}
@@ -498,7 +498,7 @@ export function QuotationsTable({
             ? "Eliminar cotización"
             : `Eliminar ${selectedCount} cotizaciones`
         }
-        description="Las pendientes y rechazadas se eliminarán de forma permanente. Las aceptadas se ignoran (son histórico de operaciones cerradas)."
+        description="Las pendientes y rechazadas se van a eliminar. Las aceptadas quedan en el historial."
         confirmLabel="Eliminar"
         destructive
         onConfirm={bulkDelete}
@@ -512,7 +512,7 @@ export function QuotationsTable({
             ? "Rechazar cotización"
             : `Rechazar ${selectedCount} cotizaciones`
         }
-        description="Las cotizaciones pendientes vigentes se marcarán como rechazadas. Las que ya tengan otro estado se ignoran."
+        description="Las cotizaciones pendientes vigentes se van a marcar como rechazadas. Las que ya tengan otro estado se ignoran."
         confirmLabel={
           selectedCount === 1 ? "Rechazar cotización" : "Rechazar cotizaciones"
         }

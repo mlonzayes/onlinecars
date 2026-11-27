@@ -25,7 +25,7 @@ interface WhatsappFabCardProps {
   currentPlan: string;
 }
 
-const DEFAULT_MESSAGE_PREVIEW = "Hola! Vi su sitio web y me gustaría consultar.";
+const DEFAULT_MESSAGE_PREVIEW = "¡Hola! Vi su sitio web y me gustaría consultar.";
 const MAX_LENGTH = 280;
 
 export function WhatsappFabCard({
@@ -135,7 +135,7 @@ export function WhatsappFabCard({
             maxLength={MAX_LENGTH + 50}
           />
           <p className="text-xs text-muted-foreground">
-            Texto que se carga automáticamente cuando un visitante abre el chat. Vacío = usa el mensaje genérico.
+            Texto que se carga automáticamente cuando un visitante abre el chat. Si lo dejás vacío, se usa el mensaje genérico.
           </p>
         </div>
 

@@ -95,7 +95,7 @@ export default async function CuentaPausadaPage({
               Tenés hasta el {formatDate(overdue.deadline)} ({overdue.daysLeft} días) para abonar.
             </p>
             <p className="mt-1.5 text-red-800">
-              Pasado ese plazo, tu cuenta y todos tus datos se eliminarán de forma
+              Pasado ese plazo, tu cuenta y todos tus datos se van a eliminar de forma
               permanente. Si querés dar de baja el servicio y exportar tu información,
               primero tenés que saldar el monto adeudado.
             </p>

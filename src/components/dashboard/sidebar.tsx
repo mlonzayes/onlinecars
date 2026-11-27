@@ -64,7 +64,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "Sitio público",
     items: [
-      { label: "Sitio Web", href: "/dashboard/sitio-web", icon: Globe },
+      { label: "Sitio web", href: "/dashboard/sitio-web", icon: Globe },
       { label: "Portales", href: "/dashboard/portales", icon: Store },
     ],
   },

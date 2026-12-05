@@ -2,14 +2,16 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { POST_CATEGORIES } from "@/data/post-types";
 import { isSuperAdmin } from "@/lib/super-admin";
-import { createBlogDraft, listBlogPosts } from "@/lib/services/blog/drafts";
+import { SITE_URL } from "@/lib/seo";
+import { createBlogDraft, listBlogPosts, publishBlogPost } from "@/lib/services/blog/drafts";
 import { runTool } from "../run-tool";
 import type { McpContext } from "../context";
 import { day } from "./format";
 
 /**
- * Blog de la WEB PRINCIPAL (motorflowapp.com). Lo usa la tarea programada de
- * Claude que escribe una nota por día.
+ * Blog de la WEB PRINCIPAL (motorflowapp.com). La tarea programada de Claude
+ * escribe un borrador por día; `publicar_nota_blog` lo publica cuando el
+ * super-admin lo pide después de leerlo.
  *
  * Se registra SOLO para super-admins y SOLO en el canal "mcp":
  * - Un dealer conectado a Claude no tiene que ver ni poder usar estas tools.
@@ -57,6 +59,7 @@ export function registerBlogTools(server: McpServer, ctx: McpContext): void {
       runTool(ctx, "listar_notas_blog", async () => {
         const posts = await listBlogPosts(ctx, cantidad);
         return posts.map((p) => ({
+          id: p.id,
           titulo: p.title,
           ruta: `/blog/${p.slug}`,
           categoria: p.category,
@@ -95,6 +98,39 @@ export function registerBlogTools(server: McpServer, ctx: McpContext): void {
           titulo: post.title,
           ruta: `/blog/${post.slug}`,
           revisar: `${ctx.appOrigin}/admin/blog/${post.id}`,
+        };
+      })
+  );
+
+  server.registerTool(
+    "publicar_nota_blog",
+    {
+      title: "Publicar una nota del blog de motorflow",
+      description:
+        "Publica en motorflowapp.com una nota que ya existe (borrador). Usala SOLO cuando el usuario lo pide " +
+        "explícitamente después de leer la nota; nunca en la tarea automática. Si la nota tiene algún " +
+        "[DATO: …] pendiente no se publica. Sin fecha sale ahora; con fecha futura queda programada.",
+      inputSchema: z.object({
+        nota: z.string().describe("id, slug o ruta (/blog/<slug>) de la nota, de listar_notas_blog."),
+        fecha: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+          .optional()
+          .describe("Fecha de salida en hora argentina, formato YYYY-MM-DDTHH:mm. Vacío = ahora."),
+      }),
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    },
+    ({ nota, fecha }) =>
+      runTool(ctx, "publicar_nota_blog", async () => {
+        const post = await publishBlogPost(ctx, nota, fecha);
+        const future = post.publishedAt !== null && post.publishedAt.getTime() > Date.now();
+        return {
+          mensaje: future
+            ? "Nota programada. Aparece en el blog a esa hora (puede tardar hasta 1 h por la cache)."
+            : "Nota publicada. Puede tardar hasta 1 h en verse en el listado por la cache.",
+          titulo: post.title,
+          url: `${SITE_URL}/blog/${post.slug}`,
+          sale: post.publishedAt?.toISOString() ?? null,
         };
       })
   );

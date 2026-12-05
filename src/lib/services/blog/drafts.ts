@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 import { isSuperAdmin } from "@/lib/super-admin";
 import { slugify } from "@/lib/blog-slug";
-import { toBlogPostData } from "@/lib/blog-admin";
+import { toArLocalInput, toBlogPostData, toFormValues } from "@/lib/blog-admin";
 import { invalidateBlogPosts } from "@/lib/blog-posts";
 import { blogPostSchema } from "@/lib/validators/blog-post";
 import type { PostCategory, PostFaq, PostSource } from "@/data/post-types";
@@ -16,7 +16,8 @@ import { logMeta, type ServiceContext } from "../context";
  * concesionario: el único guard es super-admin, y el dealership del contexto
  * no se usa para nada más.
  *
- * Solo crea BORRADORES. Publicar sigue siendo a mano desde /admin/blog: una
+ * `createBlogDraft` solo crea BORRADORES. `publishBlogPost` publica, pero lo
+ * llama la IA solo cuando el super-admin lo pide después de leer la nota: una
  * nota de IA publicada sin leer es lo que Google castiga como contenido
  * masivo, y arrastra a todo el dominio.
  */
@@ -83,6 +84,39 @@ export async function createBlogDraft(ctx: ServiceContext, input: BlogDraftInput
   invalidateBlogPosts();
   logger.info(ctx.requestId, "blog.draft.created", logMeta(ctx, { postId: created.id }));
   return created;
+}
+
+/**
+ * Publica una nota existente (por id o slug). Pasa por el mismo `blogPostSchema`
+ * que el editor, así que una nota con `[DATO: …]` pendiente NO se publica.
+ * `publishAt` en hora argentina ("YYYY-MM-DDTHH:mm"); sin fecha, sale ahora.
+ * Con fecha futura queda programada (ver BlogPost.publishedAt).
+ */
+export async function publishBlogPost(ctx: ServiceContext, idOrSlug: string, publishAt?: string) {
+  assertSuperAdmin(ctx, "blog.publish");
+
+  const key = idOrSlug.trim().replace(/^\/?blog\//, "");
+  const row = await prisma.blogPost.findFirst({ where: { OR: [{ id: key }, { slug: key }] } });
+  if (!row) throw new ServiceError("not_found", "No encontré esa nota. Usá el id o la ruta de listar_notas_blog.");
+
+  const parsed = blogPostSchema.safeParse({
+    ...toFormValues(row),
+    status: "published",
+    publishAt: publishAt ?? toArLocalInput(new Date()),
+  });
+  if (!parsed.success) {
+    const problems = parsed.error.issues.map((i) => i.message).join("; ");
+    throw new ServiceError("invalid_input", `La nota no se publicó: ${problems}`);
+  }
+
+  const updated = await prisma.blogPost.update({
+    where: { id: row.id },
+    data: toBlogPostData(parsed.data),
+    select: { id: true, slug: true, title: true, publishedAt: true },
+  });
+  invalidateBlogPosts();
+  logger.info(ctx.requestId, "blog.published", logMeta(ctx, { postId: updated.id }));
+  return updated;
 }
 
 /** Notas existentes, para no repetir temas y linkear entre notas. */

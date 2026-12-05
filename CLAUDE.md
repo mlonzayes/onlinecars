@@ -335,10 +335,11 @@ Deja que el dealer opere el panel desde Claude o ChatGPT ("cargame este auto",
   `eliminar_gasto`), negocio (`resumen_negocio`, `stock_inmovilizado`, `cotizacion_dolar`),
   `listar_leads`/`ver_lead`, `listar_ventas`/`ver_venta`, `listar_cotizaciones`,
   `listar_opiniones` y `estado_mercadolibre`. Una tool por archivo temático en `src/lib/mcp/tools/`.
-- **Blog de la web principal (`tools/blog.ts`):** `listar_notas_blog` y `crear_borrador_blog`. Se registran
-  SOLO para super-admins y SOLO con `source: "mcp"` (si no, aparecerían en el chat de los dealers).
-  Solo crean borradores; se publica a mano desde `/admin/blog`. Las usa la tarea programada de Claude
-  que escribe una nota por día (prompt en `docs/blog-diario-prompt.md`).
+- **Blog de la web principal (`tools/blog.ts`):** `listar_notas_blog`, `crear_borrador_blog` y
+  `publicar_nota_blog`. Se registran SOLO para super-admins y SOLO con `source: "mcp"` (si no,
+  aparecerían en el chat de los dealers). La tarea programada de Claude crea un borrador por día
+  (prompt en `docs/blog-diario-prompt.md`) y nunca publica; `publicar_nota_blog` se usa cuando el
+  super-admin lo pide, y pasa por `blogPostSchema` (un `[DATO: …]` pendiente bloquea).
 - **Nunca sumar ARS con USD sin convertir.** `resumen_negocio` convierte costo y gastos a
   la moneda de cada venta y totaliza por moneda; el dashboard (`dashboard-financials.ts`)
   pasa todo a pesos con la cotización del dealer. Los dos usan la cotización de hoy.

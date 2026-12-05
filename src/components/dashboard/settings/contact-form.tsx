@@ -69,10 +69,10 @@ export function ContactForm({ dealership }: ContactFormProps) {
 
       if (!response.ok) {
         const data = (await response.json()) as { error?: string };
-        throw new Error(data.error ?? "Error al guardar");
+        throw new Error(data.error ?? "No se pudo guardar. Probá de nuevo.");
       }
 
-      toast.success("Información actualizada correctamente");
+      toast.success("Datos guardados.");
     } catch (err) {
       const message = err instanceof Error ? err.message : "Error al guardar los datos";
       toast.error(message);

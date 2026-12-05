@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { CHAT_COPY } from "@/lib/chat/copy";
@@ -19,7 +19,7 @@ export function AiChatLauncher({ enabled, contactHref }: AiChatLauncherProps) {
   return (
     <Sheet>
       <SheetTrigger render={<Button variant="outline" size="sm" className="h-8 gap-1.5" />}>
-        <Sparkles className="size-3.5" />
+        <MessageSquare className="size-3.5" />
         <span className="hidden sm:inline">{CHAT_COPY.launcher}</span>
       </SheetTrigger>
       <SheetContent side="right" className="w-full gap-0 sm:max-w-md">

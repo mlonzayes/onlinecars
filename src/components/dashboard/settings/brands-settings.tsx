@@ -71,7 +71,7 @@ export function BrandsSettings({ selectedBrandIds, onChange }: BrandsSettingsPro
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <h3 className="text-sm font-medium">Marcas Oficiales</h3>
+        <h3 className="text-sm font-medium">Marcas que trabajás</h3>
         <p className="text-xs text-muted-foreground">
           Seleccioná las marcas que representás. Aparecen con prioridad en el carrusel del sitio público.
         </p>

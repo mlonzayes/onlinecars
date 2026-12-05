@@ -70,10 +70,10 @@ interface SalesTableProps {
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Borrador",
-  reserved: "Reservado",
+  reserved: "Reservada",
   in_progress: "En curso",
-  completed: "Completado",
-  cancelled: "Cancelado",
+  completed: "Completada",
+  cancelled: "Cancelada",
 };
 
 const STATUS_STYLES: Record<string, string> = {
@@ -206,7 +206,7 @@ export function SalesTable({
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               status: "cancelled",
-              cancelReason: "Cancelada en lote desde el dashboard",
+              cancelReason: "Cancelada en lote",
             }),
           })
         )
@@ -228,7 +228,7 @@ export function SalesTable({
       }
       if (failed > 0) {
         toast.error(
-          `${failed} ${failed === 1 ? "venta no se pudo" : "ventas no se pudieron"} cancelar (transición no permitida)`,
+          `${failed} ${failed === 1 ? "venta no se pudo" : "ventas no se pudieron"} cancelar (ya estaban completadas o canceladas)`,
           { duration: TOAST_DURATION }
         );
       }
@@ -445,7 +445,7 @@ export function SalesTable({
             ? "Cancelar venta"
             : `Cancelar ${selectedCount} ventas`
         }
-        description="Las ventas se van a marcar como canceladas. Los vehículos asociados volverán a quedar disponibles. Las que ya estén completadas no se pueden cancelar — vas a ver el detalle en el toast."
+        description="Las ventas se van a marcar como canceladas. Los vehículos vuelven a quedar disponibles. Las completadas no se pueden cancelar."
         confirmLabel={selectedCount === 1 ? "Cancelar venta" : "Cancelar ventas"}
         cancelLabel="Volver"
         destructive

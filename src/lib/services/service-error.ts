@@ -6,6 +6,7 @@ export const SERVICE_ERROR_CODES = [
   "account_blocked",
   "plan_limit",
   "conflict",
+  "invalid_input",
 ] as const;
 export type ServiceErrorCode = (typeof SERVICE_ERROR_CODES)[number];
 
@@ -15,6 +16,7 @@ export const SERVICE_ERROR_HTTP_STATUS: Record<ServiceErrorCode, number> = {
   account_blocked: 403,
   plan_limit: 403,
   conflict: 409,
+  invalid_input: 400,
 };
 
 /**

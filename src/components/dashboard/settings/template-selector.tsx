@@ -121,7 +121,7 @@ export function TemplateSelector({ currentTemplateId }: TemplateSelectorProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Palette className="h-5 w-5 text-violet-500" />
+          <Palette className="h-5 w-5 text-muted-foreground" />
           Plantilla del sitio
         </CardTitle>
         <CardDescription>

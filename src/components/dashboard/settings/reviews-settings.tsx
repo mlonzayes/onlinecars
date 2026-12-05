@@ -79,11 +79,11 @@ export function ReviewsSettings({ initialReviews }: ReviewsSettingsProps) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <MessageSquareQuote className="h-4 w-4 text-purple-500" />
+          <MessageSquareQuote className="h-4 w-4 text-muted-foreground" />
           Opiniones de clientes
         </CardTitle>
         <CardDescription>
-          Moderá las reseñas antes de que aparezcan en la web pública.
+          Aprobá las opiniones antes de que aparezcan en tu sitio.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -94,8 +94,8 @@ export function ReviewsSettings({ initialReviews }: ReviewsSettingsProps) {
             </div>
             <p className="mt-4 text-sm font-semibold">No hay opiniones todavía</p>
             <p className="mt-1 max-w-sm text-xs text-muted-foreground">
-              Tus clientes aún no dejaron testimonios. Compartiles el link público
-              para que empiecen a opinar.
+              Cuando un cliente deje una opinión desde tu sitio, va a aparecer acá
+              para que la apruebes.
             </p>
           </div>
         ) : (
@@ -196,7 +196,7 @@ export function ReviewsSettings({ initialReviews }: ReviewsSettingsProps) {
       open={confirmDeleteId !== null}
       onOpenChange={(open) => !open && setConfirmDeleteId(null)}
       title="Eliminar opinión"
-      description="Esta acción no se puede deshacer. La reseña desaparece permanentemente."
+      description="Esta acción no se puede deshacer."
       confirmLabel="Eliminar"
       destructive
       onConfirm={handleDeleteConfirmed}

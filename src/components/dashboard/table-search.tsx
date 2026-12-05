@@ -36,6 +36,9 @@ export function TableSearch({
   // actualizaba la URL y eso se sentía como lag al escribir.
   const initial = searchParams?.get("q") ?? "";
   const [value, setValue] = useState(initial);
+  // Lo último que se buscó: sirve para mostrar el aviso de "Enter" solo si hay algo sin buscar.
+  const [submitted, setSubmitted] = useState(initial);
+  const [tooShort, setTooShort] = useState(false);
 
   function executeSearch(searchTerm: string) {
     const params = new URLSearchParams(searchParams?.toString() ?? "");
@@ -43,8 +46,11 @@ export function TableSearch({
     
     // Evitar búsquedas de menos de 3 caracteres (salvo que sea para vaciar)
     if (trimmed.length > 0 && trimmed.length < 3) {
+      setTooShort(true);
       return;
     }
+    setTooShort(false);
+    setSubmitted(trimmed);
 
     if (trimmed) {
       params.set("q", trimmed);
@@ -77,12 +83,26 @@ export function TableSearch({
       <Input
         type="text"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setTooShort(false);
+        }}
         onKeyDown={handleKeyDown}
-        placeholder={placeholder + " (Presioná Enter para buscar)"}
-        className="pl-9 pr-9"
+        placeholder={placeholder}
+        title="Presioná Enter para buscar"
+        className="pl-9 pr-20"
         aria-label={ariaLabel}
       />
+      {value.trim() !== submitted && value.trim().length > 0 && (
+        <kbd className="pointer-events-none absolute right-9 top-1/2 -translate-y-1/2 rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+          Enter
+        </kbd>
+      )}
+      {tooShort && (
+        <p className="absolute left-0 top-full mt-1 text-xs text-muted-foreground">
+          Escribí al menos 3 letras.
+        </p>
+      )}
       {value && (
         <button
           type="button"

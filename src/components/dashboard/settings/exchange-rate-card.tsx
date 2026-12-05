@@ -57,12 +57,12 @@ export function ExchangeRateCard({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return;
       }
       toast.success("Cotización actualizada");
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setLoading(false);
     }
@@ -72,7 +72,7 @@ export function ExchangeRateCard({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <DollarSign className="h-4 w-4 text-emerald-600" />
+          <DollarSign className="h-4 w-4 text-muted-foreground" />
           Cotización del dólar
         </CardTitle>
         <CardDescription>

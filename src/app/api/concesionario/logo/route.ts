@@ -40,13 +40,13 @@ export const POST = withLogger(async (request, { requestId }) => {
   try {
     formData = await request.formData();
   } catch {
-    return NextResponse.json({ error: "FormData inválido" }, { status: 400 });
+    return NextResponse.json({ error: "No pudimos leer los datos enviados." }, { status: 400 });
   }
 
   const fileValue = formData.get("file");
   const file = fileValue instanceof File ? fileValue : null;
   if (!file) {
-    return NextResponse.json({ error: "Archivo no recibido (campo 'file')" }, { status: 400 });
+    return NextResponse.json({ error: "No llegó ningún archivo." }, { status: 400 });
   }
 
   if (file.size > MAX_LOGO_BYTES) {

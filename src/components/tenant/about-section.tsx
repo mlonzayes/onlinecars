@@ -20,6 +20,9 @@ export function AboutSection({ section, media }: AboutSectionProps) {
   const aboutImage = media.find((m) => m.purpose === "about_image");
   const layout = config.layout;
 
+  // Sin texto ni foto no hay nada que contar: mejor no mostrar una sección vacía.
+  if (!section.content && !section.subtitle && !aboutImage) return null;
+
   const textBlock = (
     <div className="space-y-4">
       {section.subtitle && (

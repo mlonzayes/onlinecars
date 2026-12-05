@@ -30,7 +30,7 @@ export async function deleteVehicle(ctx: ServiceContext, vehicleId: string): Pro
       logger.warn(ctx.requestId, `${EVENT}.fk_violation`, logMeta(ctx, { vehicleId, constraint }));
       throw new ServiceError(
         "conflict",
-        `No se puede eliminar: el vehículo tiene registros asociados que lo protegen (${constraint}).`
+        "No se puede eliminar: el vehículo tiene una venta u otros registros asociados."
       );
     }
     throw error;

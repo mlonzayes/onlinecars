@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { BarChart3, Sparkles, Lock, ShieldCheck } from "lucide-react";
+import { BarChart3, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PlanLockedNotice } from "./plan-locked-notice";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 
 interface MetaPixelCardProps {
@@ -57,12 +58,12 @@ export function MetaPixelCard({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return false;
       }
       return true;
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       return false;
     } finally {
       setLoading(false);
@@ -108,35 +109,20 @@ export function MetaPixelCard({
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-blue-600" />
+              <BarChart3 className="h-4 w-4 text-muted-foreground" />
               Píxel de Meta (Facebook e Instagram)
             </CardTitle>
             <CardDescription>
               Medí las visitas y las consultas que generan tus publicidades. Los
-              datos van a TU cuenta de Meta, no a la nuestra.
+              datos quedan en tu cuenta de Meta.
             </CardDescription>
           </div>
-          {isLocked && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
-              <Sparkles className="h-3 w-3" />
-              Plan Media o superior
-            </span>
-          )}
         </div>
       </CardHeader>
 
       <CardContent className="space-y-5">
         {isLocked && (
-          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <div>
-              <p className="font-medium">Tu plan actual ({currentPlan}) no incluye esta feature.</p>
-              <p className="mt-1 text-xs text-amber-800">
-                Mejorá al plan Media o superior para medir tus campañas y saber
-                cuánto te cuesta cada consulta.
-              </p>
-            </div>
-          </div>
+          <PlanLockedNotice currentPlan={currentPlan} reason="Medí cuánto te cuesta cada consulta que llega de tus publicidades." />
         )}
 
         <label className="flex cursor-pointer items-center justify-between gap-4">
@@ -168,7 +154,7 @@ export function MetaPixelCard({
           />
           {pixelIdInvalid ? (
             <p className="text-xs text-destructive">
-              El ID son solo números (15-16 dígitos). Copialo del Administrador
+              El ID son solo números (entre 10 y 20 dígitos). Copialo del Administrador
               de eventos de Meta.
             </p>
           ) : (
@@ -194,7 +180,7 @@ export function MetaPixelCard({
             type="password"
             value={localToken}
             onChange={(e) => setLocalToken(e.target.value)}
-            placeholder={tokenSaved ? "Guardado — escribí uno nuevo para reemplazarlo" : "EAAG..."}
+            placeholder={tokenSaved ? "Guardado. Escribí uno nuevo para reemplazarlo" : "EAAG..."}
             disabled={isLocked}
             autoComplete="off"
           />

@@ -47,7 +47,7 @@ export default async function SitioWebPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Sitio Web</h1>
+          <h1 className="text-2xl font-bold">Sitio web</h1>
           <p className="text-muted-foreground">Personalizá la apariencia y contenido de tu sitio público.</p>
         </div>
         <Link
@@ -65,8 +65,6 @@ export default async function SitioWebPage() {
           <CardTitle>Secciones del sitio</CardTitle>
           <CardDescription>
             Activá, ordená y editá las secciones que se muestran en tu sitio público.
-            Los paneles de marcas y opiniones ahora viven dentro del editor de
-            sus respectivas secciones (botón &ldquo;Editar&rdquo;).
           </CardDescription>
         </CardHeader>
         <CardContent>

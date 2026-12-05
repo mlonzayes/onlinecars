@@ -49,7 +49,7 @@ export const GET = withLogger<LeadParams>(async (_request, { requestId, params }
       dealershipId: dealership.id,
       leadId: id,
     });
-    return NextResponse.json({ error: "Lead no encontrado" }, { status: 404 });
+    return NextResponse.json({ error: "Consulta no encontrada" }, { status: 404 });
   }
 
   if (lead.status === "new") {
@@ -139,7 +139,7 @@ export const PATCH = withLogger<LeadParams>(async (request, { requestId, params 
         dealershipId: dealership.id,
         leadId: id,
       });
-      return NextResponse.json({ error: "Lead no encontrado" }, { status: 404 });
+      return NextResponse.json({ error: "Consulta no encontrada" }, { status: 404 });
     }
     throw error;
   }
@@ -188,7 +188,7 @@ export const DELETE = withLogger<LeadParams>(async (_request, { requestId, param
         dealershipId: dealership.id,
         leadId: id,
       });
-      return NextResponse.json({ error: "Lead no encontrado" }, { status: 404 });
+      return NextResponse.json({ error: "Consulta no encontrada" }, { status: 404 });
     }
     throw error;
   }

@@ -8,7 +8,7 @@ interface WhatsAppFabProps {
   message?: string | null;
 }
 
-const DEFAULT_MESSAGE = "Hola! Vi su sitio web y me gustaría consultar.";
+const DEFAULT_MESSAGE = "¡Hola! Vi su sitio web y me gustaría consultar.";
 
 export function WhatsAppFab({ whatsapp, message }: WhatsAppFabProps) {
   const cleaned = whatsapp.replace(/\D/g, "");

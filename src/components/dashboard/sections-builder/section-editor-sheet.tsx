@@ -161,7 +161,7 @@ export function SectionEditorSheet({
       toast.success(section.type === "brands" ? "Sección y marcas actualizadas" : "Sección actualizada");
       onOpenChange(false);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Error al guardar");
+      toast.error(err instanceof Error ? err.message : "No se pudo guardar. Probá de nuevo.");
     } finally {
       setSaving(false);
     }

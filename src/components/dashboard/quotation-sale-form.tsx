@@ -280,7 +280,7 @@ export function QuotationSaleForm({
       router.push(`/dashboard/cotizaciones/${json.data.id}`);
       router.refresh();
     } catch {
-      toast.error("Error de conexión. Intentá de nuevo.");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       setSubmitting(false);
     }
   }

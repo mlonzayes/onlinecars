@@ -40,7 +40,7 @@ export function SalesByMonthChart({ data }: SalesByMonthChartProps) {
       <CardHeader>
         <CardTitle>Ventas por mes</CardTitle>
         <CardDescription>
-          Total facturado: {formatArsFull.format(totalLast6)} en los últimos 6 meses
+          Ingreso bruto: {formatArsFull.format(totalLast6)} en los últimos 6 meses
         </CardDescription>
       </CardHeader>
       <CardContent>

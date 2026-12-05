@@ -40,7 +40,7 @@ export const PATCH = withLogger<Params>(async (request, { requestId, params }) =
       reviewId: id,
       received: body.status,
     });
-    return NextResponse.json({ error: "Status inválido" }, { status: 400 });
+    return NextResponse.json({ error: "Estado inválido." }, { status: 400 });
   }
 
   // Verificamos pertenencia al tenant antes de actualizar.

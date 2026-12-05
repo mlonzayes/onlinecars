@@ -197,7 +197,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
       setSelectedIds(new Set());
       router.refresh();
     } catch {
-      toast.error("Error de conexión", { duration: TOAST_DURATION });
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.", { duration: TOAST_DURATION });
     } finally {
       setBulkLoading(false);
       setPendingBulk(null);
@@ -265,15 +265,15 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
                 {/* Status group */}
                 <DropdownMenuItem onClick={() => setPendingBulk({ kind: "status", status: "available" })}>
                   <CheckCircle2 className="mr-2 h-4 w-4 text-green-600" />
-                  Marcar Disponible
+                  Marcar disponible
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setPendingBulk({ kind: "status", status: "reserved" })}>
                   <CircleDot className="mr-2 h-4 w-4 text-amber-600" />
-                  Marcar Reservado
+                  Marcar reservado
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setPendingBulk({ kind: "status", status: "sold" })}>
                   <CircleDot className="mr-2 h-4 w-4 text-red-600" />
-                  Marcar Vendido
+                  Marcar vendido
                 </DropdownMenuItem>
 
                 <DropdownMenuSeparator />
@@ -425,7 +425,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
                         : "bg-slate-100 text-slate-700 hover:bg-slate-100",
                     )}
                   >
-                    {vehicle.condition === "new" ? "0km" : "Usado"}
+                    {vehicle.condition === "new" ? "0 km" : "Usado"}
                   </Badge>
                 </TableCell>
 
@@ -515,7 +515,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
                         {isPublished ? (
                           <><EyeOff className="mr-2 h-4 w-4" /> Despublicar</>
                         ) : (
-                          <><Eye className="mr-2 h-4 w-4" /> Publicar en Web</>
+                          <><Eye className="mr-2 h-4 w-4" /> Publicar en web</>
                         )}
                       </DropdownMenuItem>
                       <DropdownMenuItem
@@ -562,7 +562,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
         open={confirmDeleteId !== null}
         onOpenChange={(open) => !open && setConfirmDeleteId(null)}
         title="Eliminar vehículo"
-        description="Esta acción no se puede deshacer. Se eliminarán también todas sus imágenes."
+        description="Esta acción no se puede deshacer. También se borran todas sus fotos."
         confirmLabel="Eliminar"
         destructive
         onConfirm={handleDeleteConfirmed}
@@ -580,7 +580,7 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
         }
         description={
           pendingBulk?.kind === "delete"
-            ? `Se van a eliminar ${selectedIds.size} vehículos. Esta acción no se puede deshacer. Los que tengan ventas activas se reportarán pero no se borrarán.`
+            ? `Se van a eliminar ${selectedIds.size} vehículos. Esta acción no se puede deshacer. Los que tengan ventas activas no se borran.`
             : pendingBulk?.kind === "status"
             ? `Se va a cambiar el estado de ${selectedIds.size} vehículos a "${STATUS_BULK_LABEL[pendingBulk.status]}". Verificá la selección antes de confirmar.`
             : ""

@@ -69,7 +69,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
 
   async function handleUploadLogo(file: File) {
     if (file.size > 5 * 1024 * 1024) {
-      toast.error("El archivo no puede superar los 5MB");
+      toast.error("El archivo no puede superar los 5 MB");
       return;
     }
     
@@ -247,7 +247,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
       <Card className="lg:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Globe className="h-5 w-5 text-blue-500" />
+            <Globe className="h-5 w-5 text-muted-foreground" />
             Dirección de tu sitio
           </CardTitle>
         </CardHeader>
@@ -283,10 +283,10 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <ImageIcon className="h-5 w-5 text-purple-500" />
+            <ImageIcon className="h-5 w-5 text-muted-foreground" />
             Logo
           </CardTitle>
-          <CardDescription>Subí el logo que se mostrará en el header de tu sitio (JPG, PNG, WebP, máx 5MB).</CardDescription>
+          <CardDescription>Se muestra en el encabezado de tu sitio. JPG, PNG o WebP, hasta 5 MB.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-4">
@@ -322,7 +322,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
                   </Button>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">Medida ideal recomendada: 250x60 píxeles (formato horizontal). Máximo 5MB.</p>
+              <p className="text-xs text-muted-foreground">Medida recomendada: 250 × 60 píxeles, horizontal.</p>
             </div>
           </div>
         </CardContent>
@@ -332,7 +332,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AppWindow className="h-5 w-5 text-cyan-500" />
+            <AppWindow className="h-5 w-5 text-muted-foreground" />
             Ícono del sitio
           </CardTitle>
           <CardDescription>
@@ -383,13 +383,13 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
       <Card className="lg:col-span-2">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Megaphone className="h-5 w-5 text-amber-500" />
+            <Megaphone className="h-5 w-5 text-muted-foreground" />
             Cartel de anuncio
           </CardTitle>
           <CardDescription>
-            Barra superior destacada del template &ldquo;Impacto&rdquo;.
+            Barra superior de la plantilla &ldquo;Impacto&rdquo;.
             {dealership.templateId !== "impacto"
-              ? " Elegí ese template más abajo para que se muestre."
+              ? " Elegí esa plantilla más abajo para que se muestre."
               : ""}
           </CardDescription>
         </CardHeader>
@@ -403,7 +403,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
             disabled={savingAnnouncement}
           />
           <p className="text-xs text-muted-foreground">
-            {announcement.length}/120 · Se guarda al salir del campo. Vacío = barra oculta.
+            {announcement.length}/120 · Se guarda al salir del campo. Si lo dejás vacío, la barra no se muestra.
           </p>
         </CardContent>
       </Card>
@@ -412,7 +412,7 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Palette className="h-5 w-5 text-pink-500" />
+            <Palette className="h-5 w-5 text-muted-foreground" />
             Color de marca
           </CardTitle>
           <CardDescription>Se usa en botones y acentos de tu sitio público.</CardDescription>
@@ -444,15 +444,15 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
       <Card className="lg:col-span-2 relative overflow-hidden">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Link2 className="h-5 w-5 text-green-500" />
+            <Link2 className="h-5 w-5 text-muted-foreground" />
             Dominio personalizado
             <span className="ml-2 inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
               Próximamente
             </span>
           </CardTitle>
           <CardDescription>
-            Vas a poder asociar tu propio dominio (ej: www.tuconcesionario.com.ar) a tu sitio.
-            Esta función estará disponible próximamente en los planes Premium.
+            Vas a poder usar tu propio dominio (por ejemplo, www.tuconcesionario.com.ar) en el
+            plan Premium.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -474,9 +474,6 @@ export function WebsiteSettings({ dealership, theme }: WebsiteSettingsProps) {
               </div>
             </div>
           </div>
-          <Button disabled className="w-full sm:w-auto">
-            Próximamente
-          </Button>
         </CardContent>
       </Card>
     </div>

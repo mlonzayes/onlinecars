@@ -15,9 +15,9 @@ import type { EffectiveUsdRate } from "@/lib/exchange-rate";
 // Labels por segmento de URL. Los segmentos no listados acá caen en
 // resolveSegmentLabel() con un fallback razonable (ej: cuids → "Detalle").
 const SEGMENT_LABELS: Record<string, string> = {
-  dashboard: "Dashboard",
+  dashboard: "Inicio",
   vehiculos: "Vehículos",
-  leads: "Leads",
+  leads: "Consultas",
   clientes: "Clientes",
   ventas: "Ventas",
   cotizaciones: "Cotizaciones",
@@ -108,7 +108,7 @@ export function DashboardHeader({ dealershipName, usdRate, aiChat }: DashboardHe
 
       {/* Breadcrumb: dealership / segmento / segmento ... */}
       <nav
-        aria-label="Breadcrumb"
+        aria-label="Ruta de navegación"
         className="flex flex-1 items-center gap-2 text-sm min-w-0"
       >
         <span className="font-semibold text-foreground truncate shrink-0">

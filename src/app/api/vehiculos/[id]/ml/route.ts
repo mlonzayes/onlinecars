@@ -268,7 +268,7 @@ export const PATCH = withLogger<Params>(async (request, ctx) => {
 
   if (action !== "pause" && action !== "reactivate") {
     return NextResponse.json(
-      { error: "action debe ser 'pause' o 'reactivate'" },
+      { error: "Acción inválida: solo se puede pausar o reactivar." },
       { status: 400 }
     );
   }

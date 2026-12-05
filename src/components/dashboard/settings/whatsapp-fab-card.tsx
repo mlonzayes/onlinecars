@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { MessageCircle, Sparkles, Lock } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
+import { PlanLockedNotice } from "./plan-locked-notice";
 import { Textarea } from "@/components/ui/textarea";
 
 interface WhatsappFabCardProps {
@@ -24,7 +25,7 @@ interface WhatsappFabCardProps {
   currentPlan: string;
 }
 
-const DEFAULT_MESSAGE_PREVIEW = "Hola! Vi su sitio web y me gustaría consultar.";
+const DEFAULT_MESSAGE_PREVIEW = "¡Hola! Vi su sitio web y me gustaría consultar.";
 const MAX_LENGTH = 280;
 
 export function WhatsappFabCard({
@@ -55,12 +56,12 @@ export function WhatsappFabCard({
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return;
       }
       toast.success("Configuración guardada");
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setLoading(false);
     }
@@ -75,33 +76,19 @@ export function WhatsappFabCard({
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2">
-              <MessageCircle className="h-4 w-4 text-green-600" />
+              <MessageCircle className="h-4 w-4 text-muted-foreground" />
               Botón flotante de WhatsApp
             </CardTitle>
             <CardDescription>
-              Activa un botón flotante en tu sitio público para que los clientes te escriban directo por WhatsApp.
+              Activá un botón flotante en tu sitio para que los clientes te escriban por WhatsApp.
             </CardDescription>
           </div>
-          {isLocked && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 border border-amber-200">
-              <Sparkles className="h-3 w-3" />
-              Plan Media o superior
-            </span>
-          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
         {/* Estado del plan */}
         {isLocked && (
-          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <div>
-              <p className="font-medium">Tu plan actual ({currentPlan}) no incluye esta feature.</p>
-              <p className="mt-1 text-xs text-amber-800">
-                Mejorá al plan Media o superior para activar el botón flotante y recibir consultas directas por WhatsApp.
-              </p>
-            </div>
-          </div>
+          <PlanLockedNotice currentPlan={currentPlan} reason="Sumá a tu sitio un botón para que te escriban directo por WhatsApp." />
         )}
 
         {/* Aviso si no hay número cargado */}
@@ -148,7 +135,7 @@ export function WhatsappFabCard({
             maxLength={MAX_LENGTH + 50}
           />
           <p className="text-xs text-muted-foreground">
-            Texto que se carga automáticamente cuando un visitante abre el chat. Vacío = usa el mensaje genérico.
+            Texto que se carga automáticamente cuando un visitante abre el chat. Si lo dejás vacío, se usa el mensaje genérico.
           </p>
         </div>
 

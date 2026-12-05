@@ -90,10 +90,10 @@ export function OnboardingForm() {
         setIsSubmitting(false);
         return;
       }
-      setServerError(json.error ?? "Ocurrió un error inesperado.");
+      setServerError(json.error ?? "No pudimos crear tu cuenta. Probá de nuevo.");
       setIsSubmitting(false);
     } catch {
-      setServerError("No se pudo conectar con el servidor. Intentá de nuevo.");
+      setServerError("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       setIsSubmitting(false);
     }
   }
@@ -116,7 +116,7 @@ export function OnboardingForm() {
             <Input id="slug" placeholder="automotores-garcia" value={fields.slug} onChange={handleSlugChange} />
             {fields.slug && (
               <p className="text-xs text-muted-foreground">
-                Tu sitio quedará en:{" "}
+                Tu sitio va a quedar en:{" "}
                 <span className="font-medium text-foreground">{fields.slug}.motorflowapp.com</span>
               </p>
             )}

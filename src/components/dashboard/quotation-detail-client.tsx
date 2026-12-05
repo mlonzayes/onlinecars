@@ -9,7 +9,6 @@ import {
   Check,
   Download,
   ExternalLink,
-  FileText,
   Loader2,
   Pencil,
   Trash2,
@@ -427,32 +426,16 @@ export function QuotationDetailClient({
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">
-                <FileText className="h-4 w-4" />
-                PDF
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="text-xs text-muted-foreground space-y-2">
-              <p>
-                El PDF se genera al momento de descargar y refleja el estado
-                actual de la cotización.
-              </p>
-              {quotation.lead && (
-                <p>
-                  Generada desde el lead{" "}
-                  <Link
-                    href={`/dashboard/leads`}
-                    className="underline hover:text-foreground"
-                  >
-                    {quotation.lead.name}
-                  </Link>
-                  .
-                </p>
-              )}
-            </CardContent>
-          </Card>
+          {quotation.lead && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Origen</CardTitle>
+              </CardHeader>
+              <CardContent className="text-xs text-muted-foreground">
+                <p>Generada desde la consulta de {quotation.lead.name}.</p>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
 
@@ -460,7 +443,7 @@ export function QuotationDetailClient({
         open={confirmDeleteOpen}
         onOpenChange={setConfirmDeleteOpen}
         title="Eliminar cotización"
-        description="Solo se pueden eliminar las cotizaciones pendientes. Esta acción no se puede deshacer."
+        description="Solo se pueden eliminar las cotizaciones pendientes o rechazadas. Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
         destructive
         onConfirm={handleDelete}
@@ -540,7 +523,7 @@ function SaleBlocks({ quotation }: { quotation: QuotationDetail }) {
           <Card>
             <CardHeader>
               <CardTitle className="text-sm">
-                Vehículo entregado en parte de pago
+                Permuta
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 sm:grid-cols-2">
@@ -549,10 +532,10 @@ function SaleBlocks({ quotation }: { quotation: QuotationDetail }) {
               <FieldRow label="Año" value={quotation.saleTradeInYear} />
               <FieldRow
                 label="Valor tomado"
-                value={`${formatCurrency(
+                value={formatCurrency(
                   quotation.saleTradeInValue,
                   quotation.saleTradeInCurrency
-                )} ${quotation.saleTradeInCurrency}`}
+                )}
               />
             </CardContent>
           </Card>
@@ -583,15 +566,14 @@ function SaleBlocks({ quotation }: { quotation: QuotationDetail }) {
               quotation.saleTradeInModel && (
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">
-                    Entrega {quotation.saleTradeInBrand}{" "}
+                    Permuta {quotation.saleTradeInBrand}{" "}
                     {quotation.saleTradeInModel} {quotation.saleTradeInYear}
                   </span>
                   <span className="font-medium">
                     {formatCurrency(
                       quotation.saleTradeInValue,
                       quotation.saleTradeInCurrency
-                    )}{" "}
-                    {quotation.saleTradeInCurrency}
+                    )}
                   </span>
                 </div>
               )}

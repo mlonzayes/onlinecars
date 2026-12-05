@@ -39,7 +39,7 @@ export const POST = withLogger<TenantParams>(async (request, { requestId, params
   const body = await request.json().catch(() => null);
   if (body === null) {
     logger.warn(requestId, "public.reviews.invalid_body", { slug, dealershipId: dealership.id });
-    return NextResponse.json({ error: "Body inválido" }, { status: 400, headers: rl.headers });
+    return NextResponse.json({ error: "No pudimos leer los datos enviados." }, { status: 400, headers: rl.headers });
   }
 
   if (isHoneypotTriggered(body)) {
@@ -89,7 +89,7 @@ export const POST = withLogger<TenantParams>(async (request, { requestId, params
   await createNotification({
     dealershipId: dealership.id,
     type: "review",
-    title: "Nueva reseña",
+    title: "Nueva opinión",
     body: `${parsed.data.name} dejó una opinión (${parsed.data.rating}★) · pendiente de moderar`,
     link: "/dashboard/sitio-web",
     requestId,

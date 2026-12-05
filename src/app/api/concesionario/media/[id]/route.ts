@@ -45,7 +45,7 @@ export const DELETE = withLogger<RouteParams>(async (_request, { requestId, para
       mediaId,
     });
     return NextResponse.json(
-      { error: "Media no encontrado" },
+      { error: "Archivo no encontrado." },
       { status: 404 }
     );
   }

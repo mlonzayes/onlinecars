@@ -22,10 +22,10 @@ import Image from "next/image";
 
 // Opciones válidas de listing_type_id para vehículos clasificados en MLA.
 const LISTING_TYPE_OPTIONS = [
-  { value: "silver", label: "Silver — básico" },
-  { value: "gold", label: "Gold — standard" },
-  { value: "gold_pro", label: "Gold Pro — profesional" },
-  { value: "gold_premium", label: "Gold Premium — máxima visibilidad" },
+  { value: "silver", label: "Silver: básico" },
+  { value: "gold", label: "Gold: estándar" },
+  { value: "gold_pro", label: "Gold Pro: profesional" },
+  { value: "gold_premium", label: "Gold Premium: máxima visibilidad" },
 ] as const;
 
 type ListingTypeId = (typeof LISTING_TYPE_OPTIONS)[number]["value"];
@@ -126,7 +126,7 @@ export function MLVehiclePanel({ vehicleId, initialListing, hasMLAccount }: Prop
       }
 
       if (data.paymentRequired) {
-        toast.success("Publicación creada en Mercado Libre — pendiente de pago");
+        toast.success("Publicación creada en Mercado Libre. Falta pagarla para que salga.");
       } else {
         toast.success("Vehículo publicado en Mercado Libre");
       }
@@ -281,7 +281,7 @@ export function MLVehiclePanel({ vehicleId, initialListing, hasMLAccount }: Prop
             ))}
           </select>
           <p className="text-xs text-muted-foreground">
-            Todos los tipos en MLA requieren pago. La diferencia está en visibilidad y duración.
+            En Mercado Libre Argentina todos los tipos se pagan. Cambian la visibilidad y la duración.
           </p>
         </div>
       )}

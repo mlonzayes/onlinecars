@@ -114,7 +114,7 @@ export function VehicleExpenses({
       setDescription("");
       router.refresh();
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setLoading(false);
     }

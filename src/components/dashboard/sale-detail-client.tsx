@@ -60,10 +60,10 @@ export interface SaleDetailData {
 
 const STATUS_LABELS: Record<string, string> = {
   draft: "Borrador",
-  reserved: "Reservado",
+  reserved: "Reservada",
   in_progress: "En curso",
-  completed: "Completado",
-  cancelled: "Cancelado",
+  completed: "Completada",
+  cancelled: "Cancelada",
 };
 
 const STATUS_STYLES: Record<string, string> = {
@@ -75,9 +75,9 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 const NEXT_STATUS_LABELS: Record<string, string> = {
-  reserved: "Marcar como Reservado",
+  reserved: "Marcar como reservada",
   in_progress: "Iniciar operación",
-  completed: "Marcar como Completado",
+  completed: "Marcar como completada",
 };
 
 const VALID_TRANSITIONS: Record<string, string[]> = {
@@ -175,7 +175,9 @@ export function SaleDetailClient({
           </Button>
           <div>
             <h1 className="text-2xl font-bold">Detalle de venta</h1>
-            <p className="text-sm text-muted-foreground font-mono">{sale.id}</p>
+            <p className="text-sm text-muted-foreground">
+              {sale.vehicle.title} · {customerName}
+            </p>
           </div>
         </div>
         <Badge className={cn("text-sm px-3 py-1", STATUS_STYLES[sale.status] ?? "")}>
@@ -271,7 +273,6 @@ export function SaleDetailClient({
               </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="cierre">Cierre</TabsTrigger>
         </TabsList>
 
         {/* Resumen */}
@@ -423,23 +424,6 @@ export function SaleDetailClient({
             </CardHeader>
             <CardContent>
               <SaleDocuments saleId={sale.id} initialDocuments={documents} />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        {/* Cierre */}
-        <TabsContent value="cierre" className="mt-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">Cierre de la operación</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-700">
-                <p className="font-medium">Próximamente</p>
-                <p className="mt-1 text-xs">
-                  Integraciones con ARCA y demás sistemas para el seguimiento automatizado de facturación y entrega de unidades.
-                </p>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>

@@ -80,9 +80,33 @@ export function CustomersTable({ customers, limits }: CustomersTableProps) {
     }
   }
 
-  function handleBulkDeleteConfirmed() {
-    toast.error("Funcionalidad bulk en desarrollo.");
-    setConfirmBulkOpen(false);
+  async function handleBulkDeleteConfirmed() {
+    const ids = Array.from(selectedIds);
+    try {
+      const results = await Promise.allSettled(
+        ids.map((id) => fetch(`/api/clientes/${id}`, { method: "DELETE" }))
+      );
+      const failed = results.filter((r) => r.status === "rejected" || !r.value.ok).length;
+      const ok = ids.length - failed;
+      if (ok > 0) {
+        toast.success(ok === 1 ? "1 cliente eliminado" : `${ok} clientes eliminados`, {
+          duration: TOAST_DURATION,
+        });
+      }
+      if (failed > 0) {
+        // El caso típico es un cliente con una venta asociada (no se puede borrar).
+        toast.error(
+          failed === 1
+            ? "1 cliente no se pudo eliminar (puede tener una venta asociada)"
+            : `${failed} clientes no se pudieron eliminar (pueden tener ventas asociadas)`,
+          { duration: TOAST_DURATION }
+        );
+      }
+      setSelectedIds(new Set());
+      router.refresh();
+    } finally {
+      setConfirmBulkOpen(false);
+    }
   }
 
   if (customers.length === 0) {
@@ -253,7 +277,7 @@ export function CustomersTable({ customers, limits }: CustomersTableProps) {
         onOpenChange={setConfirmBulkOpen}
         title="Eliminar clientes seleccionados"
         description={`Se van a eliminar ${selectedIds.size} clientes. Esta acción no se puede deshacer.`}
-        confirmLabel="Eliminar todos"
+        confirmLabel="Eliminar"
         destructive
         onConfirm={handleBulkDeleteConfirmed}
       />

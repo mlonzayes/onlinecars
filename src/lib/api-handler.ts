@@ -110,7 +110,7 @@ export function withLogger<TParams = Record<string, never>>(
     } catch (error) {
       onRequestError(reqCtx, error);
       const errResponse = NextResponse.json(
-        { error: "Error interno del servidor", requestId },
+        { error: `Algo falló de nuestro lado (código ${requestId}).`, requestId },
         { status: 500 }
       );
       errResponse.headers.set("x-request-id", requestId);

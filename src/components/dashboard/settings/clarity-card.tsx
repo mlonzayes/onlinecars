@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { MousePointerClick, Sparkles, Lock } from "lucide-react";
+import { MousePointerClick } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PlanLockedNotice } from "./plan-locked-notice";
 
 interface ClarityCardProps {
   projectId: string | null;
@@ -42,12 +43,12 @@ export function ClarityCard({ projectId, allowClarity, currentPlan }: ClarityCar
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.error ?? "Error al guardar");
+        toast.error(data.error ?? "No se pudo guardar. Probá de nuevo.");
         return;
       }
       toast.success(trimmed ? "Clarity conectado" : "Clarity desconectado");
     } catch {
-      toast.error("Error de conexión");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setLoading(false);
     }
@@ -59,36 +60,21 @@ export function ClarityCard({ projectId, allowClarity, currentPlan }: ClarityCar
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2">
-              <MousePointerClick className="h-4 w-4 text-blue-600" />
+              <MousePointerClick className="h-4 w-4 text-muted-foreground" />
               Microsoft Clarity
             </CardTitle>
             <CardDescription>
-              Mapas de calor y grabaciones de cómo navegan tu sitio. Ves dónde
-              hacen clic, hasta dónde bajan y dónde abandonan antes de
-              consultarte. Es gratis y los datos van a TU cuenta de Clarity.
+              Mapas de calor y grabaciones de cómo navegan tu sitio, para ver en
+              qué parte se van sin consultarte. Es gratis y los datos quedan en
+              tu cuenta de Clarity.
             </CardDescription>
           </div>
-          {isLocked && (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">
-              <Sparkles className="h-3 w-3" />
-              Plan Media o superior
-            </span>
-          )}
         </div>
       </CardHeader>
 
       <CardContent className="space-y-5">
         {isLocked && (
-          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-            <div>
-              <p className="font-medium">Tu plan actual ({currentPlan}) no incluye esta feature.</p>
-              <p className="mt-1 text-xs text-amber-800">
-                Mejorá al plan Media o superior para ver cómo usan tu sitio los
-                visitantes que llegan de tus publicidades.
-              </p>
-            </div>
-          </div>
+          <PlanLockedNotice currentPlan={currentPlan} reason="Mirá cómo usan tu sitio los visitantes que llegan de tus publicidades." />
         )}
 
         <div className="space-y-2">

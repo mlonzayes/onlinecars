@@ -175,7 +175,7 @@ export function SaleDocuments({ saleId, initialDocuments }: SaleDocumentsProps) 
       toast.success("Documento subido.");
       router.refresh();
     } catch {
-      toast.error("Error de conexión.");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     } finally {
       setUploading(false);
     }
@@ -201,7 +201,7 @@ export function SaleDocuments({ saleId, initialDocuments }: SaleDocumentsProps) 
       a.click();
       a.remove();
     } catch {
-      toast.error("Error de conexión.");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
     }
   }
 
@@ -432,7 +432,7 @@ export function SaleDocuments({ saleId, initialDocuments }: SaleDocumentsProps) 
         open={confirmDeleteId !== null}
         onOpenChange={(open) => !open && setConfirmDeleteId(null)}
         title="Eliminar documento"
-        description="Esta acción no se puede deshacer. El archivo se borra permanentemente del storage."
+        description="Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
         destructive
         onConfirm={handleDeleteConfirmed}

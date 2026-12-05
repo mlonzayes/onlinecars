@@ -56,7 +56,7 @@ export default async function ConfiguracionPage({ searchParams }: ConfiguracionP
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Configuración</h1>
-        <p className="text-muted-foreground">Administrá tu concesionario, accesos y facturación.</p>
+        <p className="text-muted-foreground">Datos del concesionario, cotización del dólar, usuarios y plan.</p>
       </div>
 
       <SettingsShell

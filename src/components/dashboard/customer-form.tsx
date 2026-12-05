@@ -116,7 +116,7 @@ export function CustomerForm({ customer }: CustomerFormProps) {
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        toast.error(body.error ?? "Ocurrió un error. Intentá de nuevo.");
+        toast.error(body.error ?? "No se pudo guardar. Probá de nuevo.");
         setSubmitting(false);
         return;
       }
@@ -125,7 +125,7 @@ export function CustomerForm({ customer }: CustomerFormProps) {
       router.push("/dashboard/clientes");
       router.refresh();
     } catch {
-      toast.error("Error de conexión. Intentá de nuevo.");
+      toast.error("No se pudo conectar. Revisá tu conexión y probá de nuevo.");
       setSubmitting(false);
     }
   });

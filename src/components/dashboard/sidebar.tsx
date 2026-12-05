@@ -49,13 +49,13 @@ interface NavGroup {
 const NAV_GROUPS: NavGroup[] = [
   {
     label: null,
-    items: [{ label: "Dashboard", href: "/dashboard", icon: LayoutDashboard }],
+    items: [{ label: "Inicio", href: "/dashboard", icon: LayoutDashboard }],
   },
   {
     label: "Comercial",
     items: [
       { label: "Vehículos", href: "/dashboard/vehiculos", icon: Car },
-      { label: "Leads", href: "/dashboard/leads", icon: MessageSquare },
+      { label: "Consultas", href: "/dashboard/leads", icon: MessageSquare },
       { label: "Clientes", href: "/dashboard/clientes", icon: Users },
       { label: "Ventas", href: "/dashboard/ventas", icon: ShoppingCart },
       { label: "Cotizaciones", href: "/dashboard/cotizaciones", icon: Calculator },
@@ -64,7 +64,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "Sitio público",
     items: [
-      { label: "Sitio Web", href: "/dashboard/sitio-web", icon: Globe },
+      { label: "Sitio web", href: "/dashboard/sitio-web", icon: Globe },
       { label: "Portales", href: "/dashboard/portales", icon: Store },
     ],
   },

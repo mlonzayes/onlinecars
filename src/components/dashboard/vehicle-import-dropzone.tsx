@@ -115,7 +115,7 @@ export function VehicleImportDropzone({
 
       {extensionError && (
         <p className="text-xs text-destructive">
-          Ese formato no sirve. Necesitamos un archivo .xlsx o .xlsm — si tenés un .csv o un
+          Ese formato no sirve. Necesitamos un archivo .xlsx o .xlsm. Si tenés un .csv o un
           .xls viejo, abrilo en Excel y guardalo como &ldquo;Libro de Excel (.xlsx)&rdquo;.
         </p>
       )}

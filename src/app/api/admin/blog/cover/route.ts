@@ -21,12 +21,12 @@ export const POST = withLogger(async (request, { requestId }) => {
   try {
     formData = await request.formData();
   } catch {
-    return NextResponse.json({ error: "FormData inválido" }, { status: 400 });
+    return NextResponse.json({ error: "No pudimos leer los datos enviados." }, { status: 400 });
   }
 
   const value = formData.get("file");
   if (!(value instanceof File)) {
-    return NextResponse.json({ error: "Archivo no recibido (campo 'file')" }, { status: 400 });
+    return NextResponse.json({ error: "No llegó ningún archivo." }, { status: 400 });
   }
   if (value.size > MAX_TENANT_IMAGE_BYTES) {
     return NextResponse.json({ error: "Imagen demasiado grande (máx 5 MB)" }, { status: 413 });

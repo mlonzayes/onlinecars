@@ -38,7 +38,7 @@ export function ThemeSettings() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Moon className="h-5 w-5 text-indigo-500" />
+          <Moon className="h-5 w-5 text-muted-foreground" />
           Apariencia del panel
         </CardTitle>
         <CardDescription>Esto solo afecta al panel de administración, no a tu sitio web público.</CardDescription>

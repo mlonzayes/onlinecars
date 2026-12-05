@@ -46,7 +46,7 @@ export function MLIntegrationCard({ initialStatus }: MLIntegrationCardProps) {
     handledRef.current = true;
 
     if (connected === "1") {
-      toast.success("Mercado Libre conectado exitosamente");
+      toast.success("Mercado Libre conectado.");
     } else if (error) {
       toast.error(`Error al conectar Mercado Libre: ${decodeURIComponent(error)}`);
     }
@@ -91,7 +91,7 @@ export function MLIntegrationCard({ initialStatus }: MLIntegrationCardProps) {
         <div>
           <h3 className="font-semibold text-base">Mercado Libre</h3>
           <p className="text-sm text-muted-foreground">
-            Publicá tus vehículos directamente en tu cuenta de Mercado Libre
+            Publicá tus vehículos en tu cuenta de Mercado Libre.
           </p>
         </div>
       </div>
@@ -111,7 +111,7 @@ export function MLIntegrationCard({ initialStatus }: MLIntegrationCardProps) {
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         title="Desconectar Mercado Libre"
-        description="Se eliminarán todos los datos de integración. Vas a tener que volver a autorizar la app si querés reconectar más adelante."
+        description="Se van a borrar los datos de la integración. Para volver a conectarla vas a tener que autorizar la app de nuevo."
         confirmLabel="Desconectar"
         destructive
         onConfirm={handleDisconnect}
@@ -144,7 +144,12 @@ function ConnectedState({
       {status.tokenExpiresSoon && (
         <div className="flex items-start gap-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 px-3 py-2 text-sm text-amber-700 dark:text-amber-400">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-          <span>El token de Mercado Libre vence pronto. Te recomendamos reconectar tu cuenta.</span>
+          <span>
+            La conexión con Mercado Libre vence pronto.{" "}
+            <a href="/api/mercadolibre/auth" className="font-medium underline">
+              Reconectar ahora
+            </a>
+          </span>
         </div>
       )}
 
@@ -194,8 +199,8 @@ function DisconnectedState({ onConnect }: { onConnect: () => void }) {
         No conectado
       </div>
       <p className="text-sm text-muted-foreground leading-relaxed">
-        Conectá tu cuenta de Mercado Libre para publicar vehículos con un clic desde el dashboard.
-        Las preguntas de ML se convierten automáticamente en leads.
+        Conectá tu cuenta para publicar cada vehículo con un clic desde su ficha. Las preguntas
+        que te hagan en Mercado Libre entran como consultas.
       </p>
       <button
         onClick={onConnect}

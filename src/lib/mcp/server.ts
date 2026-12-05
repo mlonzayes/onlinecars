@@ -7,6 +7,7 @@ import { registerInsightTools } from "./tools/insights";
 import { registerLeadTools } from "./tools/leads";
 import { registerSalesTools } from "./tools/sales";
 import { registerSiteTools } from "./tools/site";
+import { registerBlogTools } from "./tools/blog";
 import { MCP_INSTRUCTIONS } from "./instructions";
 
 /**
@@ -26,5 +27,7 @@ export function createMcpServer(ctx: McpContext): McpServer {
   registerLeadTools(server, ctx);
   registerSalesTools(server, ctx);
   registerSiteTools(server, ctx);
+  // Solo super-admins y solo canal "mcp" (el filtro vive adentro).
+  registerBlogTools(server, ctx);
   return server;
 }

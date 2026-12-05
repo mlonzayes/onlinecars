@@ -46,7 +46,7 @@ export function HeroAiSection() {
           <div className="hero-copy text-center lg:col-span-7 lg:text-left">
             <h1 className="mx-auto max-w-xl font-display text-[clamp(2.4rem,min(5.4vw,9svh),4.5rem)] font-light leading-[1.05] tracking-tight text-white text-balance lg:mx-0">
               Manejá tu concesionaria{" "}
-              <span className="font-normal text-[#aebcff]">escribiendo</span>
+              <span className="font-normal text-[#aebcff]">con inteligencia</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg lg:mx-0">

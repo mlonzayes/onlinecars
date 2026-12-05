@@ -2,7 +2,6 @@ import { PiCarProfile, PiChartLineUp, PiReceipt } from "react-icons/pi";
 import { Badge } from "@/components/ui/badge";
 import { getPrimaryCta } from "@/lib/seo";
 import { ChatBubble } from "./chat-bubble";
-import { GlassBackdrop } from "./glass-backdrop";
 import { PrimaryCta } from "./primary-cta";
 import { SectionHeading } from "./section-heading";
 
@@ -38,8 +37,7 @@ export function AiRequestsSection() {
   const cta = getPrimaryCta();
 
   return (
-    <section id="pedidos" className="relative isolate scroll-mt-20 overflow-hidden bg-paper-deep px-4 py-16 sm:px-6 sm:py-24">
-      <GlassBackdrop />
+    <section id="pedidos" className="relative isolate scroll-mt-20 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeading title="Pedíselo como a un empleado" />
 
@@ -47,7 +45,7 @@ export function AiRequestsSection() {
           {REQUESTS.map(({ tag, Icon, ask, result }, i) => (
             <article
               key={tag}
-              className="glass-card sd-rise flex flex-col rounded-2xl p-5 sm:p-6"
+              className="border border-ink/10 bg-white shadow-sm sd-rise flex flex-col rounded-2xl p-5 sm:p-6"
               // Escalonado: cada tarjeta termina de entrar un poco después
               style={{ animationRange: `entry ${i * 8}% cover ${28 + i * 8}%` }}
             >

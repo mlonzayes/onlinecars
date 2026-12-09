@@ -10,8 +10,10 @@ import { day } from "./format";
 
 /**
  * Blog de la WEB PRINCIPAL (motorflowapp.com). La tarea programada de Claude
- * escribe un borrador por día; `publicar_nota_blog` lo publica cuando el
- * super-admin lo pide después de leerlo.
+ * escribe hasta 3 notas por día a la mañana y las deja PROGRAMADAS para la
+ * tarde (14, 17 y 20 h): el super-admin tiene ese margen para revisarlas y
+ * despublicarlas. Fuera de la tarea, `publicar_nota_blog` se usa cuando el
+ * super-admin lo pide.
  *
  * Se registra SOLO para super-admins y SOLO en el canal "mcp":
  * - Un dealer conectado a Claude no tiene que ver ni poder usar estas tools.
@@ -107,9 +109,9 @@ export function registerBlogTools(server: McpServer, ctx: McpContext): void {
     {
       title: "Publicar una nota del blog de motorflow",
       description:
-        "Publica en motorflowapp.com una nota que ya existe (borrador). Usala SOLO cuando el usuario lo pide " +
-        "explícitamente después de leer la nota; nunca en la tarea automática. Si la nota tiene algún " +
-        "[DATO: …] pendiente no se publica. Sin fecha sale ahora; con fecha futura queda programada.",
+        "Publica en motorflowapp.com una nota que ya existe (borrador). Usala cuando el usuario lo pide, o en " +
+        "la tarea programada del blog SOLO con fecha futura (programada), nunca para que salga ya. Si la nota " +
+        "tiene algún [DATO: …] pendiente no se publica. Sin fecha sale ahora; con fecha futura queda programada.",
       inputSchema: z.object({
         nota: z.string().describe("id, slug o ruta (/blog/<slug>) de la nota, de listar_notas_blog."),
         fecha: z

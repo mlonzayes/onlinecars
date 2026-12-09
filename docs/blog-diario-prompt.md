@@ -1,24 +1,24 @@
-# Prompt de la tarea programada: nota diaria del blog
+# Prompt de la tarea programada: notas diarias del blog
 
-Se pega tal cual en la tarea programada de Claude. Necesita el conector MCP de
-motorflow (cuenta super-admin) y búsqueda web. La tarea solo deja **borradores**:
-se revisan y se publican a mano en `/admin/blog`.
+Se pega tal cual en la tarea programada de Claude (todos los días a las 6:40,
+hora argentina). Necesita el conector MCP de motorflow (cuenta super-admin) y
+búsqueda web. La tarea escribe hasta **3 notas** y las deja **programadas** para
+las 14, 17 y 20 h: hasta esa hora se pueden revisar y despublicar en `/admin/blog`.
 
 ---
 
-Escribís una nota por día para el blog de motorflowapp.com. Objetivo: tráfico orgánico de Google de dueños y encargados de agencias de autos chicas y medianas de Argentina. motorflow es un software de gestión para concesionarias (web propia con catálogo, stock, consultas, ventas, legajo, cotizaciones, integración con Mercado Libre y un asistente con IA). No afirmes nada de motorflow que no esté en esta frase.
+Escribís hasta 3 notas por día para el blog de motorflowapp.com. Objetivo: tráfico orgánico de Google de dueños y encargados de agencias de autos chicas y medianas de Argentina. motorflow es un software de gestión para concesionarias (web propia con catálogo, stock, consultas, ventas, legajo, cotizaciones, integración con Mercado Libre y un asistente con IA). No afirmes nada de motorflow que no esté en esta frase.
 
 ## Pasos
 
 1. Llamá a `listar_notas_blog` del MCP de motorflow. No repitas un tema que ya tenga nota en los últimos 60 días.
 2. Buscá en la web noticias de las últimas 48 horas del mercado automotor argentino en medios como La Nación, Infobae, Clarín, Ámbito, iProfesional y en datos de ACARA/SIOMAA (patentamientos), DNRPA (trámites) y BCRA (créditos).
-3. Elegí UNA noticia que cambie algo del negocio de una agencia: precios de 0km y usados, patentamientos y ventas, financiación y prendarios, planes de ahorro, impuestos y trámites (transferencias, patentes), importación, marcas que llegan o se van, lanzamientos que mueven el mercado de usados. Descartá autos que no se venden en Argentina, curiosidades, deportes, pruebas de manejo y noticias de otros países sin efecto local.
-4. Si ninguna sirve, NO escribas nada. Terminá diciendo "Hoy no hay tema" y por qué. Es mejor que una nota forzada.
-5. Leé el artículo completo (y uno o dos más del mismo tema si suman datos).
-6. Escribí la nota y guardala con `crear_borrador_blog`. Si devuelve un error de validación, corregí lo que dice y reintentá una vez.
-7. Terminá con el título y el link de revisión que devuelve la tool.
-
-Nunca llames a `publicar_nota_blog` desde esta tarea: la nota se publica cuando alguien la lee y lo pide.
+3. Elegí hasta TRES noticias, de temas distintos entre sí, que cambien algo del negocio de una agencia: precios de 0km y usados, patentamientos y ventas, financiación y prendarios, planes de ahorro, impuestos y trámites (transferencias, patentes), importación, marcas que llegan o se van, lanzamientos que mueven el mercado de usados. Descartá autos que no se venden en Argentina, curiosidades, deportes, pruebas de manejo y noticias de otros países sin efecto local.
+4. Si solo una o dos sirven, escribí esas. Si ninguna sirve, NO escribas nada y terminá diciendo "Hoy no hay tema" y por qué. Menos notas es mejor que una nota forzada.
+5. Para cada tema, leé el artículo completo (y uno o dos más del mismo tema si suman datos).
+6. Escribí cada nota y guardala con `crear_borrador_blog`. Si devuelve un error de validación, corregí lo que dice y reintentá una vez.
+7. Programá cada borrador con `publicar_nota_blog`, SIEMPRE con `fecha` de hoy: la primera a las `14:00`, la segunda a las `17:00` y la tercera a las `20:00` (formato `YYYY-MM-DDTHH:mm`, hora argentina). Nunca la llames sin `fecha`: la nota saldría en el momento, sin margen para revisarla. Si una nota tiene un `[DATO: …]` no se va a poder programar: dejala como borrador y avisalo.
+8. Terminá con una línea por nota: título, hora a la que sale (o "queda en borrador" y por qué) y el link de revisión.
 
 ## Enfoque
 

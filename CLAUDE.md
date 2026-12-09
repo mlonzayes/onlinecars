@@ -337,9 +337,10 @@ Deja que el dealer opere el panel desde Claude o ChatGPT ("cargame este auto",
   `listar_opiniones` y `estado_mercadolibre`. Una tool por archivo temático en `src/lib/mcp/tools/`.
 - **Blog de la web principal (`tools/blog.ts`):** `listar_notas_blog`, `crear_borrador_blog` y
   `publicar_nota_blog`. Se registran SOLO para super-admins y SOLO con `source: "mcp"` (si no,
-  aparecerían en el chat de los dealers). La tarea programada de Claude crea un borrador por día
-  (prompt en `docs/blog-diario-prompt.md`) y nunca publica; `publicar_nota_blog` se usa cuando el
-  super-admin lo pide, y pasa por `blogPostSchema` (un `[DATO: …]` pendiente bloquea).
+  aparecerían en el chat de los dealers). La tarea programada de Claude (6:40 ART) escribe hasta 3 notas
+  por día (prompt en `docs/blog-diario-prompt.md`) y las deja PROGRAMADAS a las 14, 17 y 20 h, nunca
+  para que salgan ya: ese margen es para revisarlas. `publicar_nota_blog` pasa por `blogPostSchema`
+  (un `[DATO: …]` pendiente bloquea: esa nota queda como borrador).
 - **Nunca sumar ARS con USD sin convertir.** `resumen_negocio` convierte costo y gastos a
   la moneda de cada venta y totaliza por moneda; el dashboard (`dashboard-financials.ts`)
   pasa todo a pesos con la cotización del dealer. Los dos usan la cotización de hoy.

@@ -57,7 +57,6 @@ export function AboutSection({ section, media }: AboutSectionProps) {
     <Section
       background="white"
       id="nosotros"
-      eyebrow="Sobre nosotros"
       title={section.title}
       align={showImage ? "left" : "center"}
     >

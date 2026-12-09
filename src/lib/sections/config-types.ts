@@ -1,5 +1,8 @@
 import type { SectionType } from "../constants";
 
+export const HERO_MODES = ["search", "launch"] as const;
+export type HeroMode = (typeof HERO_MODES)[number];
+
 // Configuración tipada por tipo de sección. Vive en DealershipSection.config (Json).
 // El validador correspondiente está en config-schemas.ts.
 
@@ -11,6 +14,13 @@ export interface HeroConfig {
   // Independiente de showSearch — el dealer puede mostrar ambos, uno o ninguno.
   // Por convención visual: típicamente se muestra UNO de los dos (no ambos).
   showQuickActions: boolean;
+  // "search": portada de siempre (imagen/video + buscador).
+  // "launch": un auto del stock a pantalla completa; el resto queda abajo.
+  mode: HeroMode;
+  launchVehicleId: string | null;
+  // "YYYY-MM-DD" inclusive. null = sin fecha de fin.
+  launchUntil: string | null;
+  launchLabel: string | null;
 }
 
 // Sección de categorías por tipo de carrocería (SUV, Sedán, Hatchback, etc).

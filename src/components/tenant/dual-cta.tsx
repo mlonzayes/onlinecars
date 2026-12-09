@@ -3,24 +3,24 @@ import { ArrowUpRight, Search, Tag } from "lucide-react";
 
 interface DualCTAProps {
   basePath: string;
+  // Autos publicados en total (no el recorte del home).
+  stockCount: number;
 }
 
-// Sección de doble CTA: enganche al usuario preguntándole qué busca.
-// Card izquierda → comprar (catálogo). Card derecha → vender (form de cotización).
-export function DualCTA({ basePath }: DualCTAProps) {
+// Doble CTA: comprar (catálogo) o vender (form de cotización).
+// El texto describe lo que hay del otro lado del link, sin promesas que el
+// concesionario no hizo ("precio justo", "proceso simple").
+export function DualCTA({ basePath, stockCount }: DualCTAProps) {
   return (
     <div className="grid gap-5 sm:gap-6 md:grid-cols-2">
       {/* Comprar */}
       <div className="group relative overflow-hidden rounded-3xl bg-[var(--tenant-bg)] p-8 sm:p-10">
         <div className="relative z-10 max-w-md">
           <h3 className="text-2xl font-bold leading-tight text-[var(--tenant-fg)] sm:text-3xl">
-            ¿Estás buscando
-            <br />
-            tu próximo auto?
+            {stockCount === 1 ? "1 auto publicado" : `${stockCount} autos publicados`}
           </h3>
           <p className="mt-3 text-sm text-[var(--tenant-fg-muted)] sm:text-base">
-            Recorré nuestro stock completo y filtrá por marca, condición o presupuesto
-            para encontrar el ideal.
+            Filtrá el stock por marca, carrocería o precio.
           </p>
           <Link
             href={`${basePath}/catalogo`}
@@ -31,7 +31,6 @@ export function DualCTA({ basePath }: DualCTAProps) {
           </Link>
         </div>
 
-        {/* Decoración: ícono grande detrás del contenido */}
         <Search
           className="pointer-events-none absolute -right-6 -bottom-6 h-44 w-44 text-[var(--tenant-primary-text)] opacity-10 sm:h-52 sm:w-52"
           strokeWidth={1.5}
@@ -42,13 +41,10 @@ export function DualCTA({ basePath }: DualCTAProps) {
       <div className="group relative overflow-hidden rounded-3xl bg-slate-900 p-8 sm:p-10">
         <div className="relative z-10 max-w-md">
           <h3 className="text-2xl font-bold leading-tight text-white sm:text-3xl">
-            ¿Querés vender
-            <br />
-            tu auto?
+            ¿Querés vender tu auto?
           </h3>
           <p className="mt-3 text-sm text-slate-300 sm:text-base">
-            Cotizá con nosotros. Te ofrecemos un precio justo y un proceso simple,
-            sin perder tiempo.
+            Cargá marca, modelo, año y kilómetros, y te contactamos con una propuesta.
           </p>
           <Link
             href={`${basePath}/cotizar`}
@@ -59,7 +55,6 @@ export function DualCTA({ basePath }: DualCTAProps) {
           </Link>
         </div>
 
-        {/* Decoración */}
         <Tag
           className="pointer-events-none absolute -right-6 -bottom-6 h-44 w-44 text-white opacity-10 sm:h-52 sm:w-52"
           strokeWidth={1.5}

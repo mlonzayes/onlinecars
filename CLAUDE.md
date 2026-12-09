@@ -979,6 +979,7 @@ RESEND_API_KEY=
 *Sitio público del tenant*
 - Home con **secciones configurables** (`DealershipSection` + `DealershipMedia`) desde el sections-builder, catálogo con filtros, ficha de vehículo, cotizador y opiniones.
 - **Plantillas visuales** (`templateId`) con tokens + fuente por plantilla.
+- **Portada en modo "Lanzamiento"** (`hero.config.mode = "launch"`): un auto publicado y con foto ocupa la portada, con fecha de fin opcional. Vuelve sola al buscador si el auto se vende o se despublica. El reparto del stock del home vive en `lib/tenant-home-stock.ts`: **un auto aparece una sola vez** en el home (portada, destacados y carruseles).
 - Branding: logo y favicon propios, con fallback favicon→logo.
 - **Meta Pixel del dealer** (gateado por plan) + Conversions API.
 - **Microsoft Clarity del dealer** (`clarityProjectId`, gateado por plan) con eventos `lead_*` en el form de consulta.

@@ -8,6 +8,9 @@ import {
 
 interface CategoriesGridProps {
   basePath: string;
+  // Carrocerías con stock publicado. Las demás no se ofrecen: un link que
+  // termina en "0 vehículos" es peor que no tenerlo.
+  bodyTypes: string[];
 }
 
 // Mapeo de body type a ícono lucide. Lucide no tiene íconos específicos por carrocería,
@@ -23,10 +26,11 @@ const CATEGORY_ICONS: Record<VehicleBodyType, React.ComponentType<{ className?: 
   convertible: Car,
 };
 
-export function CategoriesGrid({ basePath }: CategoriesGridProps) {
+export function CategoriesGrid({ basePath, bodyTypes }: CategoriesGridProps) {
+  const available = VEHICLE_BODY_TYPES.filter((type) => bodyTypes.includes(type));
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-7">
-      {VEHICLE_BODY_TYPES.map((type) => {
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:gap-4">
+      {available.map((type) => {
         const Icon = CATEGORY_ICONS[type];
         return (
           <Link

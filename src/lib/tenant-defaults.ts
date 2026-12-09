@@ -72,7 +72,16 @@ export const DEFAULT_SECTION_COPY: Record<SectionType, SectionDefaultCopy> = {
 };
 
 export const DEFAULT_SECTION_CONFIG: SectionConfigByType = {
-  hero: { overlay: 70, align: "center", showSearch: true, showQuickActions: false },
+  hero: {
+    overlay: 70,
+    align: "center",
+    showSearch: true,
+    showQuickActions: false,
+    mode: "search",
+    launchVehicleId: null,
+    launchUntil: null,
+    launchLabel: null,
+  },
   categories: {},
   about: { layout: "image-right" },
   catalog: { showFilters: true, pageSize: 12, emphasis: "featured" },

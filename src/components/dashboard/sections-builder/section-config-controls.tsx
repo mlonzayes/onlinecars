@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import type { SectionType } from "@/lib/constants";
 import type { SectionConfigByType } from "@/lib/sections/config-types";
+import type { LaunchCandidate } from "@/lib/sections/launch-vehicle";
+import { LaunchHeroControls } from "./launch-hero-controls";
 
 // Render selectivo de controles de configuración por tipo de sección.
 // Las opciones soportadas por backend vienen tipadas desde SectionConfigByType.
@@ -15,6 +17,8 @@ interface SectionConfigControlsProps<T extends SectionType> {
   type: T;
   config: SectionConfigByType[T];
   onConfigChange: (next: SectionConfigByType[T]) => void;
+  // Autos elegibles para el modo "Lanzamiento" del hero.
+  launchCandidates?: LaunchCandidate[];
 }
 
 interface RadioOption<V extends string | number> {
@@ -99,6 +103,7 @@ export function SectionConfigControls<T extends SectionType>({
   type,
   config,
   onConfigChange,
+  launchCandidates = [],
 }: SectionConfigControlsProps<T>) {
   // Helper to update a single field while preserving the rest.
   const update = <K extends keyof SectionConfigByType[T]>(
@@ -110,8 +115,19 @@ export function SectionConfigControls<T extends SectionType>({
 
   if (type === "hero") {
     const c = config as SectionConfigByType["hero"];
+    const launchControls = (
+      <LaunchHeroControls
+        config={c}
+        candidates={launchCandidates}
+        onChange={(next) => onConfigChange(next as SectionConfigByType[T])}
+      />
+    );
+    // En "Lanzamiento" la portada es la foto del auto: overlay, buscador y
+    // tarjetas no aplican. Se conservan guardados para cuando vuelva a "Buscador".
+    if (c.mode === "launch") return launchControls;
     return (
       <div className="space-y-4">
+        {launchControls}
         <div className="space-y-2">
           <Label>Oscurecer la imagen ({c.overlay}%)</Label>
           <Slider
@@ -254,7 +270,8 @@ export function SectionConfigControls<T extends SectionType>({
     return (
       <SwitchRow
         id="financing-show-cta"
-        label="Mostrar botón de cotización"
+        label='Mostrar botón "Consultar financiación"'
+        helperText="Lleva al formulario de contacto. La sección se muestra solo si cargaste un texto."
         checked={c.showCalculatorCta}
         onChange={(next) =>
           update("showCalculatorCta" as keyof SectionConfigByType[T], next as SectionConfigByType[T][keyof SectionConfigByType[T]])

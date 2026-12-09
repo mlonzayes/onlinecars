@@ -6,6 +6,7 @@ import type {
 } from "@/lib/tenant";
 import { seedDefaultSections } from "@/lib/sections/seed";
 import { SECTION_TYPES, type MediaPurpose, type SectionType } from "@/lib/constants";
+import { getLaunchCandidates, type LaunchCandidate } from "@/lib/sections/launch-vehicle";
 import type { DealershipTheme } from "@/types";
 
 export type SectionMedia = TenantHomeBundleMedia & { sectionType: SectionType };
@@ -13,6 +14,7 @@ export type SectionMedia = TenantHomeBundleMedia & { sectionType: SectionType };
 export interface SectionsPageData {
   sections: TenantHomeBundleSection[];
   media: SectionMedia[];
+  launchCandidates: LaunchCandidate[];
 }
 
 // Lee directo de DB (no del cache del bundle público) para que el dashboard
@@ -42,7 +44,7 @@ export async function getSectionsPageData(
     );
   }
 
-  const [sectionRows, mediaRows] = await Promise.all([
+  const [sectionRows, mediaRows, launchCandidates] = await Promise.all([
     prisma.dealershipSection.findMany({
       where: { dealershipId },
       orderBy: { order: "asc" },
@@ -51,9 +53,11 @@ export async function getSectionsPageData(
       where: { dealershipId },
       orderBy: { order: "asc" },
     }),
+    getLaunchCandidates(dealershipId),
   ]);
 
   return {
+    launchCandidates,
     sections: sectionRows.map(resolveSection),
     media: mediaRows.map((m) => ({
       id: m.id,

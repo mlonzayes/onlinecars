@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { SectionType } from "../constants";
+import { HERO_MODES } from "./config-types";
 
 // Schemas Zod por tipo de sección. Cada uno valida el shape de DealershipSection.config
 // para su `type`. `sectionConfigSchemaFor(type)` devuelve el schema correcto.
@@ -11,7 +12,22 @@ export const heroConfigSchema = z.object({
   // Default false: hero configs creados antes de esta feature siguen funcionando
   // sin migración. Solo aparece el toggle si el dealer lo activa explícitamente.
   showQuickActions: z.boolean().default(false),
-}).strict();
+  // Modo "Lanzamiento": un auto del stock ocupa la portada. Los defaults hacen
+  // que los configs guardados antes de esta feature sigan validando.
+  mode: z.enum(HERO_MODES).default("search"),
+  launchVehicleId: z.string().uuid().nullable().default(null),
+  // Último día que se muestra (inclusive), en la zona horaria del dealer.
+  launchUntil: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Fecha inválida")
+    .nullable()
+    .default(null),
+  // Texto chico arriba del nombre del auto ("Recién ingresado", "Nuevo 0 km").
+  launchLabel: z.string().trim().max(40).nullable().default(null),
+}).strict().refine((c) => c.mode !== "launch" || c.launchVehicleId !== null, {
+  message: "Elegí qué vehículo mostrar en la portada",
+  path: ["launchVehicleId"],
+});
 
 // Categorías: schema vacío. Si en el futuro hay config (ej: bodyTypes ocultos),
 // se agrega acá y todo el resto del sistema lo agarra solo.

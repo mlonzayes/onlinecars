@@ -5,9 +5,9 @@ interface PostSummaryProps {
 }
 
 /**
- * "En resumen" de una nota del blog. Va arriba, apenas después de la bajada:
- * es la respuesta corta que busca quien llega desde Google o desde un chat de
- * IA, y el bloque que esos motores citan. Cada ítem tiene que entenderse solo.
+ * "En resumen" de una nota del blog. Va al final, después del cuerpo y antes de
+ * las FAQ: arriba cortaba la lectura apenas arrancaba la nota. Sigue en el HTML
+ * (y en llms-full.txt) para los motores de IA. Cada ítem tiene que entenderse solo.
  */
 export function PostSummary({ items }: PostSummaryProps) {
   if (items.length === 0) return null;

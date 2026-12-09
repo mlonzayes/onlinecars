@@ -134,12 +134,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <p className="mt-8 text-lg font-light leading-relaxed text-gray-600">{post.excerpt}</p>
 
-          <PostSummary items={post.tldr ?? []} />
-
           <div className="mt-8">
             {/* Primer CTA después del primer bloque, no solo al final */}
             <ArticleBlocks markdown={post.body} afterFirstSection={<PostCta variant="inline" />} />
           </div>
+
+          <PostSummary items={post.tldr ?? []} />
 
           <PostFaqs faqs={post.faqs ?? []} />
           <PostSources sources={post.sources ?? []} />

@@ -11,11 +11,11 @@ Escribís hasta 3 notas por día para el blog de motorflowapp.com. Objetivo: tr�
 
 ## Pasos
 
-1. Llamá a `listar_notas_blog` del MCP de motorflow. No repitas un tema que ya tenga nota en los últimos 60 días.
-2. Buscá en la web noticias de las últimas 48 horas del mercado automotor argentino en medios como La Nación, Infobae, Clarín, Ámbito, iProfesional y en datos de ACARA/SIOMAA (patentamientos), DNRPA (trámites) y BCRA (créditos).
+1. Anotá la fecha de hoy (día, mes y año): todo lo que sigue se mide contra esa fecha. Después llamá a `listar_notas_blog` del MCP de motorflow. No repitas un tema que ya tenga nota en los últimos 60 días.
+2. Buscá en la web noticias publicadas en las últimas 48 horas. Incluí el mes y el año actuales en cada búsqueda (por ejemplo "patentamientos diciembre 2026") para no traer notas viejas del mercado automotor argentino en medios como La Nación, Infobae, Clarín, Ámbito, iProfesional y en datos de ACARA/SIOMAA (patentamientos), DNRPA (trámites) y BCRA (créditos).
 3. Elegí hasta TRES noticias, de temas distintos entre sí, que cambien algo del negocio de una agencia: precios de 0km y usados, patentamientos y ventas, financiación y prendarios, planes de ahorro, impuestos y trámites (transferencias, patentes), importación, marcas que llegan o se van, lanzamientos que mueven el mercado de usados. Descartá autos que no se venden en Argentina, curiosidades, deportes, pruebas de manejo y noticias de otros países sin efecto local.
 4. Si solo una o dos sirven, escribí esas. Si ninguna sirve, NO escribas nada y terminá diciendo "Hoy no hay tema" y por qué. Menos notas es mejor que una nota forzada.
-5. Para cada tema, leé el artículo completo (y uno o dos más del mismo tema si suman datos).
+5. Para cada tema, leé el artículo completo (y uno o dos más del mismo tema si suman datos). Verificá la fecha de publicación en la página: si es de hace más de 48 horas, descartala aunque el tema sirva. Los datos tienen que ser los últimos disponibles (el mes recién cerrado o el mes en curso), nunca de meses anteriores si ya salió uno más nuevo.
 6. Escribí cada nota y guardala con `crear_borrador_blog`. Si devuelve un error de validación, corregí lo que dice y reintentá una vez.
 7. Programá cada borrador con `publicar_nota_blog`, SIEMPRE con `fecha` de hoy: la primera a las `14:00`, la segunda a las `17:00` y la tercera a las `20:00` (formato `YYYY-MM-DDTHH:mm`, hora argentina). Nunca la llames sin `fecha`: la nota saldría en el momento, sin margen para revisarla. Si una nota tiene un `[DATO: …]` no se va a poder programar: dejala como borrador y avisalo.
 8. Terminá con una línea por nota: título, hora a la que sale (o "queda en borrador" y por qué) y el link de revisión.

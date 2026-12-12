@@ -8,6 +8,7 @@ import { Car, MessageCircle, Search, Tag } from "lucide-react";
 import { VEHICLE_CONDITIONS } from "@/lib/constants";
 import type { TenantHomeBundleMedia, TenantHomeBundleSection } from "@/lib/tenant";
 import type { HeroConfig } from "@/lib/sections/config-types";
+import { formatAmount, onlyDigits } from "@/lib/price-input";
 
 interface HeroSearchProps {
   basePath: string;
@@ -23,14 +24,6 @@ interface HeroSearchProps {
   headline?: string;
   subhead?: string;
 }
-
-const PRICE_OPTIONS = [
-  { value: "5000000", label: "Hasta $5.000.000" },
-  { value: "10000000", label: "Hasta $10.000.000" },
-  { value: "20000000", label: "Hasta $20.000.000" },
-  { value: "30000000", label: "Hasta $30.000.000" },
-  { value: "50000000", label: "Hasta $50.000.000" },
-];
 
 // Resuelve la fuente del hero priorizando los media subidos por el dealer.
 // Orden: hero_video > hero_image > fallback legacy theme.heroType/heroUrl.
@@ -275,20 +268,23 @@ export function HeroSearch({
                 ))}
               </select>
 
-              {/* Precio máx */}
-              <select
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(e.target.value)}
-                className="h-12 rounded-2xl border border-white/30 bg-[var(--tenant-surface)]/30 px-4 text-sm font-medium text-[var(--tenant-fg)] outline-none backdrop-blur-md transition-colors focus:bg-[var(--tenant-surface)]/40 focus:ring-2 focus:ring-[var(--tenant-primary)]/40 sm:h-11"
-                aria-label="Precio máximo"
-              >
-                <option value="">Cualquier precio</option>
-                {PRICE_OPTIONS.map((p) => (
-                  <option key={p.value} value={p.value}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
+              {/* Precio máx — campo libre, sin techo. Se interpreta en la moneda
+                  del stock (ver la page del catálogo). */}
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-sm font-medium text-[var(--tenant-fg-muted)]">
+                  $
+                </span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="Precio hasta"
+                  value={formatAmount(maxPrice)}
+                  onChange={(e) => setMaxPrice(onlyDigits(e.target.value))}
+                  className="h-12 w-full rounded-2xl border border-white/30 bg-[var(--tenant-surface)]/30 pl-8 pr-4 text-sm font-medium text-[var(--tenant-fg)] outline-none backdrop-blur-md transition-colors placeholder:text-[var(--tenant-fg-muted)] focus:bg-[var(--tenant-surface)]/40 focus:ring-2 focus:ring-[var(--tenant-primary)]/40 sm:h-11"
+                  aria-label="Precio máximo"
+                />
+              </div>
 
               {/* Botón */}
               <button

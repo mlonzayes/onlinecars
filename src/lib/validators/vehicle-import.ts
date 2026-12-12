@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { vehicleCreateSchema } from "./vehicle";
 import { MAX_IMPORT_ROWS } from "@/lib/import/vehicle-columns";
+import { vehicleTypeFieldsError } from "@/lib/vehicle-types";
 
 /**
  * Payload del import masivo.
@@ -14,7 +15,14 @@ import { MAX_IMPORT_ROWS } from "@/lib/import/vehicle-columns";
  */
 export const vehicleImportRowSchema = z.object({
   rowNumber: z.number().int().positive(),
-  vehicle: vehicleCreateSchema,
+  // Por ahora el Excel carga solo autos. El import escribe con Prisma directo
+  // (sin el servicio), así que la regla de auto/moto se aplica acá.
+  vehicle: vehicleCreateSchema
+    .extend({ vehicleType: z.literal("car").default("car") })
+    .superRefine((vehicle, issue) => {
+      const message = vehicleTypeFieldsError("car", vehicle);
+      if (message) issue.addIssue({ code: "custom", message, path: ["bodyType"] });
+    }),
 });
 
 /**

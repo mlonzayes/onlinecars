@@ -21,6 +21,7 @@ import {
 } from "@/lib/mercadolibre/client";
 import { getPlanLimits } from "@/lib/plans";
 import { denyApiAccess } from "@/lib/api-access";
+import { isMotorcycle } from "@/lib/vehicle-types";
 
 type Params = { id: string };
 
@@ -58,6 +59,15 @@ export const POST = withLogger<Params>(async (request, ctx) => {
 
   if (!vehicle) {
     return NextResponse.json({ error: "Vehículo no encontrado" }, { status: 404 });
+  }
+
+  // Las motos van a otra categoría de ML con otros atributos: todavía no se publican.
+  if (isMotorcycle(vehicle)) {
+    logger.warn(requestId, "ml.publish.motorcycle_not_supported", { vehicleId });
+    return NextResponse.json(
+      { error: "Las motos todavía no se pueden publicar en Mercado Libre." },
+      { status: 400 }
+    );
   }
 
   // ¿Ya tiene publicación activa?

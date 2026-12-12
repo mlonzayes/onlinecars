@@ -170,6 +170,11 @@ export function validateForMLPublish(
   vehicle: VehicleWithImages,
   dealership: Dealership
 ): MLPublishValidationError[] {
+  // Defensa: el endpoint ya corta antes. La categoría de motos no está mapeada.
+  if (vehicle.vehicleType === "motorcycle") {
+    return [{ field: "vehicleType", message: "Las motos todavía no se pueden publicar en Mercado Libre." }];
+  }
+
   const errors: MLPublishValidationError[] = [];
 
   if (vehicle.images.length === 0) {

@@ -7,7 +7,7 @@ import {
   formatVehicleKm,
   formatVehiclePrice,
 } from "@/lib/tenant-format";
-import { VEHICLE_BODY_TYPE_LABELS, type VehicleBodyType } from "@/lib/constants";
+import { bodyTypeLabel, formatDisplacement, isMotorcycle } from "@/lib/vehicle-types";
 import type { TenantHomeBundleVehicle } from "@/lib/tenant";
 
 interface StickySpecsSectionProps {
@@ -31,12 +31,13 @@ function buildRows(vehicle: TenantHomeBundleVehicle): { label: string; value: st
   if (vehicle.fuelType) {
     rows.push({ label: "Combustible", value: capitalize(vehicle.fuelType) });
   }
+  if (vehicle.displacementCc != null) {
+    rows.push({ label: "Cilindrada", value: formatDisplacement(vehicle.displacementCc) });
+  }
   if (vehicle.bodyType) {
     rows.push({
-      label: "Carrocería",
-      value:
-        VEHICLE_BODY_TYPE_LABELS[vehicle.bodyType as VehicleBodyType] ??
-        capitalize(vehicle.bodyType),
+      label: isMotorcycle(vehicle) ? "Tipo" : "Carrocería",
+      value: bodyTypeLabel(vehicle.bodyType),
     });
   }
 

@@ -134,12 +134,16 @@ export interface PublicVehicleFilters {
   brand?: string;
   minPrice?: number;
   maxPrice?: number;
+  // Moneda en la que se expresa el rango de precio. Solo filtra si hay rango:
+  // comparar 30.000 (USD) contra 30.000.000 (ARS) sin convertir da cualquier cosa.
+  currency?: string;
   minYear?: number;
   maxYear?: number;
   fuelType?: string;
   transmission?: string;
   condition?: string;
   bodyType?: string;
+  vehicleType?: string;
   sort?: PublicVehicleSort;
 }
 
@@ -167,12 +171,14 @@ function buildPublishedVehiclesWhere(
   if (filters?.transmission) where.transmission = filters.transmission;
   if (filters?.condition) where.condition = filters.condition;
   if (filters?.bodyType) where.bodyType = filters.bodyType;
+  if (filters?.vehicleType) where.vehicleType = filters.vehicleType;
 
   if (filters?.minPrice || filters?.maxPrice) {
     where.price = {
       ...(filters.minPrice ? { gte: filters.minPrice } : {}),
       ...(filters.maxPrice ? { lte: filters.maxPrice } : {}),
     };
+    if (filters.currency) where.currency = filters.currency;
   }
 
   if (filters?.minYear || filters?.maxYear) {
@@ -198,6 +204,7 @@ export const PUBLIC_VEHICLE_SELECT = {
   brand: true,
   model: true,
   year: true,
+  vehicleType: true,
   price: true,
   currency: true,
   kilometers: true,
@@ -207,6 +214,7 @@ export const PUBLIC_VEHICLE_SELECT = {
   color: true,
   doors: true,
   engine: true,
+  displacementCc: true,
   description: true,
   condition: true,
   status: true,
@@ -299,6 +307,27 @@ export async function getAvailableBrands(dealershipId: string): Promise<string[]
   return brands.map((b) => b.brand);
 }
 
+/** Monedas en las que hay stock publicado (para el filtro de precio del catálogo). */
+export async function getAvailableCurrencies(dealershipId: string): Promise<string[]> {
+  const rows = await prisma.vehicle.findMany({
+    where: { dealershipId, publishedAt: { not: null }, status: "available" },
+    select: { currency: true },
+    distinct: ["currency"],
+    orderBy: { currency: "asc" },
+  });
+  return rows.map((r) => r.currency);
+}
+
+/** Tipos de vehículo (car, motorcycle) con stock publicado y disponible. */
+export async function getAvailableVehicleTypes(dealershipId: string): Promise<string[]> {
+  const rows = await prisma.vehicle.findMany({
+    where: { dealershipId, publishedAt: { not: null }, status: "available" },
+    select: { vehicleType: true },
+    distinct: ["vehicleType"],
+  });
+  return rows.map((r) => r.vehicleType);
+}
+
 import GLOBAL_BRANDS from "@/data/brands.json";
 
 /**
@@ -384,6 +413,8 @@ export interface TenantHomeBundleVehicle {
   fuelType: string | null;
   transmission: string | null;
   bodyType: string | null;
+  vehicleType: string;
+  displacementCc: number | null;
   condition: string;
   featured: boolean;
   financing: VehicleFinancing;

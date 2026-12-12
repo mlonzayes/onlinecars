@@ -8,6 +8,7 @@ export function toVehicleView(ctx: McpContext, v: Vehicle) {
   const published = v.publishedAt !== null;
   return {
     id: v.id,
+    tipo: v.vehicleType === "motorcycle" ? "moto" : "auto",
     titulo: v.title,
     marca: v.brand,
     modelo: v.model,
@@ -23,6 +24,7 @@ export function toVehicleView(ctx: McpContext, v: Vehicle) {
     color: v.color,
     puertas: v.doors,
     motor: v.engine,
+    cilindradaCc: v.displacementCc,
     patente: v.licensePlate,
     condicion: v.condition,
     estado: v.status,

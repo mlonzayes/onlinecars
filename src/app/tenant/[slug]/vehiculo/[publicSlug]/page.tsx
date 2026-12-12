@@ -1,10 +1,8 @@
 import { notFound } from "next/navigation";
 import { FinancingHighlight } from "@/components/tenant/financing-highlight";
 import { serializeFinancing } from "@/lib/vehicle-financing";
-import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  ArrowLeft,
   Calendar,
   Car,
   Fuel,
@@ -14,13 +12,17 @@ import {
   Cog,
   MessageCircle,
   Star,
+  Tag,
 } from "lucide-react";
+import { bodyTypeLabel, formatDisplacement, isMotorcycle } from "@/lib/vehicle-types";
+import { vehicleKindJsonLd } from "@/lib/vehicle-json-ld";
 import { getPublishedVehicleBySlug, getTenantBasePath, getTenantPublicUrl } from "@/lib/tenant";
 import { getTenantDealership } from "@/lib/tenant-render";
 import { VehicleGallery } from "@/components/tenant/vehicle-gallery";
 import { TenantContactForm } from "@/components/tenant/contact-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ShareButton } from "@/components/tenant/share-button";
+import { BackToCatalogLink } from "@/components/tenant/back-to-catalog-link";
 import { MetaTrackEvent } from "@/components/meta/meta-track-event";
 
 interface VehicleDetailPageProps {
@@ -111,12 +113,12 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
 
   const basePath = getTenantBasePath(slug);
 
-  // Structured data Car + Offer: precio, año, km, condición. Es lo que hace que
-  // Google/IA puedan listar y entender este vehículo en particular.
+  // Structured data Car/Motorcycle + Offer: precio, año, km, condición. Es lo que
+  // hace que Google/IA puedan listar y entender este vehículo en particular.
   const publicUrl = getTenantPublicUrl(dealership);
   const vehicleUrl = `${publicUrl}/vehiculo/${vehicle.publicSlug}`;
   const carLd = {
-    "@type": "Car",
+    ...vehicleKindJsonLd(vehicle),
     name: vehicle.title,
     url: vehicleUrl,
     brand: { "@type": "Brand", name: vehicle.brand },
@@ -189,6 +191,16 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
     vehicle.kilometers != null
       ? { icon: Gauge, label: "Kilómetros", value: formatKm(vehicle.kilometers) }
       : null,
+    vehicle.displacementCc != null
+      ? { icon: Gauge, label: "Cilindrada", value: formatDisplacement(vehicle.displacementCc) }
+      : null,
+    vehicle.bodyType
+      ? {
+          icon: Tag,
+          label: isMotorcycle(vehicle) ? "Tipo" : "Carrocería",
+          value: bodyTypeLabel(vehicle.bodyType),
+        }
+      : null,
     vehicle.fuelType
       ? { icon: Fuel, label: "Combustible", value: FUEL_LABELS[vehicle.fuelType] ?? vehicle.fuelType }
       : null,
@@ -226,14 +238,8 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
         }}
       />
 
-      {/* Back */}
-      <Link
-        href={basePath}
-        className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--tenant-fg-muted)] transition-colors hover:text-[var(--tenant-primary-text)]"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Volver al catálogo
-      </Link>
+      {/* Back: vuelve al catálogo con los filtros que tenía el visitante. */}
+      <BackToCatalogLink basePath={basePath} />
 
       <div className="grid gap-8 lg:grid-cols-5">
         {/* Left: Gallery */}

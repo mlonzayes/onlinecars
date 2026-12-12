@@ -1,12 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { VehicleBadge, type VehiclePriceTag } from "./vehicle-badge";
-import { Car, Star } from "lucide-react";
+import { Car, Motorbike, Star } from "lucide-react";
 import { VehicleIcon } from "./vehicle-icon";
-import {
-  VEHICLE_BODY_TYPE_LABELS,
-  type VehicleBodyType,
-} from "@/lib/constants";
+import { bodyTypeLabel, formatDisplacement } from "@/lib/vehicle-types";
 
 // Tipo flexible: acepta tanto vehicles del Prisma client (Decimal price) como
 // versiones serializadas (string price). El formatPrice maneja ambos.
@@ -22,6 +19,8 @@ export interface VehicleCardData {
   fuelType: string | null;
   transmission?: string | null;
   bodyType?: string | null;
+  vehicleType?: string;
+  displacementCc?: number | null;
   price: unknown;
   currency: string;
   images: { url: string; isPrimary?: boolean; alt?: string | null }[];
@@ -62,6 +61,12 @@ function formatKm(km: number | null): string {
 
 export function VehicleCard({ vehicle, basePath, hideFeaturedBadge = false }: VehicleCardProps) {
   const primaryImage = vehicle.images.find((i) => i.isPrimary) ?? vehicle.images[0];
+  const eyebrow = [
+    vehicle.bodyType ? bodyTypeLabel(vehicle.bodyType) : null,
+    vehicle.displacementCc != null ? formatDisplacement(vehicle.displacementCc) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <Link
@@ -93,7 +98,11 @@ export function VehicleCard({ vehicle, basePath, hideFeaturedBadge = false }: Ve
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <Car className="h-10 w-10 text-[var(--tenant-fg-subtle)]" />
+            {vehicle.vehicleType === "motorcycle" ? (
+              <Motorbike className="h-10 w-10 text-[var(--tenant-fg-subtle)]" />
+            ) : (
+              <Car className="h-10 w-10 text-[var(--tenant-fg-subtle)]" />
+            )}
           </div>
         )}
       </div>
@@ -101,10 +110,10 @@ export function VehicleCard({ vehicle, basePath, hideFeaturedBadge = false }: Ve
       {/* Content — padding más chico en mobile */}
       <div className="flex flex-1 flex-col p-2.5 sm:p-3">
         {/* Body type — eyebrow chiquito arriba del título */}
-        {vehicle.bodyType && (
+        {/* En motos suma la cilindrada: es lo primero que mira el comprador. */}
+        {eyebrow && (
           <p className="text-[9px] font-semibold uppercase tracking-wider text-[var(--tenant-fg-subtle)] sm:text-[10px]">
-            {VEHICLE_BODY_TYPE_LABELS[vehicle.bodyType as VehicleBodyType] ??
-              vehicle.bodyType}
+            {eyebrow}
           </p>
         )}
 

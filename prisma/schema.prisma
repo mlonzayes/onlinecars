@@ -318,10 +318,15 @@ model Vehicle {
   kilometers   Int?
   fuelType     String?   // nafta | diesel | gnc | electrico | hibrido
   transmission String?   // manual | automatica
-  bodyType     String?   // suv | sedan | hatchback | coupe | pickup | minivan | convertible
+  // car | motorcycle. Se elige al crear y no cambia: define qué campos aplican.
+  vehicleType  String    @default("car")
+  // Autos: suv | sedan | hatchback | coupe | pickup | minivan | convertible.
+  // Motos: scooter | cub | street | sport | touring | custom | trail | offroad | atv.
+  bodyType     String?
   color        String?
-  doors        Int?
-  engine       String?   // Ej: "2.0L"
+  doors        Int?      // solo autos
+  engine       String?   // solo autos. Ej: "2.0L"
+  displacementCc Int?    // cilindrada en cc. Obligatoria en motos, no aplica a autos
   vin          String?   // Vehicle Identification Number / chasis (17 chars en general)
   motorNumber  String?
   licensePlate String?   // patente — relevante para usados

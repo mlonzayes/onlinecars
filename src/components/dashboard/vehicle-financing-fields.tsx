@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/select";
 import { CURRENCIES } from "@/lib/constants";
 import type { VehicleFinancing } from "@/lib/vehicle-financing";
-import type { VehicleFormValues } from "./vehicle-form";
+import type { VehicleFormValues } from "./vehicle-form-schema";
 
 const optionalNumber = z.preprocess(
   (v) => (v === "" || v === null || v === undefined ? undefined : Number(v)),

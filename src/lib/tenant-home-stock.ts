@@ -39,6 +39,8 @@ export function serializeVehicle(v: PublishedVehicleRow): TenantHomeBundleVehicl
     fuelType: v.fuelType,
     transmission: v.transmission,
     bodyType: v.bodyType,
+    vehicleType: v.vehicleType,
+    displacementCc: v.displacementCc,
     condition: v.condition,
     featured: v.featured,
     financing: serializeFinancing(v),

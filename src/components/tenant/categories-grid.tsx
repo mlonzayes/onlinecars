@@ -1,10 +1,7 @@
 import Link from "next/link";
-import { Car, Truck } from "lucide-react";
-import {
-  VEHICLE_BODY_TYPES,
-  VEHICLE_BODY_TYPE_LABELS,
-  type VehicleBodyType,
-} from "@/lib/constants";
+import { Car, Motorbike, Truck } from "lucide-react";
+import { VEHICLE_BODY_TYPES, type VehicleBodyType } from "@/lib/constants";
+import { ALL_BODY_TYPES, bodyTypeLabel } from "@/lib/vehicle-types";
 
 interface CategoriesGridProps {
   basePath: string;
@@ -26,12 +23,20 @@ const CATEGORY_ICONS: Record<VehicleBodyType, React.ComponentType<{ className?: 
   convertible: Car,
 };
 
+// Los tipos de moto no tienen ícono propio: todos usan Motorbike.
+function categoryIcon(type: string): React.ComponentType<{ className?: string }> {
+  return (VEHICLE_BODY_TYPES as readonly string[]).includes(type)
+    ? CATEGORY_ICONS[type as VehicleBodyType]
+    : Motorbike;
+}
+
 export function CategoriesGrid({ basePath, bodyTypes }: CategoriesGridProps) {
-  const available = VEHICLE_BODY_TYPES.filter((type) => bodyTypes.includes(type));
+  // Autos primero y motos después, en el orden de las constantes.
+  const available = ALL_BODY_TYPES.filter((type) => bodyTypes.includes(type));
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:gap-4">
       {available.map((type) => {
-        const Icon = CATEGORY_ICONS[type];
+        const Icon = categoryIcon(type);
         return (
           <Link
             key={type}
@@ -42,7 +47,7 @@ export function CategoriesGrid({ basePath, bodyTypes }: CategoriesGridProps) {
               <Icon className="h-6 w-6" />
             </div>
             <span className="text-sm font-semibold text-[var(--tenant-fg)] group-hover:text-[var(--tenant-primary-text)]">
-              {VEHICLE_BODY_TYPE_LABELS[type]}
+              {bodyTypeLabel(type)}
             </span>
           </Link>
         );

@@ -1,9 +1,16 @@
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { logger } from "@/lib/logger";
 import { canUseML } from "@/lib/plans";
 import { assertAccountActive, logMeta, type ServiceContext } from "../context";
 
 const MAX_ITEMS = 20;
+
+// Publicados y disponibles que todavía no están en ML. Las motos no cuentan:
+// no se publican en ML, y si no quedarían como "pendientes" para siempre.
+function pendingMlWhere(dealershipId: string): Prisma.VehicleWhereInput {
+  return { dealershipId, vehicleType: "car", publishedAt: { not: null }, status: "available", mlListing: null };
+}
 
 /**
  * Estado de la integración con MercadoLibre: cuenta conectada, publicaciones
@@ -26,13 +33,13 @@ export async function getMercadoLibreStatus(ctx: ServiceContext) {
       select: { errorMessage: true, vehicle: { select: { id: true, title: true } } },
     }),
     prisma.vehicle.findMany({
-      where: { dealershipId, publishedAt: { not: null }, status: "available", mlListing: null },
+      where: pendingMlWhere(dealershipId),
       take: MAX_ITEMS,
       orderBy: { publishedAt: "desc" },
       select: { id: true, title: true, year: true },
     }),
     prisma.vehicle.count({
-      where: { dealershipId, publishedAt: { not: null }, status: "available", mlListing: null },
+      where: pendingMlWhere(dealershipId),
     }),
   ]);
 

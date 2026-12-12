@@ -9,6 +9,7 @@ import { VehicleExpenses } from "@/components/dashboard/vehicle-expenses";
 import { canSeeCosts, canEditCosts } from "@/lib/permissions";
 import { getPlanLimits } from "@/lib/plans";
 import { applySpread, getCurrentUsdRate } from "@/lib/exchange-rate";
+import { isMotorcycle } from "@/lib/vehicle-types";
 
 export default async function EditarVehiculoPage({
   params,
@@ -81,7 +82,7 @@ export default async function EditarVehiculoPage({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <h1 className="text-2xl font-bold">Editar vehículo</h1>
+      <h1 className="text-2xl font-bold">{isMotorcycle(vehicle) ? "Editar moto" : "Editar vehículo"}</h1>
       <VehicleForm
         vehicle={serializedVehicle}
         blockingSale={blockingSale}
@@ -100,11 +101,15 @@ export default async function EditarVehiculoPage({
           usdRate={usdRate}
         />
       )}
-      <MLVehiclePanel
-        vehicleId={id}
-        initialListing={serializedListing as Parameters<typeof MLVehiclePanel>[0]["initialListing"]}
-        hasMLAccount={!!mlAccount}
-      />
+      {/* Las motos todavía no se publican en Mercado Libre (otra categoría y
+          otros atributos obligatorios). */}
+      {!isMotorcycle(vehicle) && (
+        <MLVehiclePanel
+          vehicleId={id}
+          initialListing={serializedListing as Parameters<typeof MLVehiclePanel>[0]["initialListing"]}
+          hasMLAccount={!!mlAccount}
+        />
+      )}
     </div>
   );
 }

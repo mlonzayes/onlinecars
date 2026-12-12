@@ -7,7 +7,7 @@ import {
   formatVehicleKm,
   formatVehiclePrice,
 } from "@/lib/tenant-format";
-import { VEHICLE_BODY_TYPE_LABELS, type VehicleBodyType } from "@/lib/constants";
+import { bodyTypeLabel, formatDisplacement, isMotorcycle } from "@/lib/vehicle-types";
 import type { TenantHomeBundleVehicle } from "@/lib/tenant";
 
 interface SpotlightSectionProps {
@@ -27,6 +27,11 @@ function buildSpecs(vehicle: TenantHomeBundleVehicle): SpotlightSpec[] {
     { label: "Kilómetros", value: formatVehicleKm(vehicle.kilometers) },
   ];
 
+  // Antes que el resto: en una moto es el dato que más pesa, y se cortan a 4.
+  if (vehicle.displacementCc != null) {
+    specs.push({ label: "Cilindrada", value: formatDisplacement(vehicle.displacementCc) });
+  }
+
   if (vehicle.transmission) {
     specs.push({ label: "Transmisión", value: capitalize(vehicle.transmission) });
   }
@@ -35,10 +40,8 @@ function buildSpecs(vehicle: TenantHomeBundleVehicle): SpotlightSpec[] {
   }
   if (vehicle.bodyType) {
     specs.push({
-      label: "Carrocería",
-      value:
-        VEHICLE_BODY_TYPE_LABELS[vehicle.bodyType as VehicleBodyType] ??
-        capitalize(vehicle.bodyType),
+      label: isMotorcycle(vehicle) ? "Tipo" : "Carrocería",
+      value: bodyTypeLabel(vehicle.bodyType),
     });
   }
 

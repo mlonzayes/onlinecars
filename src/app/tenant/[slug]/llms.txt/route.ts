@@ -4,6 +4,7 @@ import {
   getTenantPublicUrl,
 } from "@/lib/tenant";
 import { COUNTRY_LABELS } from "@/lib/constants";
+import { formatDisplacement, isMotorcycle } from "@/lib/vehicle-types";
 
 /**
  * llms.txt POR TENANT. Se sirve en {slug}.motorflowapp.com/llms.txt (el
@@ -43,12 +44,21 @@ export async function GET(_req: Request, { params }: RouteParams) {
     .filter(Boolean)
     .join(", ");
 
-  const stock = vehicles
-    .map(
-      (v) =>
-        `- [${v.title}](${base}/vehiculo/${v.publicSlug}) — ${v.brand} ${v.model} ${v.year}, ${formatPrice(v.price, v.currency)}`
-    )
-    .join("\n");
+  const line = (v: (typeof vehicles)[number]) => {
+    const cc = v.displacementCc != null ? `, ${formatDisplacement(v.displacementCc)}` : "";
+    return `- [${v.title}](${base}/vehiculo/${v.publicSlug}) — ${v.brand} ${v.model} ${v.year}${cc}, ${formatPrice(v.price, v.currency)}`;
+  };
+  // Con motos en stock, autos y motos van en secciones separadas: así un modelo
+  // que busca "motos en Córdoba" encuentra la lista sin leer todo.
+  const motorcycles = vehicles.filter(isMotorcycle);
+  const cars = vehicles.filter((v) => !isMotorcycle(v));
+  const stockSection =
+    motorcycles.length === 0
+      ? `## Vehículos disponibles (${vehicles.length})\n${cars.map(line).join("\n") || "Sin unidades publicadas en este momento."}`
+      : [
+          ...(cars.length > 0 ? [`## Autos disponibles (${cars.length})\n${cars.map(line).join("\n")}`] : []),
+          `## Motos disponibles (${motorcycles.length})\n${motorcycles.map(line).join("\n")}`,
+        ].join("\n\n");
 
   // `?.trim()` y no `??`: la descripción viene como string VACÍO cuando el
   // dealer no la cargó, y "" es falsy pero no null — con `??` el resumen salía
@@ -71,8 +81,7 @@ ${dealership.phone ? `- Teléfono: ${dealership.phone}\n` : ""}${dealership.emai
 - [Cotizá tu usado](${base}/cotizar) — tasación de un vehículo para vender o permutar.
 - [Opiniones](${base}/opinion) — experiencias de clientes.
 
-## Vehículos disponibles (${vehicles.length})
-${stock || "Sin unidades publicadas en este momento."}
+${stockSection}
 `;
 
   return new Response(body, {

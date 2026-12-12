@@ -14,18 +14,19 @@ interface LaunchHeroControlsProps {
 }
 
 const MODE_OPTIONS: { value: HeroMode; label: string; hint: string }[] = [
-  { value: "search", label: "Buscador", hint: "Imagen o video de portada con el buscador de stock." },
+  { value: "search", label: "No", hint: "Debajo de la portada arranca el resto de las secciones." },
   {
     value: "launch",
-    label: "Lanzamiento",
-    hint: "Uno o varios autos ocupan la portada y el resto del stock queda abajo.",
+    label: "Sí",
+    hint: "Justo debajo de la portada aparecen los autos que elijas, grandes y con su financiación.",
   },
 ];
 
 /**
- * Elige qué muestra la portada del sitio. En "Lanzamiento" el dealer elige hasta
- * 5 autos publicados y con foto; el que se vende o se despublica sale solo, y si
- * no queda ninguno o pasa la fecha de fin, la portada vuelve al buscador.
+ * Autos destacados debajo de la portada (mode "launch", nombre que quedó de
+ * cuando reemplazaban a la portada). El dealer elige hasta 5 autos publicados y
+ * disponibles; el que se vende o se despublica sale solo, y si no queda ninguno o
+ * pasa la fecha de fin, la sección desaparece.
  */
 export function LaunchHeroControls({ config, candidates, onChange }: LaunchHeroControlsProps) {
   const set = <K extends keyof HeroConfig>(key: K, value: HeroConfig[K]) =>
@@ -36,7 +37,7 @@ export function LaunchHeroControls({ config, candidates, onChange }: LaunchHeroC
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <Label>Portada</Label>
+        <Label>Autos destacados debajo de la portada</Label>
         <div className="flex flex-wrap gap-2">
           {MODE_OPTIONS.map((opt) => (
             <button
@@ -69,11 +70,11 @@ export function LaunchHeroControls({ config, candidates, onChange }: LaunchHeroC
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="launch-label">Texto sobre el nombre</Label>
+            <Label htmlFor="launch-label">Título de la sección</Label>
             <Input
               id="launch-label"
               maxLength={40}
-              placeholder="Recién ingresado / Nuevo 0 km"
+              placeholder="Recién ingresados"
               value={config.launchLabel ?? ""}
               onChange={(e) => set("launchLabel", e.target.value || null)}
             />

@@ -22,7 +22,6 @@ export async function validateLaunchVehicle(
       title: true,
       publishedAt: true,
       status: true,
-      _count: { select: { images: true } },
     },
   });
 
@@ -31,7 +30,6 @@ export async function validateLaunchVehicle(
     if (!v.publishedAt || v.status !== "available") {
       return `${v.title} tiene que estar publicado y disponible.`;
     }
-    if (v._count.images === 0) return `${v.title} necesita al menos una foto.`;
   }
   return null;
 }
@@ -42,14 +40,13 @@ export interface LaunchCandidate {
   year: number;
 }
 
-/** Autos que se pueden elegir para la portada: publicados, disponibles y con foto. */
+/** Autos que se pueden destacar: publicados y disponibles (sin foto, la card queda en blanco). */
 export async function getLaunchCandidates(dealershipId: string): Promise<LaunchCandidate[]> {
   return prisma.vehicle.findMany({
     where: {
       dealershipId,
       publishedAt: { not: null },
       status: "available",
-      images: { some: {} },
     },
     select: { id: true, title: true, year: true },
     orderBy: { createdAt: "desc" },

@@ -181,7 +181,8 @@
 
 /* Template "prestige": ESCALA TIPOGRÁFICA editorial.
    Misma fuente que el resto del producto (DM Sans) — lo que cambia el registro
-   no es la familia sino tres cosas: peso base liviano (300), títulos en 700 y
+   no es la familia sino tres cosas: peso base liviano (300), todos los títulos
+   en 500 (h1, h2, h3 y los bloques a sangre, un solo grosor en todo el sitio) y
    tracking negativo fuerte. El salto título/body queda ~2.4:1; con el ~1.5:1
    default todo lee como plantilla genérica.
 
@@ -200,14 +201,14 @@
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 [data-template="prestige"] h2 {
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 [data-template="prestige"] h3 {
@@ -241,7 +242,7 @@
   font-size: clamp(2.75rem, 7vw, 5rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* Números tabulares para specs y precios: sin esto las cifras "bailan" de ancho

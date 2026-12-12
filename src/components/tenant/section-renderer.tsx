@@ -33,22 +33,9 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
 
   switch (section.type) {
     case "hero": {
-      // Modo "Lanzamiento": el bundle solo trae los autos que siguen publicados,
-      // con foto y dentro de la fecha. Sin ninguno, cae al hero de búsqueda.
-      if (bundle.launchVehicles.length > 0) {
-        return (
-          <LaunchHero
-            vehicles={bundle.launchVehicles}
-            config={section.config as HeroConfig}
-            basePath={basePath}
-            whatsapp={dealership.whatsapp}
-            stockCount={bundle.stockCount}
-          />
-        );
-      }
       // Fallback legacy: si todavía existe theme.heroType/heroUrl y no hay media nueva,
       // HeroSearch los usa internamente (segundo nivel del fallback chain).
-      return (
+      const hero = (
         <HeroSearch
           basePath={basePath}
           brands={bundle.stockBrands}
@@ -58,6 +45,22 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
           heroType={dealership.theme?.heroType ?? "none"}
           heroUrl={dealership.theme?.heroUrl ?? null}
         />
+      );
+      // Modo "Lanzamiento": los autos elegidos van en una sección propia debajo
+      // de la portada. El bundle solo trae los que siguen publicados, con foto y
+      // dentro de la fecha; sin ninguno, queda solo el buscador.
+      if (bundle.launchVehicles.length === 0) return hero;
+      return (
+        <>
+          {hero}
+          <LaunchHero
+            vehicles={bundle.launchVehicles}
+            config={section.config as HeroConfig}
+            basePath={basePath}
+            whatsapp={dealership.whatsapp}
+            stockCount={bundle.stockCount}
+          />
+        </>
       );
     }
 

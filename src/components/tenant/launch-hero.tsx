@@ -1,6 +1,8 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { LaunchCard } from "./launch-card";
-import { launchLabelFor } from "@/lib/launch-hero-format";
+import { launchTitleFor } from "@/lib/launch-hero-format";
 import type { TenantHomeBundleVehicle } from "@/lib/tenant";
 import type { HeroConfig } from "@/lib/sections/config-types";
 
@@ -9,87 +11,94 @@ interface LaunchHeroProps {
   config: HeroConfig;
   basePath: string;
   whatsapp: string | null;
-  // Autos publicados en total, incluidos los de la portada.
+  // Autos publicados en total, incluidos los destacados.
   stockCount: number;
 }
 
-// Cada card de la pila se frena un poco más abajo que la anterior: esa franja
-// es la "pestaña" que deja asomar a los autos de atrás, como carpetas.
-const HEADER_CLEARANCE_REM = 5;
-const STACK_STEP_PX = 14;
+// Las cards se frenan debajo del header flotante, cada una un escalón más abajo:
+// esa franja es la "pestaña" que deja asomar a los autos de atrás, como carpetas.
+const STACK_TOP_REM = 4.75;
+const STACK_STEP_PX = 12;
+// Alto de cada card: casi una pantalla, con techo para que la foto no se estire
+// en monitores altos. En mobile deja libre abajo el botón flotante de WhatsApp,
+// que si no tapa "Ver ficha". --launch-top es el top sticky de cada card.
+const CARD_HEIGHT =
+  "h-[min(calc(100svh-var(--launch-top)-6rem),640px)] lg:h-[min(calc(100svh-var(--launch-top)-1rem),640px)]";
+const CARD_BODY =
+  "h-full overflow-hidden rounded-[var(--tenant-radius)] border border-[var(--tenant-border)] bg-[var(--tenant-bg)]";
 
 /**
- * Portada en modo "Lanzamiento". Con un auto, ocupa la primera pantalla. Con
- * varios, cada uno ocupa una pantalla y al scrollear el siguiente sube y tapa
- * al anterior, que se achica y queda asomando arriba (ver .launch-stack-card en
- * globals.css). Es CSS puro (sticky + animación atada al scroll): sin JS, la
- * página sigue siendo estática y donde no hay soporte se apilan sin achicarse.
+ * Autos destacados (modo "Lanzamiento" de la portada), en una sección propia
+ * justo debajo del buscador. Con varios, al scrollear cada card sube y tapa a la
+ * anterior, que se achica y queda asomando arriba (ver .launch-stack-card en
+ * globals.css). Es CSS puro: sin JS, y donde no hay soporte se apilan sin achicarse.
  */
 export function LaunchHero({ vehicles, config, basePath, whatsapp, stockCount }: LaunchHeroProps) {
-  const others = stockCount - vehicles.length;
-
-  if (vehicles.length === 1) {
-    const vehicle = vehicles[0];
-    return (
-      <section className="relative isolate -mt-24 bg-[var(--tenant-bg)] lg:[&>div]:min-h-[100dvh]">
-        <LaunchCard
-          vehicle={vehicle}
-          label={launchLabelFor(config, vehicle)}
-          basePath={basePath}
-          whatsapp={whatsapp}
-          isFirst
-          stacked={false}
-          othersCount={others}
-        />
-      </section>
-    );
-  }
-
+  const title = launchTitleFor(config, vehicles);
   const timelineName = (i: number) => `--launch-card-${i}`;
+  const lastTop = `calc(${STACK_TOP_REM}rem + ${(vehicles.length - 1) * STACK_STEP_PX}px)`;
   const scope = { "--launch-scope": vehicles.map((_, i) => timelineName(i)).join(", ") };
 
   return (
     <section
-      aria-label="Autos destacados"
-      className="launch-stack relative isolate -mt-24"
-      style={scope as CSSProperties}
+      aria-labelledby="launch-title"
+      className="bg-[var(--tenant-bg)] px-3 pb-10 pt-8 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14"
     >
-      {vehicles.map((vehicle, i) => {
-        // La primera queda pegada arriba (debajo del header flotante); el resto
-        // se frena debajo del header, cada una un escalón más abajo.
-        const top =
-          i === 0 ? "0px" : `calc(${HEADER_CLEARANCE_REM}rem + ${(i - 1) * STACK_STEP_PX}px)`;
-        return (
-          <article
-            key={vehicle.id}
-            aria-label={`${vehicle.title} (${i + 1} de ${vehicles.length})`}
-            className="launch-stack-card group sticky"
-            style={
-              {
-                top,
-                height: `calc(100svh - ${top})`,
-                zIndex: i + 1,
-                "--launch-self": timelineName(i),
-                "--launch-next": timelineName(i + 1),
-              } as CSSProperties
-            }
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-4 flex items-baseline justify-between gap-4 px-1 lg:mb-6">
+          <h2 id="launch-title" className="text-xl font-bold text-[var(--tenant-fg)] sm:text-2xl lg:text-3xl">
+            {title}
+          </h2>
+          {stockCount > vehicles.length && (
+            <Link
+              href={`${basePath}/catalogo`}
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[var(--tenant-primary-text)] underline-offset-4 hover:underline"
+            >
+              Ver los {stockCount}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
+        </div>
+
+        {vehicles.length === 1 ? (
+          <div
+            style={{ "--launch-top": `${STACK_TOP_REM}rem` } as CSSProperties}
+            className={CARD_HEIGHT}
           >
-            {/* El fondo va en el body y no en el article: al achicarse deja ver la
-                card de atrás, no un marco del color de la página. */}
-            <div className="launch-stack-card__body h-full overflow-hidden bg-[var(--tenant-bg)] shadow-[0_-12px_32px_-16px_rgba(0,0,0,0.45)] group-first:shadow-none">
-              <LaunchCard
-                vehicle={vehicle}
-                label={launchLabelFor(config, vehicle)}
-                basePath={basePath}
-                whatsapp={whatsapp}
-                isFirst={i === 0}
-                stacked
-                othersCount={i === vehicles.length - 1 ? others : 0}
-              />
+            <div className={CARD_BODY}>
+              <LaunchCard vehicle={vehicles[0]} basePath={basePath} whatsapp={whatsapp} />
             </div>
-          </article>
-        );
-      })}
+          </div>
+        ) : (
+          <div className="launch-stack space-y-4" style={scope as CSSProperties}>
+            {vehicles.map((vehicle, i) => {
+              // Todas miden como la última (la que se frena más abajo): así la
+              // foto queda igual en todas aunque el alto dependa de la pantalla.
+              const top = `calc(${STACK_TOP_REM}rem + ${i * STACK_STEP_PX}px)`;
+              return (
+                <article
+                  key={vehicle.id}
+                  aria-label={`${vehicle.title} (${i + 1} de ${vehicles.length})`}
+                  className={`launch-stack-card sticky ${CARD_HEIGHT}`}
+                  style={
+                    {
+                      top,
+                      "--launch-top": lastTop,
+                      zIndex: i + 1,
+                      "--launch-self": timelineName(i),
+                      "--launch-next": timelineName(i + 1),
+                    } as CSSProperties
+                  }
+                >
+                  <div className={`launch-stack-card__body ${CARD_BODY} shadow-[0_-10px_28px_-18px_rgba(0,0,0,0.5)]`}>
+                    <LaunchCard vehicle={vehicle} basePath={basePath} whatsapp={whatsapp} />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

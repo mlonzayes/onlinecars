@@ -122,9 +122,6 @@ export function SectionConfigControls<T extends SectionType>({
         onChange={(next) => onConfigChange(next as SectionConfigByType[T])}
       />
     );
-    // En "Lanzamiento" la portada es la foto del auto: overlay, buscador y
-    // tarjetas no aplican. Se conservan guardados para cuando vuelva a "Buscador".
-    if (c.mode === "launch") return launchControls;
     return (
       <div className="space-y-4">
         {launchControls}

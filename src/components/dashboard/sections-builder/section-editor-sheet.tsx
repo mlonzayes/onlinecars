@@ -213,9 +213,7 @@ export function SectionEditorSheet({
             </>
           )}
 
-          {/* En modo "Lanzamiento" la portada usa las fotos del auto. */}
-          {section.type === "hero" &&
-            (config as SectionConfigByType["hero"] | null)?.mode !== "launch" && (
+          {section.type === "hero" && (
             <>
               <Separator />
               <div className="space-y-4">

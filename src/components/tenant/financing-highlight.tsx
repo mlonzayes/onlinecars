@@ -5,6 +5,8 @@ interface FinancingHighlightProps {
   financing: VehicleFinancing;
   // Moneda del precio: se usa si el dealer no eligió una para la cuota/anticipo.
   currency: string;
+  // Cards del home: en mobile solo la cuota y una línea de letra chica.
+  compact?: boolean;
   className?: string;
 }
 
@@ -13,14 +15,14 @@ interface FinancingHighlightProps {
  * Va pegado al precio en la portada y en la ficha. Si el dealer no cargó
  * financiación no renderiza nada: nunca se calcula una cuota por las nuestras.
  */
-export function FinancingHighlight({ financing, currency, className }: FinancingHighlightProps) {
+export function FinancingHighlight({ financing, currency, compact = false, className }: FinancingHighlightProps) {
   if (!hasFinancing(financing)) return null;
   const { installment, downPayment, note } = buildFinancingLines(financing, currency);
   // La cuota es el gancho; si no hay cuota, el anticipo pasa a ser el principal.
   const [main, secondary] = installment ? [installment, downPayment] : [downPayment, null];
 
   return (
-    <div className={cn("space-y-1", className)}>
+    <div className={cn(compact ? "space-y-0.5" : "space-y-1", className)}>
       <p data-numeric className="text-base font-semibold text-[var(--tenant-primary-text)] sm:text-lg">
         <span className="whitespace-nowrap">{main}</span>
         {/* El espacio queda afuera del nowrap: si no entra, el anticipo baja
@@ -28,14 +30,26 @@ export function FinancingHighlight({ financing, currency, className }: Financing
         {secondary && (
           <>
             {" "}
-            <span className="whitespace-nowrap font-medium text-[var(--tenant-fg-muted)]">
+            <span
+              className={cn(
+                "whitespace-nowrap font-medium text-[var(--tenant-fg-muted)]",
+                compact && "hidden sm:inline"
+              )}
+            >
               · {secondary}
             </span>
           </>
         )}
       </p>
       {note && (
-        <p className="line-clamp-2 text-[11px] leading-snug text-[var(--tenant-fg-subtle)]">{note}</p>
+        <p
+          className={cn(
+            "text-[11px] leading-snug text-[var(--tenant-fg-subtle)]",
+            compact ? "line-clamp-1" : "line-clamp-2"
+          )}
+        >
+          {note}
+        </p>
       )}
     </div>
   );

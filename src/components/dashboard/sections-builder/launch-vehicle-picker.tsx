@@ -36,7 +36,7 @@ export function LaunchVehiclePicker({ value, candidates, onChange }: LaunchVehic
   if (candidates.length === 0) {
     return (
       <p className="text-xs text-muted-foreground">
-        No hay vehículos publicados con fotos. Publicá uno y volvé acá.
+        No hay vehículos publicados. Publicá uno y volvé acá.
       </p>
     );
   }

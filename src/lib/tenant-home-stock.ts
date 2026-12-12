@@ -75,7 +75,7 @@ export function resolveLaunchVehicles(
   const byId = new Map(published.map((v) => [v.id, v]));
   return ids
     .map((id) => byId.get(id))
-    .filter((v): v is PublishedVehicleRow => Boolean(v && v.images.length > 0));
+    .filter((v): v is PublishedVehicleRow => Boolean(v));
 }
 
 /**

@@ -3,11 +3,11 @@ import { FUEL_TYPE_LABELS, TRANSMISSION_TYPE_LABELS, type FuelType, type Transmi
 import type { HeroConfig } from "./sections/config-types";
 import type { TenantHomeBundleVehicle } from "./tenant";
 
-/** Texto chico arriba del nombre del auto en la portada "Lanzamiento". */
-export function launchLabelFor(config: HeroConfig, vehicle: TenantHomeBundleVehicle): string {
+/** Título de la sección de autos destacados debajo de la portada. */
+export function launchTitleFor(config: HeroConfig, vehicles: TenantHomeBundleVehicle[]): string {
   const custom = config.launchLabel?.trim();
   if (custom) return custom;
-  return vehicle.condition === "new" ? "Nuevo 0 km" : "Recién ingresado";
+  return vehicles.every((v) => v.condition === "new") ? "0 km recién llegados" : "Recién ingresados";
 }
 
 /** Datos de una línea: año, km (solo usados), combustible y caja. */

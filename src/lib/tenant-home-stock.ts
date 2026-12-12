@@ -1,3 +1,4 @@
+import { serializeFinancing } from "./vehicle-financing";
 import type { getPublishedVehicles, TenantHomeBundleVehicle, TenantHomeCollection } from "./tenant";
 import type { HeroConfig } from "./sections/config-types";
 
@@ -40,6 +41,7 @@ export function serializeVehicle(v: PublishedVehicleRow): TenantHomeBundleVehicl
     bodyType: v.bodyType,
     condition: v.condition,
     featured: v.featured,
+    financing: serializeFinancing(v),
     images: v.images.map((img) => ({
       id: img.id,
       url: img.url,
@@ -50,27 +52,30 @@ export function serializeVehicle(v: PublishedVehicleRow): TenantHomeBundleVehicl
 }
 
 /**
- * Auto del modo "Lanzamiento" del hero, o null si no corresponde mostrarlo.
+ * Autos del modo "Lanzamiento" del hero, en el orden que eligió el dealer.
+ * Lista vacía = hero de búsqueda.
  *
- * Vuelve solo al hero de búsqueda cuando: el modo no es "launch", el auto ya no
- * está publicado/disponible (se vendió o lo despublicaron), no tiene fotos, o
- * pasó la fecha de fin. La fecha se evalúa al armar el bundle, así que el corte
- * tiene la misma granularidad que la cache del sitio (30 min).
+ * Cada auto sale solo de la portada cuando ya no está publicado/disponible (se
+ * vendió o lo despublicaron) o no tiene fotos; si no queda ninguno, o pasó la
+ * fecha de fin, vuelve el hero de búsqueda. La fecha se evalúa al armar el
+ * bundle, así que el corte tiene la granularidad de la cache del sitio (30 min).
  */
-export function resolveLaunchVehicle(
+export function resolveLaunchVehicles(
   hero: Partial<HeroConfig> | null,
   published: PublishedVehicleRow[],
   timezone: string,
   now: Date = new Date()
-): PublishedVehicleRow | null {
-  if (!hero || hero.mode !== "launch" || !hero.launchVehicleId) return null;
+): PublishedVehicleRow[] {
+  const ids = hero?.launchVehicleIds ?? [];
+  if (!hero || hero.mode !== "launch" || ids.length === 0) return [];
   // launchUntil es "YYYY-MM-DD" inclusive, en la zona horaria del dealer. "en-CA"
   // formatea como YYYY-MM-DD, así que alcanza con comparar strings.
-  if (hero.launchUntil && hero.launchUntil < todayIn(timezone, now)) return null;
+  if (hero.launchUntil && hero.launchUntil < todayIn(timezone, now)) return [];
 
-  const vehicle = published.find((v) => v.id === hero.launchVehicleId);
-  if (!vehicle || vehicle.images.length === 0) return null;
-  return vehicle;
+  const byId = new Map(published.map((v) => [v.id, v]));
+  return ids
+    .map((id) => byId.get(id))
+    .filter((v): v is PublishedVehicleRow => Boolean(v && v.images.length > 0));
 }
 
 /**

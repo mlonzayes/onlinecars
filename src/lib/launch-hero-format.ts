@@ -25,3 +25,10 @@ export function buildLaunchSpecs(vehicle: TenantHomeBundleVehicle): string[] {
   }
   return specs;
 }
+
+/** WhatsApp del dealer con el mensaje que nombra el auto, o null si no cargó número. */
+export function launchWhatsappUrl(whatsapp: string | null, title: string): string | null {
+  if (!whatsapp) return null;
+  const text = `Hola, vi el ${title} en la web. ¿Sigue disponible?`;
+  return `https://wa.me/${whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+}

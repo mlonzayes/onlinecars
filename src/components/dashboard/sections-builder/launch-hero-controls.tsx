@@ -2,14 +2,8 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { LaunchVehiclePicker } from "./launch-vehicle-picker";
 import type { HeroConfig, HeroMode } from "@/lib/sections/config-types";
 import type { LaunchCandidate } from "@/lib/sections/launch-vehicle";
 
@@ -24,20 +18,19 @@ const MODE_OPTIONS: { value: HeroMode; label: string; hint: string }[] = [
   {
     value: "launch",
     label: "Lanzamiento",
-    hint: "Un auto ocupa la portada y el resto del stock queda abajo.",
+    hint: "Uno o varios autos ocupan la portada y el resto del stock queda abajo.",
   },
 ];
 
 /**
- * Elige qué muestra la portada del sitio. En "Lanzamiento" el dealer elige un
- * auto publicado y con foto; si se vende, se despublica o pasa la fecha de fin,
- * la portada vuelve sola al buscador.
+ * Elige qué muestra la portada del sitio. En "Lanzamiento" el dealer elige hasta
+ * 5 autos publicados y con foto; el que se vende o se despublica sale solo, y si
+ * no queda ninguno o pasa la fecha de fin, la portada vuelve al buscador.
  */
 export function LaunchHeroControls({ config, candidates, onChange }: LaunchHeroControlsProps) {
   const set = <K extends keyof HeroConfig>(key: K, value: HeroConfig[K]) =>
     onChange({ ...config, [key]: value });
 
-  const selected = candidates.find((c) => c.id === config.launchVehicleId) ?? null;
   const activeHint = MODE_OPTIONS.find((o) => o.value === config.mode)?.hint;
 
   return (
@@ -67,30 +60,12 @@ export function LaunchHeroControls({ config, candidates, onChange }: LaunchHeroC
       {config.mode === "launch" && (
         <div className="space-y-4 rounded-lg border border-border p-3">
           <div className="space-y-2">
-            <Label htmlFor="launch-vehicle">Vehículo *</Label>
-            {candidates.length === 0 ? (
-              <p className="text-xs text-muted-foreground">
-                No hay vehículos publicados con fotos. Publicá uno y volvé acá.
-              </p>
-            ) : (
-              <Select
-                value={config.launchVehicleId ?? ""}
-                onValueChange={(v) => v && set("launchVehicleId", String(v))}
-              >
-                <SelectTrigger id="launch-vehicle" className="w-full">
-                  <SelectValue placeholder="Elegí un vehículo">
-                    {selected ? `${selected.title} · ${selected.year}` : "Elegí un vehículo"}
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  {candidates.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.title} · {c.year}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
+            <Label htmlFor="launch-vehicle">Vehículos *</Label>
+            <LaunchVehiclePicker
+              value={config.launchVehicleIds}
+              candidates={candidates}
+              onChange={(ids) => set("launchVehicleIds", ids)}
+            />
           </div>
 
           <div className="space-y-2">

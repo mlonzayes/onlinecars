@@ -553,3 +553,32 @@
     }
   }
 }
+
+/* Pila de autos de la portada "Lanzamiento" (launch-hero.tsx). Las cards son
+   sticky; mientras la siguiente sube y la tapa, la de atrás se achica y se
+   oscurece. La animación de cada card la maneja la view-timeline de la
+   SIGUIENTE (--launch-next): su tramo "entry" es justo el scroll en que sube
+   desde abajo hasta frenarse. La de la propia card no sirve: se mide con la
+   posición sticky y casi no avanza. Los nombres vienen por variables inline y
+   el timeline-scope de la sección los deja ver entre hermanas. Sin soporte de
+   scroll-driven animations, las cards se apilan igual pero sin achicarse. */
+@keyframes launchCardRecede {
+  to { transform: scale(0.92); filter: brightness(0.55); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .launch-stack {
+      timeline-scope: var(--launch-scope);
+    }
+    .launch-stack-card {
+      view-timeline-name: var(--launch-self);
+    }
+    .launch-stack-card:not(:last-child) .launch-stack-card__body {
+      transform-origin: 50% 0;
+      animation: launchCardRecede linear both;
+      animation-timeline: var(--launch-next);
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}

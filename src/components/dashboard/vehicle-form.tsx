@@ -49,13 +49,24 @@ import {
   VehicleCatalogSearch,
   type VehicleCatalogResult,
 } from "./vehicle-catalog-search";
+import {
+  VehicleFinancingFields,
+  buildFinancingDefaults,
+  financingFormFields,
+  financingPayload,
+} from "./vehicle-financing-fields";
+import type { VehicleFinancing } from "@/lib/vehicle-financing";
 
 // `price` y `costPrice` vienen serializados como string desde el server porque
 // Prisma usa Decimal y Next 15 no permite pasar objetos no-plain a Client Components.
-type SerializedVehicle = Omit<Vehicle, "price" | "costPrice"> & {
-  price: string;
-  costPrice: string | null;
-};
+type SerializedVehicle = Omit<
+  Vehicle,
+  "price" | "costPrice" | "downPaymentAmount" | "installmentAmount"
+> &
+  VehicleFinancing & {
+    price: string;
+    costPrice: string | null;
+  };
 
 interface VehicleFormProps {
   vehicle?: SerializedVehicle & { images: VehicleImage[] };
@@ -136,9 +147,10 @@ const vehicleFormSchema = z.object({
       "Formato inválido. Esperado AAA000 (vieja) o AA000AA (Mercosur)."
     ),
   description: z.string().max(2000).optional(),
+  ...financingFormFields,
 });
 
-type VehicleFormValues = z.infer<typeof vehicleFormSchema>;
+export type VehicleFormValues = z.infer<typeof vehicleFormSchema>;
 
 function buildDefaults(vehicle?: SerializedVehicle): VehicleFormValues {
   return {
@@ -162,6 +174,7 @@ function buildDefaults(vehicle?: SerializedVehicle): VehicleFormValues {
     engine: vehicle?.engine ?? "",
     licensePlate: vehicle?.licensePlate ?? "",
     description: vehicle?.description ?? "",
+    ...buildFinancingDefaults(vehicle, (vehicle?.currency as VehicleFormValues["currency"]) ?? "ARS"),
   };
 }
 
@@ -626,6 +639,8 @@ export function VehicleForm({
 
   // Para mostrar el contador de chars de la descripción.
   const description = watch("description") ?? "";
+  const installmentAmount = watch("installmentAmount");
+  const financingNote = watch("financingNote") ?? "";
 
   const requestedTab = searchParams?.get("tab") ?? null;
   const initialTab: VehicleFormTab =
@@ -661,6 +676,7 @@ export function VehicleForm({
         ? data.licensePlate.replace(/[\s-]/g, "").toUpperCase()
         : undefined,
       description: data.description || undefined,
+      ...financingPayload(data),
     };
 
     // Costos: solo mandamos si el user puede editarlos. El handler igual valida
@@ -769,6 +785,16 @@ export function VehicleForm({
                 disabled={isLocked}
                 canEditCosts={canEditCosts}
               />
+              <div className="mt-6 border-t border-border pt-6">
+                <VehicleFinancingFields
+                  register={register}
+                  control={control}
+                  errors={errors}
+                  disabled={isLocked}
+                  installmentAmount={installmentAmount}
+                  financingNote={financingNote}
+                />
+              </div>
             </TabsContent>
 
             <TabsContent value="descripcion">

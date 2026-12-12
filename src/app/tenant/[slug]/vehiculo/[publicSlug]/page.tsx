@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { FinancingHighlight } from "@/components/tenant/financing-highlight";
+import { serializeFinancing } from "@/lib/vehicle-financing";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -274,6 +276,11 @@ export default async function VehicleDetailPage({ params }: VehicleDetailPagePro
                   {vehicle.currency}
                 </span>
               </div>
+              <FinancingHighlight
+                financing={serializeFinancing(vehicle)}
+                currency={vehicle.currency}
+                className="mt-2"
+              />
             </div>
 
             {/* Specs Grid */}

@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import type { VehicleFinancing } from "./vehicle-financing";
 import { prisma } from "./prisma";
 import type { Dealership, DealershipMedia, DealershipSection } from "@prisma/client";
 import { redis } from "./redis";
@@ -13,7 +14,7 @@ import {
   buildCollections,
   getStockBodyTypes,
   HOME_CAROUSEL_LIMIT,
-  resolveLaunchVehicle,
+  resolveLaunchVehicles,
   serializeVehicle,
 } from "./tenant-home-stock";
 
@@ -213,6 +214,13 @@ export const PUBLIC_VEHICLE_SELECT = {
   publishedAt: true,
   createdAt: true,
   updatedAt: true,
+  // Financiación que el dealer carga PARA mostrarla en el sitio.
+  downPaymentAmount: true,
+  downPaymentCurrency: true,
+  installmentAmount: true,
+  installmentCurrency: true,
+  installmentCount: true,
+  financingNote: true,
   images: {
     orderBy: { order: "asc" },
     select: { id: true, url: true, isPrimary: true, alt: true, order: true },
@@ -378,6 +386,7 @@ export interface TenantHomeBundleVehicle {
   bodyType: string | null;
   condition: string;
   featured: boolean;
+  financing: VehicleFinancing;
   images: Array<{
     id: string;
     url: string;
@@ -466,9 +475,9 @@ export interface TenantHomeBundle {
   sections: TenantHomeBundleSection[];
   mediaBySection: Record<SectionType, TenantHomeBundleMedia[]>;
   collections: TenantHomeCollection[];
-  // Auto del modo "Lanzamiento" del hero. null = hero de búsqueda de siempre.
-  // Si está, NO figura en `vehicles` ni en `collections` (no se repite abajo).
-  launchVehicle: TenantHomeBundleVehicle | null;
+  // Autos del modo "Lanzamiento" del hero. Vacío = hero de búsqueda de siempre.
+  // Los que están NO figuran en `vehicles` ni en `collections` (no se repiten).
+  launchVehicles: TenantHomeBundleVehicle[];
   // Total publicado y disponible (no el recorte de `vehicles`).
   stockCount: number;
   // Carrocerías con stock: la grilla de categorías no ofrece las vacías.
@@ -602,8 +611,9 @@ async function assembleTenantHomeBundle(
   const heroConfig = sections.find((s) => s.type === "hero")?.config as
     | SectionConfigByType["hero"]
     | undefined;
-  const launch = resolveLaunchVehicle(heroConfig ?? null, vehicles, dealership.timezone);
-  const pool = launch ? vehicles.filter((v) => v.id !== launch.id) : vehicles;
+  const launch = resolveLaunchVehicles(heroConfig ?? null, vehicles, dealership.timezone);
+  const launchIds = new Set(launch.map((v) => v.id));
+  const pool = vehicles.filter((v) => !launchIds.has(v.id));
 
   // Mismo cap que la page actual: 18 vehículos en el home (featured + recent).
   const featured = pool.filter((v) => v.featured);
@@ -648,7 +658,7 @@ async function assembleTenantHomeBundle(
     sections,
     mediaBySection: groupMediaBySection(mediaRows),
     collections: buildCollections(pool, shownIds),
-    launchVehicle: launch ? serializeVehicle(launch) : null,
+    launchVehicles: launch.map(serializeVehicle),
     stockCount: vehicles.length,
     stockBodyTypes: getStockBodyTypes(vehicles),
   };

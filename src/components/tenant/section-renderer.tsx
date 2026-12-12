@@ -33,12 +33,12 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
 
   switch (section.type) {
     case "hero": {
-      // Modo "Lanzamiento": el bundle solo trae el auto si sigue publicado, con
-      // foto y dentro de la fecha. Si no, cae al hero de búsqueda de siempre.
-      if (bundle.launchVehicle) {
+      // Modo "Lanzamiento": el bundle solo trae los autos que siguen publicados,
+      // con foto y dentro de la fecha. Sin ninguno, cae al hero de búsqueda.
+      if (bundle.launchVehicles.length > 0) {
         return (
           <LaunchHero
-            vehicle={bundle.launchVehicle}
+            vehicles={bundle.launchVehicles}
             config={section.config as HeroConfig}
             basePath={basePath}
             whatsapp={dealership.whatsapp}

@@ -78,7 +78,7 @@ export const DEFAULT_SECTION_CONFIG: SectionConfigByType = {
     showSearch: true,
     showQuickActions: false,
     mode: "search",
-    launchVehicleId: null,
+    launchVehicleIds: [],
     launchUntil: null,
     launchLabel: null,
   },

@@ -14,6 +14,14 @@ const vehicleFields = {
   // Precio de costo (compra). Solo admins pueden setearlo — el servicio valida el role.
   costPrice: z.number().positive("El costo debe ser mayor a 0").optional(),
   costCurrency: z.enum(CURRENCIES).optional(),
+  // Financiación que se muestra en el sitio. Nullable: mandar null la borra.
+  // Los montos los carga el dealer, no se calculan (ver lib/vehicle-financing.ts).
+  downPaymentAmount: z.number().positive("El anticipo debe ser mayor a 0").nullable().optional(),
+  downPaymentCurrency: z.enum(CURRENCIES).nullable().optional(),
+  installmentAmount: z.number().positive("La cuota debe ser mayor a 0").nullable().optional(),
+  installmentCurrency: z.enum(CURRENCIES).nullable().optional(),
+  installmentCount: z.number().int().min(1).max(120).nullable().optional(),
+  financingNote: z.string().trim().max(300).nullable().optional(),
   kilometers: z.number().int().min(0).optional(),
   fuelType: z.enum(FUEL_TYPES).optional(),
   transmission: z.enum(TRANSMISSION_TYPES).optional(),

@@ -3,7 +3,7 @@ import type { SectionType } from "../constants";
 import type { HeroConfig } from "./config-types";
 
 /**
- * Valida el auto elegido para el modo "Lanzamiento" del hero.
+ * Valida los autos elegidos para el modo "Lanzamiento" del hero.
  * Devuelve el mensaje para el usuario, o null si está todo bien.
  */
 export async function validateLaunchVehicle(
@@ -13,18 +13,26 @@ export async function validateLaunchVehicle(
 ): Promise<string | null> {
   if (type !== "hero") return null;
   const hero = config as Partial<HeroConfig>;
-  if (hero.mode !== "launch" || !hero.launchVehicleId) return null;
+  const ids = hero.launchVehicleIds ?? [];
+  if (hero.mode !== "launch" || ids.length === 0) return null;
 
-  const vehicle = await prisma.vehicle.findFirst({
-    where: { id: hero.launchVehicleId, dealershipId },
-    select: { publishedAt: true, status: true, _count: { select: { images: true } } },
+  const vehicles = await prisma.vehicle.findMany({
+    where: { id: { in: ids }, dealershipId },
+    select: {
+      title: true,
+      publishedAt: true,
+      status: true,
+      _count: { select: { images: true } },
+    },
   });
 
-  if (!vehicle) return "El vehículo elegido no existe.";
-  if (!vehicle.publishedAt || vehicle.status !== "available") {
-    return "El vehículo tiene que estar publicado y disponible.";
+  if (vehicles.length !== ids.length) return "Uno de los vehículos elegidos no existe.";
+  for (const v of vehicles) {
+    if (!v.publishedAt || v.status !== "available") {
+      return `${v.title} tiene que estar publicado y disponible.`;
+    }
+    if (v._count.images === 0) return `${v.title} necesita al menos una foto.`;
   }
-  if (vehicle._count.images === 0) return "El vehículo necesita al menos una foto.";
   return null;
 }
 

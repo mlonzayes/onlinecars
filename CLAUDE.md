@@ -979,6 +979,8 @@ RESEND_API_KEY=
 *Sitio público del tenant*
 - Home con **secciones configurables** (`DealershipSection` + `DealershipMedia`) desde el sections-builder, catálogo con filtros, ficha de vehículo, cotizador y opiniones.
 - **Plantillas visuales** (`templateId`) con tokens + fuente por plantilla.
+- **Portada en modo "Lanzamiento"** (`hero.config.mode = "launch"`, `launchVehicleIds`): de 1 a 5 autos publicados (sin foto, la card queda en blanco: nunca se repite la de otro auto) van en una sección propia justo debajo del buscador (la portada no se reemplaza), con fecha de fin opcional. Con varios se apilan al scrollear (sticky + scroll-driven animation en CSS, sin JS: `.launch-stack-card` en `globals.css`). El que se vende o se despublica sale solo; sin ninguno, vuelve el buscador. El reparto del stock del home vive en `lib/tenant-home-stock.ts`: **un auto aparece una sola vez** en el home (portada, destacados y carruseles).
+- **Financiación por vehículo** (`Vehicle.downPayment*`, `installment*`, `financingNote`): "Anticipo desde" y "Cuotas desde" en la portada y la ficha (`<FinancingHighlight>`, `lib/vehicle-financing.ts`). Los números los carga el dealer, **nunca se calculan**. Son Decimal: pasarlos a un Client Component exige `serializeFinancing()`.
 - Branding: logo y favicon propios, con fallback favicon→logo.
 - **Meta Pixel del dealer** (gateado por plan) + Conversions API.
 - **Microsoft Clarity del dealer** (`clarityProjectId`, gateado por plan) con eventos `lead_*` en el form de consulta.

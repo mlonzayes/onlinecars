@@ -1,5 +1,11 @@
 import type { SectionType } from "../constants";
 
+export const HERO_MODES = ["search", "launch"] as const;
+export type HeroMode = (typeof HERO_MODES)[number];
+
+// Autos que puede tener la portada "Lanzamiento". Con más de uno se apilan.
+export const MAX_LAUNCH_VEHICLES = 5;
+
 // Configuración tipada por tipo de sección. Vive en DealershipSection.config (Json).
 // El validador correspondiente está en config-schemas.ts.
 
@@ -11,6 +17,14 @@ export interface HeroConfig {
   // Independiente de showSearch — el dealer puede mostrar ambos, uno o ninguno.
   // Por convención visual: típicamente se muestra UNO de los dos (no ambos).
   showQuickActions: boolean;
+  // "search": portada de siempre (imagen/video + buscador).
+  // "launch": autos del stock a pantalla completa (apilados si son varios).
+  mode: HeroMode;
+  // En el orden en que se muestran. Máximo MAX_LAUNCH_VEHICLES.
+  launchVehicleIds: string[];
+  // "YYYY-MM-DD" inclusive. null = sin fecha de fin.
+  launchUntil: string | null;
+  launchLabel: string | null;
 }
 
 // Sección de categorías por tipo de carrocería (SUV, Sedán, Hatchback, etc).

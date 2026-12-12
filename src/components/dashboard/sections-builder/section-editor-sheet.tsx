@@ -28,6 +28,7 @@ import { MediaUploader } from "./media-uploader";
 import { GalleryGrid } from "./gallery-grid";
 import { BrandsSettings } from "@/components/dashboard/settings/brands-settings";
 import { ReviewsSettings, type ReviewData } from "@/components/dashboard/settings/reviews-settings";
+import type { LaunchCandidate } from "@/lib/sections/launch-vehicle";
 import type { DealershipTheme } from "@/types";
 
 type SectionMedia = TenantHomeBundleMedia & { sectionType: SectionType };
@@ -50,6 +51,7 @@ interface SectionEditorSheetProps {
   // Sin esto, reabrir el sheet leería el theme STALE del primer render del server.
   onThemeChange?: (theme: DealershipTheme | null) => void;
   reviews?: ReviewData[];
+  launchCandidates?: LaunchCandidate[];
 }
 
 interface PatchBody {
@@ -71,6 +73,7 @@ export function SectionEditorSheet({
   theme,
   onThemeChange,
   reviews,
+  launchCandidates,
 }: SectionEditorSheetProps) {
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
@@ -136,7 +139,9 @@ export function SectionEditorSheet({
         const errBody = (await res.json().catch(() => null)) as { error?: string } | null;
         throw new Error(errBody?.error ?? "No se pudo guardar la sección");
       }
-      const json = (await res.json()) as { data: TenantHomeBundleSection };
+      // El endpoint responde { data: { section } }. Antes se leía data como si
+      // fuera la sección, y la lista del builder no se actualizaba al guardar.
+      const json = (await res.json()) as { data: { section: TenantHomeBundleSection } };
 
       // 2. Si la sección es "brands", también persistimos las marcas oficiales
       //    en theme.selectedBrandIds. Es una segunda request a un endpoint
@@ -157,7 +162,7 @@ export function SectionEditorSheet({
         onThemeChange?.(themeJson.data.theme);
       }
 
-      onSaved(json.data);
+      onSaved(json.data.section);
       toast.success(section.type === "brands" ? "Sección y marcas actualizadas" : "Sección actualizada");
       onOpenChange(false);
     } catch (err) {
@@ -202,6 +207,7 @@ export function SectionEditorSheet({
                   type={section.type}
                   config={config}
                   onConfigChange={(next) => setConfig(next)}
+                  launchCandidates={launchCandidates}
                 />
               </div>
             </>

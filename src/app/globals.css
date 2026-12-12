@@ -181,7 +181,8 @@
 
 /* Template "prestige": ESCALA TIPOGRÁFICA editorial.
    Misma fuente que el resto del producto (DM Sans) — lo que cambia el registro
-   no es la familia sino tres cosas: peso base liviano (300), títulos en 700 y
+   no es la familia sino tres cosas: peso base liviano (300), todos los títulos
+   en 500 (h1, h2, h3 y los bloques a sangre, un solo grosor en todo el sitio) y
    tracking negativo fuerte. El salto título/body queda ~2.4:1; con el ~1.5:1
    default todo lee como plantilla genérica.
 
@@ -200,14 +201,14 @@
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 [data-template="prestige"] h2 {
   font-size: clamp(2.25rem, 4vw, 3.25rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 [data-template="prestige"] h3 {
@@ -241,7 +242,7 @@
   font-size: clamp(2.75rem, 7vw, 5rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* Números tabulares para specs y precios: sin esto las cifras "bailan" de ancho
@@ -550,6 +551,35 @@
       animation: sdPhone linear both;
       animation-timeline: scroll(root);
       animation-range: 0 90svh;
+    }
+  }
+}
+
+/* Pila de autos de la portada "Lanzamiento" (launch-hero.tsx). Las cards son
+   sticky; mientras la siguiente sube y la tapa, la de atrás se achica y se
+   oscurece. La animación de cada card la maneja la view-timeline de la
+   SIGUIENTE (--launch-next): su tramo "entry" es justo el scroll en que sube
+   desde abajo hasta frenarse. La de la propia card no sirve: se mide con la
+   posición sticky y casi no avanza. Los nombres vienen por variables inline y
+   el timeline-scope de la sección los deja ver entre hermanas. Sin soporte de
+   scroll-driven animations, las cards se apilan igual pero sin achicarse. */
+@keyframes launchCardRecede {
+  to { transform: scale(0.92); filter: brightness(0.55); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .launch-stack {
+      timeline-scope: var(--launch-scope);
+    }
+    .launch-stack-card {
+      view-timeline-name: var(--launch-self);
+    }
+    .launch-stack-card:not(:last-child) .launch-stack-card__body {
+      transform-origin: 50% 0;
+      animation: launchCardRecede linear both;
+      animation-timeline: var(--launch-next);
+      animation-range: entry 0% entry 100%;
     }
   }
 }

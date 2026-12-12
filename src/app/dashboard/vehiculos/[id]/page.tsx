@@ -1,4 +1,5 @@
 import { getCurrentDealership } from "@/lib/auth";
+import { serializeFinancing } from "@/lib/vehicle-financing";
 import { prisma } from "@/lib/prisma";
 import { notFound, redirect } from "next/navigation";
 import { VehicleForm } from "@/components/dashboard/vehicle-form";
@@ -45,6 +46,7 @@ export default async function EditarVehiculoPage({
     price: vehicle.price.toString(),
     costPrice: visibleCosts && vehicle.costPrice ? vehicle.costPrice.toString() : null,
     costCurrency: visibleCosts ? vehicle.costCurrency : null,
+    ...serializeFinancing(vehicle),
   };
 
   // Gastos + cotización solo para quien puede ver costos (el panel los expone).

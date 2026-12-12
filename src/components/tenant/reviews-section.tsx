@@ -25,7 +25,6 @@ export function ReviewsSection({ section, reviews, basePath }: ReviewsSectionPro
     <Section
       background="white"
       id="opiniones"
-      eyebrow="Lo que dicen nuestros clientes"
       title={section.title}
     >
       <AnimateOnScroll preset="fadeUp">
@@ -48,15 +47,9 @@ export function ReviewsSection({ section, reviews, basePath }: ReviewsSectionPro
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border-2 border-dashed border-[var(--tenant-border)] bg-[var(--tenant-bg)] p-10 text-center">
-            <MessageSquareQuote className="mx-auto mb-3 h-8 w-8 text-slate-300" />
-            <p className="text-sm font-semibold text-[var(--tenant-fg)]">
-              Aún no hay opiniones públicas
-            </p>
-            <p className="mt-1 text-xs text-[var(--tenant-fg-muted)]">
-              Sé el primero en compartir tu experiencia.
-            </p>
-          </div>
+          <p className="text-center text-sm text-[var(--tenant-fg-muted)]">
+            Todavía no hay opiniones publicadas.
+          </p>
         )}
       </AnimateOnScroll>
     </Section>

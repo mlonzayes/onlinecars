@@ -306,6 +306,15 @@ model Vehicle {
   // Puede estar en moneda distinta a `price` (típico: compra USD, venta ARS).
   costPrice    Decimal?  @db.Decimal(12, 2)
   costCurrency String?   // ARS | USD
+  // Financiación que se muestra en el sitio ("Anticipo desde", "Cuotas desde").
+  // La carga el dealer: NUNCA se calcula, no sabemos su tasa ni su financiera.
+  // Publicar cuotas exige informar el costo financiero: va en financingNote.
+  downPaymentAmount   Decimal? @db.Decimal(12, 2)
+  downPaymentCurrency String?  // ARS | USD
+  installmentAmount   Decimal? @db.Decimal(12, 2)
+  installmentCurrency String?  // ARS | USD
+  installmentCount    Int?
+  financingNote       String?  // letra chica: CFT, TNA, entidad, vigencia
   kilometers   Int?
   fuelType     String?   // nafta | diesel | gnc | electrico | hibrido
   transmission String?   // manual | automatica

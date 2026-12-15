@@ -14,6 +14,8 @@ import {
 } from "@/components/tenant/vehicle-filters";
 import { VehicleSort } from "@/components/tenant/vehicle-sort";
 import { CatalogPagination } from "@/components/tenant/catalog-pagination";
+import { CatalogReturnTracker } from "@/components/tenant/catalog-return-tracker";
+import { CURRENCIES } from "@/lib/constants";
 import type { Metadata } from "next";
 
 // Cantidad de vehículos por página del catálogo público. Validado contra
@@ -58,12 +60,23 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
 
   // searchParams llegan como `string | undefined` libre. Para los enums (sort,
   // condition, bodyType) confiamos en que getPublishedVehicles ignora valores inválidos.
+  const minPrice = parsePrice(sp.minPrice);
+  const maxPrice = parsePrice(sp.maxPrice);
+  // Moneda del rango: la de la URL si es válida; si no, la del dealer. El
+  // buscador del home manda solo `maxPrice`, que se interpreta en esa moneda.
+  const priceCurrency =
+    sp.currency && (CURRENCIES as readonly string[]).includes(sp.currency)
+      ? sp.currency
+      : dealership.currency;
+
   const filters = {
     brand: sp.brand,
-    minPrice: sp.minPrice ? Number(sp.minPrice) : undefined,
-    maxPrice: sp.maxPrice ? Number(sp.maxPrice) : undefined,
+    minPrice,
+    maxPrice,
+    currency: minPrice || maxPrice ? priceCurrency : undefined,
     condition: sp.condition,
     bodyType: sp.bodyType,
+    vehicleType: sp.vehicleType,
     sort: sp.sort,
   } as PublicVehicleFilters;
 
@@ -76,13 +89,16 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
 
   // Cacheado por combinación de filtros (ver getTenantCatalog): filtrar y
   // paginar no despierta la base en cada pedido.
-  const { vehicles, totalCount, brands } = await getTenantCatalog(
+  const { vehicles, totalCount, brands, currencies, vehicleTypes } = await getTenantCatalog(
     slug,
     dealership.id,
     filters,
     requestedPage,
     VEHICLES_PER_PAGE
   );
+
+  // Con una sola moneda en stock, esa es la del rango (el selector no se muestra).
+  const defaultCurrency = currencies.length === 1 ? currencies[0] : dealership.currency;
 
   const totalPages = Math.max(1, Math.ceil(totalCount / VEHICLES_PER_PAGE));
   const currentPage = Math.min(requestedPage, totalPages);
@@ -94,8 +110,10 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
     brand: sp.brand,
     minPrice: sp.minPrice,
     maxPrice: sp.maxPrice,
+    currency: sp.currency,
     condition: sp.condition,
     bodyType: sp.bodyType,
+    vehicleType: sp.vehicleType,
     sort: sp.sort,
   };
 
@@ -104,6 +122,9 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
     // el fondo del body). En lg lo dejamos visible para no romper el sticky del aside.
     <div className="min-h-screen overflow-x-hidden lg:overflow-x-visible">
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <Suspense fallback={null}>
+          <CatalogReturnTracker />
+        </Suspense>
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3 w-full sm:mb-6">
           <div>
             <h1 className="text-lg font-semibold text-[var(--tenant-fg)] sm:text-2xl">
@@ -122,7 +143,12 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
             {/* Trigger del sheet de filtros — sólo en mobile/tablet */}
             <div className="shrink-0 lg:hidden">
               <Suspense fallback={null}>
-                <VehicleFiltersMobileTrigger brands={brands} />
+                <VehicleFiltersMobileTrigger
+                  brands={brands}
+                  currencies={currencies}
+                  defaultCurrency={defaultCurrency}
+                  vehicleTypes={vehicleTypes}
+                />
               </Suspense>
             </div>
             <Suspense fallback={null}>
@@ -137,7 +163,12 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
           <aside className="hidden lg:col-span-1 lg:block">
             <div className="lg:sticky lg:top-24">
               <Suspense fallback={null}>
-                <VehicleFilters brands={brands} />
+                <VehicleFilters
+                  brands={brands}
+                  currencies={currencies}
+                  defaultCurrency={defaultCurrency}
+                  vehicleTypes={vehicleTypes}
+                />
               </Suspense>
             </div>
           </aside>
@@ -177,4 +208,10 @@ export default async function TenantCatalogPage({ params, searchParams }: Tenant
       </section>
     </div>
   );
+}
+
+/** Monto entero positivo del query string; cualquier otra cosa = sin filtro. */
+function parsePrice(value: string | undefined): number | undefined {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : undefined;
 }

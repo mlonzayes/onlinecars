@@ -143,7 +143,9 @@ export default async function VehiculosPage({ searchParams }: VehiculosPageProps
   const usdRate = baseRate ? applySpread(baseRate, dealership.usdSpread).effective : null;
 
   // Serializar Decimal a string para poder pasar al Client Component.
-  const serialized: SerializedVehicleRow[] = vehicles.map((v) => ({
+  // Los montos de financiación son Decimal y la tabla no los usa: afuera.
+  const serialized: SerializedVehicleRow[] = vehicles.map(
+    ({ downPaymentAmount: _down, installmentAmount: _installment, ...v }) => ({
     ...v,
     price: v.price.toString(),
     costPrice: canViewCosts && v.costPrice ? v.costPrice.toString() : null,
@@ -157,7 +159,8 @@ export default async function VehiculosPage({ searchParams }: VehiculosPageProps
     updatedAt: v.updatedAt.toISOString(),
     publishedAt: v.publishedAt?.toISOString() ?? null,
     images: v.images.map((img) => ({ ...img })),
-  }));
+    })
+  );
 
   const statCards = [
     { label: "Total", value: totalAll },

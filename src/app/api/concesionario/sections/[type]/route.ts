@@ -11,6 +11,7 @@ import {
 } from "@/lib/validators/section";
 import { sectionConfigSchemaFor } from "@/lib/sections/config-schemas";
 import { invalidateTenantHomeBundle, resolveSection } from "@/lib/tenant";
+import { validateLaunchVehicle } from "@/lib/sections/launch-vehicle";
 import type { SectionType } from "@/lib/constants";
 import { denyApiAccess } from "@/lib/api-access";
 
@@ -107,6 +108,17 @@ export const PATCH = withLogger<RouteParams>(async (request, { requestId, params
       );
     }
     validatedConfig = configParsed.data as unknown as Prisma.InputJsonValue;
+
+    // Modo "Lanzamiento": el auto tiene que ser de ESTE concesionario y poder
+    // salir en el sitio. Sin esto, un id ajeno guardado en el config quedaría
+    // ahí aunque el render no lo encuentre (multi-tenancy, defense in depth).
+    const launchError = await validateLaunchVehicle(type, configParsed.data, dealership.id);
+    if (launchError) {
+      logger.warn(requestId, "sections.update.invalid_launch_vehicle", {
+        dealershipId: dealership.id,
+      });
+      return NextResponse.json({ error: launchError }, { status: 400 });
+    }
   }
 
   // Armamos el data del update solo con los campos presentes en el body.

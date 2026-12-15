@@ -1,4 +1,5 @@
 import { HeroSearch } from "./hero-search";
+import { LaunchHero } from "./launch-hero";
 import { AboutSection } from "./about-section";
 import { CatalogSection } from "./catalog-section";
 import { CategoriesGrid } from "./categories-grid";
@@ -13,6 +14,7 @@ import type {
   TenantHomeBundle,
   TenantHomeBundleSection,
 } from "@/lib/tenant";
+import type { HeroConfig } from "@/lib/sections/config-types";
 
 interface SectionRendererProps {
   section: TenantHomeBundleSection;
@@ -33,7 +35,7 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
     case "hero": {
       // Fallback legacy: si todavía existe theme.heroType/heroUrl y no hay media nueva,
       // HeroSearch los usa internamente (segundo nivel del fallback chain).
-      return (
+      const hero = (
         <HeroSearch
           basePath={basePath}
           brands={bundle.stockBrands}
@@ -44,18 +46,35 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
           heroUrl={dealership.theme?.heroUrl ?? null}
         />
       );
+      // Modo "Lanzamiento": los autos elegidos van en una sección propia debajo
+      // de la portada. El bundle solo trae los que siguen publicados, con foto y
+      // dentro de la fecha; sin ninguno, queda solo el buscador.
+      if (bundle.launchVehicles.length === 0) return hero;
+      return (
+        <>
+          {hero}
+          <LaunchHero
+            vehicles={bundle.launchVehicles}
+            config={section.config as HeroConfig}
+            basePath={basePath}
+            whatsapp={dealership.whatsapp}
+            stockCount={bundle.stockCount}
+          />
+        </>
+      );
     }
 
     case "categories":
+      // Con una sola carrocería en stock, la grilla no ayuda a filtrar nada.
+      if (bundle.stockBodyTypes.length < 2) return null;
       return (
         <Section
           background="white"
-          eyebrow="Explorá por tipo"
           title={section.title || "Categorías"}
-          description={section.subtitle ?? "Filtrá rápido por el tipo de vehículo que buscás."}
+          description={section.subtitle ?? undefined}
         >
           <AnimateOnScroll preset="stagger" staggerDelay={0.06}>
-            <CategoriesGrid basePath={basePath} />
+            <CategoriesGrid basePath={basePath} bodyTypes={bundle.stockBodyTypes} />
           </AnimateOnScroll>
         </Section>
       );
@@ -76,9 +95,8 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
       return (
         <Section
           background="white"
-          eyebrow="Trabajamos con las mejores"
-          title={section.title || "Marcas premium"}
-          description={section.subtitle ?? "Acceso directo a las marcas más buscadas del mercado."}
+          title={section.title || "Marcas"}
+          description={section.subtitle ?? undefined}
         >
           <AnimateOnScroll preset="stagger" staggerDelay={0.05}>
             <BrandsGrid brands={displayBrands} basePath={basePath} />
@@ -91,7 +109,7 @@ export function SectionRenderer({ section, bundle, basePath }: SectionRendererPr
       return <GallerySection section={section} media={mediaBySection.gallery} />;
 
     case "financing":
-      return <FinancingSection section={section} basePath={basePath} />;
+      return <FinancingSection section={section} />;
 
     case "reviews":
       return (

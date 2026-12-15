@@ -38,6 +38,7 @@ export interface SerializedVehicleRow {
   brand: string;
   model: string;
   year: number;
+  vehicleType: string;
   price: string;
   currency: string;
   // Solo presentes si el usuario puede ver costos (gateado en el server).
@@ -518,22 +519,25 @@ export function VehicleTable({ vehicles, limits, usdRate, canViewCosts }: Vehicl
                           <><Eye className="mr-2 h-4 w-4" /> Publicar en web</>
                         )}
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          if (!limits.allowMLIntegration) {
-                            return toast("Mejorá tu plan", { description: "Publicar en Mercado Libre requiere el plan Media o Premium." });
-                          }
-                          // Optimistic update redirect
-                          router.push(`/dashboard/vehiculos/${vehicle.id}#ml`);
-                        }}
-                      >
-                        {limits.allowMLIntegration ? (
-                          <ShoppingBag className="mr-2 h-4 w-4" />
-                        ) : (
-                          <Lock className="mr-2 h-4 w-4 text-muted-foreground" />
-                        )}
-                        Publicar en ML
-                      </DropdownMenuItem>
+                      {/* Las motos todavía no se publican en Mercado Libre. */}
+                      {vehicle.vehicleType !== "motorcycle" && (
+                        <DropdownMenuItem
+                          onClick={() => {
+                            if (!limits.allowMLIntegration) {
+                              return toast("Mejorá tu plan", { description: "Publicar en Mercado Libre requiere el plan Media o Premium." });
+                            }
+                            // Optimistic update redirect
+                            router.push(`/dashboard/vehiculos/${vehicle.id}#ml`);
+                          }}
+                        >
+                          {limits.allowMLIntegration ? (
+                            <ShoppingBag className="mr-2 h-4 w-4" />
+                          ) : (
+                            <Lock className="mr-2 h-4 w-4 text-muted-foreground" />
+                          )}
+                          Publicar en ML
+                        </DropdownMenuItem>
+                      )}
                       <DropdownMenuItem
                         onClick={() => handleFeaturedToggle(vehicle.id, vehicle.featured)}
                       >

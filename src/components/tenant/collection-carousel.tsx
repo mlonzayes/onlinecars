@@ -21,7 +21,6 @@ export function CollectionCarousel({
       background={background}
       padding="tight"
       compactHeader
-      eyebrow="Explorá"
       title={collection.label}
     >
       <FeaturedTabs vehicles={collection.vehicles} basePath={basePath} />

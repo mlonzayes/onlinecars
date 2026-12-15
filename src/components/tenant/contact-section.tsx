@@ -30,7 +30,6 @@ export function ContactSection({ section, dealership }: ContactSectionProps) {
     <Section
       background="muted"
       id="contacto"
-      eyebrow="Estamos para ayudarte"
       title={section.title}
       description={section.subtitle ?? section.content ?? undefined}
     >

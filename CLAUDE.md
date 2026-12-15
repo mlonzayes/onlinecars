@@ -67,6 +67,7 @@ pnpm start          # Levanta el build
 pnpm lint           # ESLint
 pnpm lint:fix       # ESLint con --fix
 pnpm chat:eval --models <slug>,<slug>   # Compara modelos de OpenRouter para el chat (gasta centavos)
+pnpm catalog:import [--brand Toyota,Fiat] [--dry-run --out x.json]   # Baja el catálogo de versiones de ML a catalog_versions (~1 h todo)
 ```
 
 **No hay script de `typecheck` ni de `test`** — para chequear tipos corré `pnpm exec tsc --noEmit`. Si vas a agregar testing, primero pedile al usuario que confirme el setup.
@@ -806,6 +807,8 @@ Ver schema completo en [prisma/schema.prisma](prisma/schema.prisma). Resumen:
 - **`TermsAcceptance`** — registro de aceptación de términos por usuario.
 - **`MarketingLead`** — consulta del form de contacto de la WEB PRINCIPAL (prospecto del SaaS, sin FK a `Dealership`), con la atribución de la campaña: `utm*`, `fbclid`/`gclid`, `landingPage`, `referrer`. Se guarda antes del aviso a Telegram. La captura es last-touch en `localStorage` (`lib/marketing/attribution.ts` + `<AttributionCapture>` en el layout de marketing). Tabla: `marketing_leads`.
 - **`BlogPost`** — notas del blog de la WEB PRINCIPAL (sin FK a `Dealership`). Se escriben en `/admin/blog`; antes vivían en `src/data/posts.ts`. El cuerpo es Markdown simple (`lib/blog-markdown.ts`, parser propio: sin HTML crudo). `status: draft | published` + `publishedAt`: publicada con fecha futura = **programada**, no aparece en blog/sitemap/llms hasta esa hora (filtro en `lib/blog-posts.ts`, fuera de la cache). Toda mutación llama a `invalidateBlogPosts()`. Un `[DATO: …]` (lo deja el borrador de la IA donde falta un dato real) bloquea la publicación. Tabla: `blog_posts`.
+- **`Vehicle.vehicleType`** (`car | motorcycle`, default `car`) — se elige al crear (`/dashboard/vehiculos/nuevo` → `/nuevo/auto` o `/nuevo/moto`) y **no cambia**. Las motos usan `bodyType` con sus propios valores (`MOTORCYCLE_BODY_TYPES`, cuatriciclos incluidos) y `displacementCc` (cilindrada, obligatoria); no llevan `doors` ni `engine`. La regla vive en `lib/vehicle-types.ts` y la aplica el **servicio** (no el schema de Zod: el MCP lo extiende y en Zod 4 un objeto refinado no se extiende). **Las motos no se publican en MercadoLibre** todavía (bloqueo en `POST /api/vehiculos/[id]/ml`, `validateForMLPublish` y fuera de los "pendientes" de `estado_mercadolibre`). El import de Excel carga solo autos.
+- **`CatalogVersion`** — catálogo de versiones de autos del mercado argentino (marca + modelo + versión + año), global y sin FK. Lo llena `pnpm catalog:import` desde el catálogo de MercadoLibre (`top_values` del dominio `MLA-CARS_AND_VANS`, con el token de APLICACIÓN de `ML_CLIENT_ID`/`SECRET`). Alimenta el buscador del form de vehículos (`lib/vehicle-catalog-search.ts`, filtra por el año del form); si no hay resultados cae al CSV de 0 km (`src/data/vehicle-catalog.csv`). Combustible y motor se DEDUCEN del nombre de la versión (`lib/vehicle-catalog-normalize.ts`): null si no hay pista. ML no tiene catálogo de motos. Tabla: `catalog_versions`.
 - **`AuditLog`** — quién cambió qué y desde qué canal (panel, MCP, chat). Sin FK a la entidad: sobrevive al borrado. Tabla: `audit_logs`.
 - **`Dealership.aiChatMonthlyMessages`** — mensajes EXTRA por mes del asistente con IA (packs de 100), que se suman al cupo del plan. 0 = solo lo del plan. Las conversaciones NO se guardan en DB: viven en Redis 24 h.
 
@@ -979,6 +982,8 @@ RESEND_API_KEY=
 *Sitio público del tenant*
 - Home con **secciones configurables** (`DealershipSection` + `DealershipMedia`) desde el sections-builder, catálogo con filtros, ficha de vehículo, cotizador y opiniones.
 - **Plantillas visuales** (`templateId`) con tokens + fuente por plantilla.
+- **Portada en modo "Lanzamiento"** (`hero.config.mode = "launch"`, `launchVehicleIds`): de 1 a 5 autos publicados (sin foto, la card queda en blanco: nunca se repite la de otro auto) van en una sección propia justo debajo del buscador (la portada no se reemplaza), con fecha de fin opcional. Con varios se apilan al scrollear (sticky + scroll-driven animation en CSS, sin JS: `.launch-stack-card` en `globals.css`). El que se vende o se despublica sale solo; sin ninguno, vuelve el buscador. El reparto del stock del home vive en `lib/tenant-home-stock.ts`: **un auto aparece una sola vez** en el home (portada, destacados y carruseles).
+- **Financiación por vehículo** (`Vehicle.downPayment*`, `installment*`, `financingNote`): "Anticipo desde" y "Cuotas desde" en la portada y la ficha (`<FinancingHighlight>`, `lib/vehicle-financing.ts`). Los números los carga el dealer, **nunca se calculan**. Son Decimal: pasarlos a un Client Component exige `serializeFinancing()`.
 - Branding: logo y favicon propios, con fallback favicon→logo.
 - **Meta Pixel del dealer** (gateado por plan) + Conversions API.
 - **Microsoft Clarity del dealer** (`clarityProjectId`, gateado por plan) con eventos `lead_*` en el form de consulta.

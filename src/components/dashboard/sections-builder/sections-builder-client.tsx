@@ -9,6 +9,7 @@ import type {
 import { SectionsList } from "./sections-list";
 import { SectionEditorSheet } from "./section-editor-sheet";
 import type { ReviewData } from "@/components/dashboard/settings/reviews-settings";
+import type { LaunchCandidate } from "@/lib/sections/launch-vehicle";
 import type { DealershipTheme } from "@/types";
 
 type SectionMedia = TenantHomeBundleMedia & { sectionType: SectionType };
@@ -20,6 +21,7 @@ interface SectionsBuilderClientProps {
   // Se serializa desde el server en /dashboard/sitio-web/page.tsx.
   theme: DealershipTheme | null;
   reviews: ReviewData[];
+  launchCandidates: LaunchCandidate[];
 }
 
 export function SectionsBuilderClient({
@@ -27,6 +29,7 @@ export function SectionsBuilderClient({
   initialMedia,
   theme,
   reviews,
+  launchCandidates,
 }: SectionsBuilderClientProps) {
   const [sections, setSections] = useState(initialSections);
   const [media, setMedia] = useState(initialMedia);
@@ -101,6 +104,7 @@ export function SectionsBuilderClient({
         theme={currentTheme}
         onThemeChange={setCurrentTheme}
         reviews={reviews}
+        launchCandidates={launchCandidates}
       />
     </>
   );

@@ -6,7 +6,9 @@ import { canEditCosts } from "@/lib/permissions";
 import { generateVehicleSlug } from "@/lib/utils/slug";
 import { assertCanEditInventory, logMeta, type ServiceContext } from "../context";
 import { auditSnapshot, recordAudit } from "../audit";
+import { ServiceError } from "../service-error";
 import { VEHICLE_AUDIT_FIELDS } from "./audit-fields";
+import { assertVehicleTypeFields } from "./type-rules";
 import type { VehicleCreateInput } from "@/lib/validators/vehicle";
 
 // publicSlug lleva sufijo hex aleatorio: la colisión con otro vehículo del mismo
@@ -28,6 +30,10 @@ function isSlugCollision(error: unknown): boolean {
  */
 export async function createVehicle(ctx: ServiceContext, input: VehicleCreateInput): Promise<Vehicle> {
   assertCanEditInventory(ctx, "vehicles.create");
+  assertVehicleTypeFields(ctx, input.vehicleType, input, "vehicles.create");
+  if (input.vehicleType === "motorcycle" && input.displacementCc == null) {
+    throw new ServiceError("invalid_input", "La cilindrada (cc) es obligatoria en las motos.");
+  }
 
   // costPrice/costCurrency solo los setea un admin. Si los manda otro rol se
   // descartan en silencio (no error) para no frenar la carga del resto.

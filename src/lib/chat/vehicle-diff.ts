@@ -1,8 +1,10 @@
 import {
   FUEL_TYPE_LABELS,
+  MOTORCYCLE_BODY_TYPE_LABELS,
   TRANSMISSION_TYPE_LABELS,
   VEHICLE_BODY_TYPE_LABELS,
   VEHICLE_CONDITION_LABELS,
+  VEHICLE_TYPE_LABELS,
 } from "@/lib/constants";
 
 // "Antes → después" de un update de vehículo, para la tarjeta de confirmación
@@ -24,6 +26,8 @@ const FIELD_LABELS: Record<string, string> = {
   color: "Color",
   doors: "Puertas",
   engine: "Motor",
+  displacementCc: "Cilindrada (cc)",
+  vehicleType: "Tipo",
   vin: "VIN",
   motorNumber: "N° de motor",
   licensePlate: "Patente",
@@ -34,7 +38,8 @@ const FIELD_LABELS: Record<string, string> = {
 const VALUE_LABELS: Record<string, Record<string, string>> = {
   fuelType: FUEL_TYPE_LABELS,
   transmission: TRANSMISSION_TYPE_LABELS,
-  bodyType: VEHICLE_BODY_TYPE_LABELS,
+  bodyType: { ...VEHICLE_BODY_TYPE_LABELS, ...MOTORCYCLE_BODY_TYPE_LABELS },
+  vehicleType: VEHICLE_TYPE_LABELS,
   condition: VEHICLE_CONDITION_LABELS,
 };
 

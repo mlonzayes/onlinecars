@@ -40,6 +40,44 @@ export const VEHICLE_BODY_TYPE_LABELS: Record<VehicleBodyType, string> = {
   convertible: "Convertible",
 };
 
+// Tipo de vehículo. Se elige al crear y no cambia: define qué campos aplican
+// (puertas y motor en autos, cilindrada en motos). Ver lib/vehicle-types.ts.
+export const VEHICLE_TYPES = ["car", "motorcycle"] as const;
+export type VehicleType = (typeof VEHICLE_TYPES)[number];
+
+export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
+  car: "Auto",
+  motorcycle: "Moto",
+};
+
+// Tipos de moto. Comparten la columna `bodyType` con las carrocerías de auto:
+// así el filtro y las categorías del sitio funcionan igual para los dos.
+// Los cuatriciclos van acá (se venden en las mismas agencias).
+export const MOTORCYCLE_BODY_TYPES = [
+  "scooter",
+  "cub",
+  "street",
+  "sport",
+  "touring",
+  "custom",
+  "trail",
+  "offroad",
+  "atv",
+] as const;
+export type MotorcycleBodyType = (typeof MOTORCYCLE_BODY_TYPES)[number];
+
+export const MOTORCYCLE_BODY_TYPE_LABELS: Record<MotorcycleBodyType, string> = {
+  scooter: "Scooter",
+  cub: "Cub / Ciclomotor",
+  street: "Calle / Naked",
+  sport: "Deportiva",
+  touring: "Touring",
+  custom: "Custom / Chopper",
+  trail: "Trail / Adventure",
+  offroad: "Enduro / Cross",
+  atv: "Cuatriciclo",
+};
+
 export const VEHICLE_CONDITIONS = ["new", "used"] as const;
 export type VehicleCondition = (typeof VEHICLE_CONDITIONS)[number];
 

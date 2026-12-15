@@ -4,6 +4,8 @@ import type { Dealership } from "@prisma/client";
 import {
   countPublishedVehicles,
   getAvailableBrands,
+  getAvailableCurrencies,
+  getAvailableVehicleTypes,
   getPublicDealershipFromDb,
   getPublishedVehicles,
   getTenantHomeBundleFromDb,
@@ -61,6 +63,8 @@ export interface TenantCatalogData {
   vehicles: VehicleCardData[];
   totalCount: number;
   brands: string[];
+  currencies: string[];
+  vehicleTypes: string[];
 }
 
 /**
@@ -78,11 +82,30 @@ export function getTenantCatalog(
 ): Promise<TenantCatalogData> {
   return unstable_cache(
     async (): Promise<TenantCatalogData> => {
-      const [rows, totalCount, brands] = await Promise.all([
+      const [firstRows, firstCount, brands, currencies, vehicleTypes] = await Promise.all([
         getPublishedVehicles(dealershipId, filters, { page, limit }),
         countPublishedVehicles(dealershipId, filters),
         getAvailableBrands(dealershipId),
+        getAvailableCurrencies(dealershipId),
+        getAvailableVehicleTypes(dealershipId),
       ]);
+      // Todo el stock en una sola moneda y el rango vino en otra (ej: el
+      // buscador del home manda pesos y el dealer publica en dólares): se
+      // filtra en la del stock en vez de devolver 0 resultados. Caso raro,
+      // por eso se re-consulta en vez de serializar las queries siempre.
+      let rows = firstRows;
+      let totalCount = firstCount;
+      if (
+        filters.currency &&
+        currencies.length === 1 &&
+        currencies[0] !== filters.currency
+      ) {
+        const fixed = { ...filters, currency: currencies[0] };
+        [rows, totalCount] = await Promise.all([
+          getPublishedVehicles(dealershipId, fixed, { page, limit }),
+          countPublishedVehicles(dealershipId, fixed),
+        ]);
+      }
       const vehicles: VehicleCardData[] = rows.map((v) => ({
         id: v.id,
         publicSlug: v.publicSlug,
@@ -93,13 +116,15 @@ export function getTenantCatalog(
         fuelType: v.fuelType,
         transmission: v.transmission,
         bodyType: v.bodyType,
+        vehicleType: v.vehicleType,
+        displacementCc: v.displacementCc,
         price: v.price.toString(),
         currency: v.currency,
         images: v.images.map((i) => ({ url: i.url, isPrimary: i.isPrimary, alt: i.alt ?? null })),
       }));
-      return { vehicles, totalCount, brands };
+      return { vehicles, totalCount, brands, currencies, vehicleTypes };
     },
-    ["tenant-catalog", slug, JSON.stringify(filters), String(page), String(limit)],
+    ["tenant-catalog-v3", slug, JSON.stringify(filters), String(page), String(limit)],
     { tags: [tenantSiteTag(slug)], revalidate: SITE_REVALIDATE_SECONDS }
   )();
 }

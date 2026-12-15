@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import type { VehicleFinancing } from "./vehicle-financing";
 import { prisma } from "./prisma";
 import type { Dealership, DealershipMedia, DealershipSection } from "@prisma/client";
 import { redis } from "./redis";
@@ -9,6 +10,15 @@ import { DEFAULT_SECTION_COPY, DEFAULT_SECTION_CONFIG } from "./tenant-defaults"
 import type { SectionConfigByType } from "./sections/config-types";
 import { seedDefaultSections } from "./sections/seed";
 import { getTenantPathPrefix, tenantSiteTag } from "./tenant-routing";
+import {
+  buildCollections,
+  getStockBodyTypes,
+  HOME_CAROUSEL_LIMIT,
+  resolveLaunchVehicles,
+  serializeVehicle,
+} from "./tenant-home-stock";
+
+export { CATALOG_CAROUSEL_KEY } from "./tenant-home-stock";
 
 // El basePath de los links vive en tenant-routing.ts (lo usa también el
 // middleware, que no puede importar Prisma). Se re-exporta por compatibilidad.
@@ -124,12 +134,16 @@ export interface PublicVehicleFilters {
   brand?: string;
   minPrice?: number;
   maxPrice?: number;
+  // Moneda en la que se expresa el rango de precio. Solo filtra si hay rango:
+  // comparar 30.000 (USD) contra 30.000.000 (ARS) sin convertir da cualquier cosa.
+  currency?: string;
   minYear?: number;
   maxYear?: number;
   fuelType?: string;
   transmission?: string;
   condition?: string;
   bodyType?: string;
+  vehicleType?: string;
   sort?: PublicVehicleSort;
 }
 
@@ -157,12 +171,14 @@ function buildPublishedVehiclesWhere(
   if (filters?.transmission) where.transmission = filters.transmission;
   if (filters?.condition) where.condition = filters.condition;
   if (filters?.bodyType) where.bodyType = filters.bodyType;
+  if (filters?.vehicleType) where.vehicleType = filters.vehicleType;
 
   if (filters?.minPrice || filters?.maxPrice) {
     where.price = {
       ...(filters.minPrice ? { gte: filters.minPrice } : {}),
       ...(filters.maxPrice ? { lte: filters.maxPrice } : {}),
     };
+    if (filters.currency) where.currency = filters.currency;
   }
 
   if (filters?.minYear || filters?.maxYear) {
@@ -188,6 +204,7 @@ export const PUBLIC_VEHICLE_SELECT = {
   brand: true,
   model: true,
   year: true,
+  vehicleType: true,
   price: true,
   currency: true,
   kilometers: true,
@@ -197,6 +214,7 @@ export const PUBLIC_VEHICLE_SELECT = {
   color: true,
   doors: true,
   engine: true,
+  displacementCc: true,
   description: true,
   condition: true,
   status: true,
@@ -204,6 +222,13 @@ export const PUBLIC_VEHICLE_SELECT = {
   publishedAt: true,
   createdAt: true,
   updatedAt: true,
+  // Financiación que el dealer carga PARA mostrarla en el sitio.
+  downPaymentAmount: true,
+  downPaymentCurrency: true,
+  installmentAmount: true,
+  installmentCurrency: true,
+  installmentCount: true,
+  financingNote: true,
   images: {
     orderBy: { order: "asc" },
     select: { id: true, url: true, isPrimary: true, alt: true, order: true },
@@ -280,6 +305,27 @@ export async function getAvailableBrands(dealershipId: string): Promise<string[]
   });
 
   return brands.map((b) => b.brand);
+}
+
+/** Monedas en las que hay stock publicado (para el filtro de precio del catálogo). */
+export async function getAvailableCurrencies(dealershipId: string): Promise<string[]> {
+  const rows = await prisma.vehicle.findMany({
+    where: { dealershipId, publishedAt: { not: null }, status: "available" },
+    select: { currency: true },
+    distinct: ["currency"],
+    orderBy: { currency: "asc" },
+  });
+  return rows.map((r) => r.currency);
+}
+
+/** Tipos de vehículo (car, motorcycle) con stock publicado y disponible. */
+export async function getAvailableVehicleTypes(dealershipId: string): Promise<string[]> {
+  const rows = await prisma.vehicle.findMany({
+    where: { dealershipId, publishedAt: { not: null }, status: "available" },
+    select: { vehicleType: true },
+    distinct: ["vehicleType"],
+  });
+  return rows.map((r) => r.vehicleType);
 }
 
 import GLOBAL_BRANDS from "@/data/brands.json";
@@ -367,8 +413,11 @@ export interface TenantHomeBundleVehicle {
   fuelType: string | null;
   transmission: string | null;
   bodyType: string | null;
+  vehicleType: string;
+  displacementCc: number | null;
   condition: string;
   featured: boolean;
+  financing: VehicleFinancing;
   images: Array<{
     id: string;
     url: string;
@@ -457,6 +506,13 @@ export interface TenantHomeBundle {
   sections: TenantHomeBundleSection[];
   mediaBySection: Record<SectionType, TenantHomeBundleMedia[]>;
   collections: TenantHomeCollection[];
+  // Autos del modo "Lanzamiento" del hero. Vacío = hero de búsqueda de siempre.
+  // Los que están NO figuran en `vehicles` ni en `collections` (no se repiten).
+  launchVehicles: TenantHomeBundleVehicle[];
+  // Total publicado y disponible (no el recorte de `vehicles`).
+  stockCount: number;
+  // Carrocerías con stock: la grilla de categorías no ofrece las vacías.
+  stockBodyTypes: string[];
 }
 
 export function resolveSection(row: DealershipSection): TenantHomeBundleSection {
@@ -510,66 +566,6 @@ function groupMediaBySection(
     });
   }
   return result;
-}
-
-type PublishedVehicleRow = Awaited<ReturnType<typeof getPublishedVehicles>>[number];
-
-function serializeVehicle(v: PublishedVehicleRow): TenantHomeBundleVehicle {
-  return {
-    id: v.id,
-    publicSlug: v.publicSlug,
-    title: v.title,
-    brand: v.brand,
-    model: v.model,
-    year: v.year,
-    price: v.price.toString(),
-    currency: v.currency,
-    kilometers: v.kilometers,
-    fuelType: v.fuelType,
-    transmission: v.transmission,
-    bodyType: v.bodyType,
-    condition: v.condition,
-    featured: v.featured,
-    images: v.images.map((img) => ({
-      id: img.id,
-      url: img.url,
-      isPrimary: img.isPrimary,
-      alt: img.alt,
-    })),
-  };
-}
-
-// Carruseles fijos del home. Cada uno filtra la lista de publicados (ya en
-// memoria) y se auto-oculta si queda vacío. Sin queries extra.
-const COLLECTION_CAP = 12;
-
-// Esta colección se renderiza DENTRO del bloque catálogo (entre la doble CTA
-// "vender/comprar" y "por qué elegirnos"). El resto se intercala a nivel page.
-export const CATALOG_CAROUSEL_KEY = "pickups_suv";
-
-function buildCollections(vehicles: PublishedVehicleRow[]): TenantHomeCollection[] {
-  const defs: { key: string; label: string; rows: PublishedVehicleRow[] }[] = [
-    { key: "nuevos", label: "0km", rows: vehicles.filter((v) => v.condition === "new") },
-    { key: "usados", label: "Usados", rows: vehicles.filter((v) => v.condition === "used") },
-    {
-      key: "pickups_suv",
-      label: "Pickups & SUVs",
-      rows: vehicles.filter((v) => v.bodyType === "pickup" || v.bodyType === "suv"),
-    },
-    {
-      key: "oportunidades",
-      label: "Oportunidades",
-      rows: [...vehicles].sort((a, b) => a.price.toNumber() - b.price.toNumber()),
-    },
-  ];
-
-  return defs
-    .map((d) => ({
-      key: d.key,
-      label: d.label,
-      vehicles: d.rows.slice(0, COLLECTION_CAP).map(serializeVehicle),
-    }))
-    .filter((c) => c.vehicles.length > 0);
 }
 
 /**
@@ -642,10 +638,20 @@ async function assembleTenantHomeBundle(
   // Antes esto disparaba una segunda query a vehicles duplicando getAvailableBrands.
   const displayBrands = getDisplayBrands(stockBrands, theme);
 
+  const sections = sectionRows.map(resolveSection);
+  const heroConfig = sections.find((s) => s.type === "hero")?.config as
+    | SectionConfigByType["hero"]
+    | undefined;
+  const launch = resolveLaunchVehicles(heroConfig ?? null, vehicles, dealership.timezone);
+  const launchIds = new Set(launch.map((v) => v.id));
+  const pool = vehicles.filter((v) => !launchIds.has(v.id));
+
   // Mismo cap que la page actual: 18 vehículos en el home (featured + recent).
-  const featured = vehicles.filter((v) => v.featured);
-  const others = vehicles.filter((v) => !v.featured);
+  const featured = pool.filter((v) => v.featured);
+  const others = pool.filter((v) => !v.featured);
   const candidates = [...featured, ...others].slice(0, 18);
+  // Lo que ya ocupa el home antes de los carruseles: no se repite en ellos.
+  const shownIds = new Set(candidates.slice(0, HOME_CAROUSEL_LIMIT).map((v) => v.id));
 
   return {
     dealership: {
@@ -680,9 +686,12 @@ async function assembleTenantHomeBundle(
       rating: r.rating,
       createdAt: r.createdAt.toISOString(),
     })),
-    sections: sectionRows.map(resolveSection),
+    sections,
     mediaBySection: groupMediaBySection(mediaRows),
-    collections: buildCollections(vehicles),
+    collections: buildCollections(pool, shownIds),
+    launchVehicles: launch.map(serializeVehicle),
+    stockCount: vehicles.length,
+    stockBodyTypes: getStockBodyTypes(vehicles),
   };
 }
 

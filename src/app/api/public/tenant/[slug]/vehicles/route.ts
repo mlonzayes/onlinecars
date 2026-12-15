@@ -35,11 +35,13 @@ export const GET = withLogger<TenantParams>(async (request, { requestId, params 
     brand: url.searchParams.get("brand") ?? undefined,
     minPrice: url.searchParams.get("minPrice") ? Number(url.searchParams.get("minPrice")) : undefined,
     maxPrice: url.searchParams.get("maxPrice") ? Number(url.searchParams.get("maxPrice")) : undefined,
+    currency: url.searchParams.get("currency") ?? undefined,
     minYear: url.searchParams.get("minYear") ? Number(url.searchParams.get("minYear")) : undefined,
     maxYear: url.searchParams.get("maxYear") ? Number(url.searchParams.get("maxYear")) : undefined,
     fuelType: url.searchParams.get("fuelType") ?? undefined,
     transmission: url.searchParams.get("transmission") ?? undefined,
     condition: url.searchParams.get("condition") ?? undefined,
+    vehicleType: url.searchParams.get("vehicleType") ?? undefined,
   };
 
   const vehicles = await getPublishedVehicles(dealership.id, filters);
@@ -54,6 +56,7 @@ export const GET = withLogger<TenantParams>(async (request, { requestId, params 
     brand: v.brand,
     model: v.model,
     year: v.year,
+    vehicleType: v.vehicleType,
     price: v.price.toString(),
     currency: v.currency,
     kilometers: v.kilometers,
@@ -63,6 +66,7 @@ export const GET = withLogger<TenantParams>(async (request, { requestId, params 
     color: v.color,
     doors: v.doors,
     engine: v.engine,
+    displacementCc: v.displacementCc,
     description: v.description,
     condition: v.condition,
     status: v.status,

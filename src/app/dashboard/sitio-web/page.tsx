@@ -73,6 +73,7 @@ export default async function SitioWebPage() {
             initialMedia={sectionsData.media}
             theme={theme}
             reviews={serializedReviews}
+            launchCandidates={sectionsData.launchCandidates}
           />
         </CardContent>
       </Card>

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
 import { Section } from "./section";
 import { AnimateOnScroll } from "./animate-on-scroll";
 import type {
@@ -28,33 +27,14 @@ export function GallerySection({ section, media }: GallerySectionProps) {
     .filter((m) => m.purpose === "gallery_image")
     .sort((a, b) => a.order - b.order);
 
-  if (galleryImages.length === 0) {
-    return (
-      <Section
-        background="muted"
-        id="galeria"
-        eyebrow="Galería"
-        title={section.title}
-        description={section.subtitle ?? undefined}
-      >
-        <div className="rounded-2xl border-2 border-dashed border-[var(--tenant-border)] bg-[var(--tenant-surface)] p-10 text-center">
-          <ImageIcon className="mx-auto mb-3 h-8 w-8 text-slate-300" />
-          <p className="text-sm font-semibold text-[var(--tenant-fg)]">
-            Aún no hay imágenes en la galería
-          </p>
-          <p className="mt-1 text-xs text-[var(--tenant-fg-muted)]">
-            El concesionario subirá fotos de sus instalaciones próximamente.
-          </p>
-        </div>
-      </Section>
-    );
-  }
+  // Sin fotos, la sección no se muestra: un "próximamente" en el sitio público
+  // dice que el sitio está a medio hacer.
+  if (galleryImages.length === 0) return null;
 
   return (
     <Section
       background="muted"
       id="galeria"
-      eyebrow="Galería"
       title={section.title}
       description={section.subtitle ?? undefined}
     >

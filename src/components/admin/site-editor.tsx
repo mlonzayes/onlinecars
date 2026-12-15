@@ -66,6 +66,7 @@ export function SiteEditor({ dealership, sectionsData, reviews }: SiteEditorProp
               initialMedia={sectionsData.media}
               theme={theme}
               reviews={reviews}
+              launchCandidates={sectionsData.launchCandidates}
             />
           </CardContent>
         </Card>

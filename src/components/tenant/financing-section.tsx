@@ -7,20 +7,19 @@ import type { FinancingConfig } from "@/lib/sections/config-types";
 
 interface FinancingSectionProps {
   section: TenantHomeBundleSection;
-  basePath: string;
 }
 
-// Sección "Financiación". El modelo de planes administrables todavía no está
-// integrado al builder — por ahora mostramos un placeholder con el copy editable
-// y un CTA opcional al simulador / contacto.
-export function FinancingSection({ section, basePath }: FinancingSectionProps) {
+// Sección "Financiación". Muestra el texto que cargó el dealer. Sin texto, no
+// se muestra: antes salía "Estamos preparando los planes" + "Próximamente", y
+// un sitio público no debería anunciar lo que todavía no tiene.
+export function FinancingSection({ section }: FinancingSectionProps) {
   const config = section.config as FinancingConfig;
+  if (!section.content) return null;
 
   return (
     <Section
       background="white"
       id="financiacion"
-      eyebrow="Financiación"
       title={section.title}
       description={section.subtitle ?? undefined}
     >
@@ -32,27 +31,18 @@ export function FinancingSection({ section, basePath }: FinancingSectionProps) {
           <Banknote className="h-7 w-7" />
         </div>
 
-        {section.content ? (
-          <p className="mx-auto max-w-2xl whitespace-pre-line text-base leading-relaxed text-[var(--tenant-fg)]">
-            {section.content}
-          </p>
-        ) : (
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--tenant-fg)]">
-            Estamos preparando los planes de financiación. Mientras tanto, contactanos
-            y te armamos una propuesta a medida.
-          </p>
-        )}
-
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-[var(--tenant-fg-subtle)]">
-          Próximamente — planes administrables
+        <p className="mx-auto max-w-2xl whitespace-pre-line text-base leading-relaxed text-[var(--tenant-fg)]">
+          {section.content}
         </p>
 
+        {/* Antes llevaba a /cotizar, que es el form para VENDER el auto. La
+            consulta de financiación va al contacto. */}
         {config.showCalculatorCta && (
           <Link
-            href={`${basePath}/cotizar`}
+            href="#contacto"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--tenant-primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-transform hover:-translate-y-0.5"
           >
-            Simular financiación
+            Consultar financiación
             <ArrowRight className="h-4 w-4" />
           </Link>
         )}

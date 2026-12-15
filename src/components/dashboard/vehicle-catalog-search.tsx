@@ -6,7 +6,8 @@ import type { FuelType } from "@/lib/constants";
 
 /**
  * Búsqueda con autocomplete del catálogo de vehículos.
- * Pega a GET /api/vehiculos/catalog?q=xxx con debounce 250ms.
+ * Pega a GET /api/vehiculos/catalog?q=xxx&year=yyyy con debounce 250ms. Con el
+ * año cargado en el form, solo muestra las versiones que existieron ese año.
  *
  * Cuando el user selecciona un resultado, llama a `onSelect` con los campos
  * que se pueden auto-completar en el form del vehículo. El form decide qué
@@ -20,6 +21,9 @@ export interface VehicleCatalogResult {
   fuel: FuelType | null;
   engine: string | null;
   fullName: string;
+  /** Años en que existió la versión. null si el catálogo no los tiene. */
+  yearFrom: number | null;
+  yearTo: number | null;
 }
 
 interface VehicleCatalogSearchProps {
@@ -31,6 +35,8 @@ interface VehicleCatalogSearchProps {
   placeholder?: string;
   // Si el form ya está bloqueado por algún motivo (ej: venta activa).
   disabled?: boolean;
+  // Año ya cargado en el form. Filtra las versiones a las de ese año.
+  year?: number | null;
 }
 
 const DEBOUNCE_MS = 250;
@@ -40,6 +46,7 @@ export function VehicleCatalogSearch({
   onSelect,
   placeholder = "Buscar modelo (ej: Corolla 2.0 XLi)...",
   disabled = false,
+  year = null,
 }: VehicleCatalogSearchProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<VehicleCatalogResult[]>([]);
@@ -77,10 +84,9 @@ export function VehicleCatalogSearch({
       abortRef.current = controller;
 
       try {
-        const res = await fetch(
-          `/api/vehiculos/catalog?q=${encodeURIComponent(query.trim())}`,
-          { signal: controller.signal }
-        );
+        const params = new URLSearchParams({ q: query.trim() });
+        if (year) params.set("year", String(year));
+        const res = await fetch(`/api/vehiculos/catalog?${params}`, { signal: controller.signal });
         if (!res.ok) {
           setResults([]);
           return;
@@ -99,7 +105,7 @@ export function VehicleCatalogSearch({
     }, DEBOUNCE_MS);
 
     return () => clearTimeout(handle);
-  }, [query]);
+  }, [query, year]);
 
   function handleSelect(result: VehicleCatalogResult) {
     onSelect(result);
@@ -132,7 +138,7 @@ export function VehicleCatalogSearch({
         <div className="absolute left-0 right-0 z-50 mt-1 max-h-72 overflow-y-auto rounded-md border bg-popover shadow-lg">
           {results.map((r) => (
             <button
-              key={r.fullName}
+              key={`${r.fullName}|${r.fuel}|${r.engine}`}
               type="button"
               onClick={() => handleSelect(r)}
               className="flex w-full flex-col gap-0.5 border-b px-3 py-2 text-left last:border-b-0 hover:bg-accent"
@@ -142,6 +148,8 @@ export function VehicleCatalogSearch({
                 {r.fuel && <span>{labelForFuel(r.fuel)}</span>}
                 {r.fuel && r.engine && <span>·</span>}
                 {r.engine && <span>{r.engine}</span>}
+                {r.yearFrom && (r.fuel || r.engine) && <span>·</span>}
+                {r.yearFrom && <span>{formatYears(r.yearFrom, r.yearTo)}</span>}
               </span>
             </button>
           ))}
@@ -164,6 +172,10 @@ const FUEL_LABEL: Record<FuelType, string> = {
   hibrido: "Híbrido",
   gnc: "GNC",
 };
+
+function formatYears(from: number, to: number | null): string {
+  return to && to !== from ? `${from}–${to}` : String(from);
+}
 
 function labelForFuel(f: FuelType): string {
   return FUEL_LABEL[f] ?? f;

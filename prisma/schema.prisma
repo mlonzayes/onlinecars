@@ -824,3 +824,32 @@ model BlogPost {
   @@index([status, publishedAt])
   @@map("blog_posts")
 }
+
+// Catálogo de versiones de autos del mercado argentino, para autocompletar el
+// form de carga. Global (sin FK a Dealership). Lo llena
+// `pnpm catalog:import` desde el catálogo de MercadoLibre: una fila por
+// marca + modelo + versión + año. Si la tabla está vacía, el buscador cae al
+// CSV de src/data/vehicle-catalog.csv.
+model CatalogVersion {
+  id         String   @id @default(cuid())
+  source     String   @default("mercadolibre")
+  brand      String
+  model      String
+  version    String
+  year       Int
+  fuel       String?  // FuelType, deducido del nombre de la versión. null si no se sabe
+  engine     String?  // "1.8 L", deducido del nombre de la versión
+  // Publicaciones en ML para esa combinación: ordena los resultados.
+  popularity Int      @default(0)
+  // "marca modelo versión" en minúsculas y sin acentos, para buscar con contains.
+  searchText String
+  mlBrandId  String?
+  mlModelId  String?
+  mlTrimId   String?
+  updatedAt  DateTime @updatedAt
+
+  @@unique([source, brand, model, version, year])
+  @@index([year])
+  @@index([source, brand])
+  @@map("catalog_versions")
+}

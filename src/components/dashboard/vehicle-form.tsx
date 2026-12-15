@@ -82,7 +82,8 @@ export function VehicleForm({
   // Autocompletado del catálogo: solo pisa lo que vino (no borra lo ya tipeado).
   function handleCatalogSelect(result: VehicleCatalogResult) {
     const opts = { shouldDirty: true, shouldValidate: true } as const;
-    setValue("title", result.fullName, opts);
+    const year = Number(watch("year")); // el título lleva el año, como el placeholder
+    setValue("title", year >= 1900 ? `${result.fullName} ${year}` : result.fullName, opts);
     setValue("brand", result.brand, opts);
     setValue("model", result.model, opts);
     if (result.fuel) setValue("fuelType", result.fuel, opts);

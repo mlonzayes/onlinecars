@@ -1,6 +1,6 @@
 "use client";
 
-import { Controller } from "react-hook-form";
+import { Controller, useWatch } from "react-hook-form";
 import { Switch } from "@/components/ui/switch";
 import {
   VEHICLE_CONDITIONS,
@@ -40,6 +40,8 @@ export function VehicleBasicInfoFields({
 }: VehicleBasicInfoFieldsProps) {
   const { control, disabled } = fieldProps;
   const placeholders = PLACEHOLDERS[vehicleType];
+  const yearValue = useWatch({ control, name: "year" });
+  const catalogYear = toCatalogYear(yearValue);
 
   return (
     <div className="grid gap-4 sm:grid-cols-12">
@@ -47,7 +49,12 @@ export function VehicleBasicInfoFields({
           de abajo siguen siendo editables. */}
       {onCatalogSelect && vehicleType === "car" && (
         <div className="sm:col-span-12">
-          <VehicleCatalogSearch onSelect={onCatalogSelect} disabled={disabled} />
+          <VehicleCatalogSearch onSelect={onCatalogSelect} disabled={disabled} year={catalogYear} />
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {catalogYear
+              ? `Mostrando versiones de ${catalogYear}. Si el auto es de otro año, cambialo en el campo Año.`
+              : "Con el año cargado, el buscador muestra solo las versiones de ese año."}
+          </p>
         </div>
       )}
       <VehicleTextField
@@ -133,4 +140,11 @@ export function VehicleBasicInfoFields({
       </div>
     </div>
   );
+}
+
+// El año del form puede estar a medio tipear ("20") o vacío: solo filtramos
+// con un año de 4 cifras.
+function toCatalogYear(value: unknown): number | null {
+  const year = Number(value);
+  return Number.isInteger(year) && year >= 1900 && year <= 2100 ? year : null;
 }
